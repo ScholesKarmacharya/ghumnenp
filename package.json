@@ -22,7 +22,7 @@
     "test:feedback:production": "node scripts/test-feedback.mjs --production",
     "test:home": "node scripts/test-feedback.mjs --homepage",
     "test:marketplace": "node scripts/test-feedback.mjs --marketplace",
-    "test:auth": "node node_modules/@playwright/test/cli.js test --config=playwright.auth.config.ts",
+    "test:auth": "node scripts/test-deployment.mjs --auth-only",
     "prepare:reference-qa": "node scripts/prepare-reference-qa.mjs",
     "db:check": "node scripts/check-sql.mjs",
     "supabase:check": "node --env-file-if-exists=.env.local scripts/check-supabase.mjs",
@@ -30,7 +30,8 @@
     "db:tests:prepare": "node --env-file-if-exists=.env.local scripts/prepare-db-tests.mjs",
     "db:first:prepare": "node --env-file-if-exists=.env.local scripts/prepare-first-migration.mjs --prepare",
     "db:first:check": "node --env-file-if-exists=.env.local scripts/prepare-first-migration.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run db:check && npm run test && npm run build"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run db:check && npm run test && npm run build",
+    "test:deployment": "node scripts/test-deployment.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

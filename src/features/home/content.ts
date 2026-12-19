@@ -1,4 +1,4 @@
-import hero from "../../../public/images/home/hero.webp";
+import hero from "../../../public/images/home/langtang-sunset.webp";
 import mustang from "../../../public/images/home/mustang.webp";
 import pokhara from "../../../public/images/home/pokhara.webp";
 import chitwan from "../../../public/images/home/chitwan.webp";
@@ -14,6 +14,7 @@ import dolpo from "../../../public/images/home/dolpo-guide.webp";
 import monsoon from "../../../public/images/home/monsoon-guide.webp";
 import teahouse from "../../../public/images/home/teahouse-guide.webp";
 import permits from "../../../public/images/home/permits-guide.webp";
+import type { JourneyDestination } from "./planning";
 
 export const heroImage = hero;
 
@@ -71,6 +72,8 @@ export type JourneyPreview = {
   id: string;
   title: string;
   place: string;
+  planningDestination: JourneyDestination;
+  planningNote?: string;
   region: "mustang" | "annapurna" | "terai" | "west" | "heritage" | "everest";
   days: number;
   category: "trek" | "culture" | "wildlife" | "flight";
@@ -86,6 +89,7 @@ export const journeyPreviews: readonly JourneyPreview[] = [
     id: "mustang",
     title: "Upper Mustang Overland 4×4 Expedition",
     place: "Upper Mustang",
+    planningDestination: "mustang",
     region: "mustang",
     days: 10,
     category: "culture",
@@ -100,6 +104,7 @@ export const journeyPreviews: readonly JourneyPreview[] = [
     id: "annapurna",
     title: "Annapurna Sanctuary & Poon Hill Dawn",
     place: "Annapurna Sanctuary",
+    planningDestination: "annapurna",
     region: "annapurna",
     days: 12,
     category: "trek",
@@ -114,6 +119,7 @@ export const journeyPreviews: readonly JourneyPreview[] = [
     id: "chitwan",
     title: "Chitwan Wildlife & River Canoe Journey",
     place: "Chitwan National Park",
+    planningDestination: "chitwan",
     region: "terai",
     days: 4,
     category: "wildlife",
@@ -128,6 +134,7 @@ export const journeyPreviews: readonly JourneyPreview[] = [
     id: "rara",
     title: "Rara Lake Wilderness Camping Trail",
     place: "Mugu, Karnali",
+    planningDestination: "rara",
     region: "west",
     days: 8,
     category: "trek",
@@ -142,6 +149,9 @@ export const journeyPreviews: readonly JourneyPreview[] = [
     id: "heritage",
     title: "Sacred Valley & Newari Living Heritage",
     place: "Kathmandu & Bandipur",
+    planningDestination: "bandipur",
+    planningNote:
+      "Start your brief with Bandipur if you haven’t chosen a destination. This journey idea also visits Kathmandu.",
     region: "heritage",
     days: 6,
     category: "culture",
@@ -156,6 +166,7 @@ export const journeyPreviews: readonly JourneyPreview[] = [
     id: "everest",
     title: "Everest by Air: A Himalayan Perspective",
     place: "Khumbu Region",
+    planningDestination: "everest",
     region: "everest",
     days: 1,
     category: "flight",
