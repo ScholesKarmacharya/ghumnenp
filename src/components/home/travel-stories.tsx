@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { storyPreviews } from "@/features/home/content";
 import { SectionHeading } from "./section-heading";
 
@@ -8,7 +9,7 @@ export function TravelStories() {
     <section
       id="travel-guides"
       aria-labelledby="stories-title"
-      className="bg-home-inset py-10"
+      className="border-y border-border bg-home-inset py-14 sm:py-20"
     >
       <div className="home-container">
         <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -18,22 +19,27 @@ export function TravelStories() {
             title="Travel stories & field guides."
             description="A first look at the stories and practical guides planned for Ghumne. Editorial previews; full guides are in preparation."
           />
-          <span className="text-sm font-medium text-muted">
-            The journey behind the journey
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="text-sm font-medium text-muted">
+              The journey behind the journey
+            </span>
+            <Link href="/faq" className="home-text-link">
+              Read the planning FAQ
+            </Link>
           </span>
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <article className="overflow-hidden rounded-lg bg-white shadow-sm lg:col-span-7">
-            <div className="relative h-80 lg:h-96">
+          <article className="home-journey overflow-hidden rounded-card border border-border bg-surface shadow-card lg:col-span-7">
+            <div className="home-guide-image relative h-80 overflow-hidden lg:h-96">
               <Image
                 src={lead.image}
                 alt={lead.alt}
                 fill
                 sizes="(max-width: 1023px) 100vw, 60vw"
                 placeholder="blur"
-                className="object-cover"
+                className="home-card-image object-cover"
               />
-              <span className="absolute top-4 left-4 rounded-control bg-white/95 px-3 py-1 text-xs font-semibold text-primary">
+              <span className="absolute top-4 left-4 rounded-pill bg-white/95 px-3 py-1 text-xs font-semibold text-primary shadow-sm">
                 {lead.category}
               </span>
             </div>
@@ -61,16 +67,16 @@ export function TravelStories() {
             {stories.map((story) => (
               <article
                 key={story.title}
-                className="flex flex-wrap items-start gap-4 rounded-lg bg-white p-4 shadow-sm"
+                className="home-journey flex flex-wrap items-start gap-4 rounded-card border border-border bg-surface p-4 shadow-card sm:p-5"
               >
-                <div className="relative size-20 shrink-0 overflow-hidden rounded sm:size-28">
+                <div className="home-guide-image relative size-20 shrink-0 overflow-hidden rounded sm:size-28">
                   <Image
                     src={story.image}
                     alt={story.alt}
                     fill
                     sizes="112px"
                     placeholder="blur"
-                    className="object-cover"
+                    className="home-card-image object-cover"
                   />
                 </div>
                 <div className="min-w-0 flex-1 basis-40 space-y-2">

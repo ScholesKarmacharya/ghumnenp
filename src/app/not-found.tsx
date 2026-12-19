@@ -23,7 +23,17 @@ export default function NotFound() {
           headingAs="h1"
           title="We couldn't find that page"
           description="The link may have changed. Return home to continue exploring."
-          action={<ButtonLink href="/">Return home</ButtonLink>}
+          action={
+            <>
+              <ButtonLink href="/">Return home</ButtonLink>
+              <ButtonLink href="/packages" variant="secondary">
+                Browse travel packages
+              </ButtonLink>
+              <ButtonLink href="/#destinations" variant="secondary">
+                Explore destinations
+              </ButtonLink>
+            </>
+          }
         />
       </main>
       <SiteFooter />

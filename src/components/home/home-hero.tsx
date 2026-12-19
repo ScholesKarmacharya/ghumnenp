@@ -1,78 +1,81 @@
 import Image from "next/image";
-import { heroImage } from "@/features/home/content";
+import Link from "next/link";
+import { destinations, heroImage } from "@/features/home/content";
 import { hubs, seasons, type HomeSearch } from "@/features/home/planning";
+import { destinationSlug } from "@/features/search/query";
 import { Icon } from "./icon";
 
 export function HomeHero({ search }: { search: HomeSearch }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative flex min-h-[760px] flex-col justify-between bg-primary text-white lg:min-h-[862px]"
+      className="relative flex flex-col justify-between bg-primary text-white lg:min-h-[862px]"
     >
       <div className="absolute inset-0 overflow-hidden">
         <Image
           src={heroImage}
-          alt="The Himalayan skyline above mist-filled valleys at dawn"
+          alt="Sunset over the Himalayan ridges of Langtang National Park, Nepal"
           fill
           sizes="100vw"
           fetchPriority="high"
           loading="eager"
           placeholder="blur"
-          className="object-cover object-center"
+          className="home-hero-image object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,39,35,1),rgba(0,39,35,0.6)_55%,rgba(0,39,35,0.4)),linear-gradient(90deg,rgba(0,39,35,0.8),transparent,rgba(0,39,35,0.4))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,39,35,0.98),rgba(0,39,35,0.62)_52%,rgba(0,39,35,0.32)),linear-gradient(90deg,rgba(0,39,35,0.82)_0%,rgba(0,39,35,0.25)_55%,rgba(0,39,35,0.45))]" />
       </div>
-      <div className="relative mx-auto flex w-full max-w-home flex-1 items-center px-5 py-20 lg:px-12 lg:pt-32 lg:pb-20">
-        <div className="max-w-3xl space-y-4">
-          <p className="inline-flex items-center gap-2 rounded-control bg-white/15 px-3 py-2 text-xs font-semibold tracking-wider uppercase">
-            <span className="size-1.5 rounded-full bg-terracotta" />
-            Discover · Compare · Plan
-          </p>
+      <div className="relative mx-auto flex w-full max-w-home flex-1 items-center px-5 py-12 sm:py-16 lg:px-12 lg:pt-36 lg:pb-24">
+        <div className="max-w-[46rem] space-y-5">
           <h1
             id="hero-title"
-            className="font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.02em]"
+            className="home-hero-entrance font-display text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1.05] font-semibold tracking-[-0.02em]"
           >
-            Your next story starts in{" "}
-            <span className="font-normal text-sand italic">Nepal.</span>
+            Your next story starts in Nepal.
           </h1>
-          <p className="max-w-2xl text-lg leading-[1.65] text-white/90">
-            Discover extraordinary places, explore journey ideas, and craft a
-            trip around your time, budget, and interests across the roof of the
-            world.
+          <p className="home-hero-entrance home-hero-description max-w-xl text-base leading-[1.65] text-white/90 lg:text-lg">
+            Discover Nepal and create a personal trip brief today. We’re
+            building a marketplace to discover and compare travel packages from
+            multiple agencies. Live offers and agency matching are not available
+            yet.
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
+          <div className="home-hero-entrance home-hero-actions flex flex-wrap gap-4 pt-3">
             <a
-              href="#featured-packages"
-              className="home-action bg-white text-primary hover:bg-sand focus-visible:outline-sand"
+              href="#trip-finder"
+              className="home-action home-planning-link home-photo-link border border-transparent bg-white px-7 text-primary shadow-lg hover:bg-sand"
             >
-              Explore Packages
+              Create your trip brief
               <Icon name="diagonal" />
             </a>
             <a
-              href="#trip-finder"
-              className="home-action border border-white/30 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-sand"
+              href="/packages"
+              className="home-action home-photo-link border border-white/40 bg-white/10 px-7 text-white backdrop-blur-sm hover:bg-white/20"
             >
               <Icon name="tune" />
-              Find My Trip
+              Explore package discovery
             </a>
           </div>
+          <p className="home-hero-entrance max-w-xl text-sm leading-relaxed text-white/85">
+            New to Ghumne? Search below to explore packages, or build a trip
+            brief to shape your own journey — both take about a minute.
+          </p>
         </div>
       </div>
-      <div className="relative z-10 mx-auto -mb-12 w-full max-w-home px-5 lg:px-12">
+      <div className="relative z-10 mx-auto -mb-6 w-full max-w-home px-5 lg:-mb-12 lg:px-12">
         <form
-          action="/#destinations"
+          data-home-search
+          action="/packages"
           method="get"
-          aria-label="Explore destination previews"
-          className="rounded-lg bg-white p-3 text-foreground shadow-xl lg:p-4"
+          aria-label="Search agency packages"
+          className="rounded-2xl bg-surface p-3 text-foreground shadow-lift ring-1 ring-black/10 lg:p-4"
         >
-          <div className="grid items-end gap-2 md:grid-cols-2 lg:grid-cols-[2fr_1.15fr_1.15fr_1fr_auto]">
-            <div className="home-search-field">
+          <div className="grid items-end gap-x-2 gap-y-1 min-[360px]:grid-cols-2 lg:grid-cols-[2fr_1.15fr_1.15fr_1fr_auto] lg:gap-2">
+            <div className="home-search-field min-[360px]:col-span-2 lg:col-span-1">
               <label htmlFor="home-destination">Destination</label>
               <div>
                 <Icon name="pin" />
                 <input
                   id="home-destination"
-                  name="q"
+                  name="destination"
                   type="search"
                   maxLength={100}
                   defaultValue={search.q}
@@ -84,7 +87,11 @@ export function HomeHero({ search }: { search: HomeSearch }) {
               <label htmlFor="home-hub">Starting hub</label>
               <div>
                 <Icon name="compass" />
-                <select id="home-hub" name="hub" defaultValue={search.hub}>
+                <select
+                  id="home-hub"
+                  name="departure"
+                  defaultValue={search.hub}
+                >
                   {hubs.map((hub) => (
                     <option key={hub}>{hub}</option>
                   ))}
@@ -123,16 +130,40 @@ export function HomeHero({ search }: { search: HomeSearch }) {
             </div>
             <button
               type="submit"
-              className="home-action w-full bg-primary text-white hover:bg-primary-hover"
+              className="home-action w-full bg-primary px-7 text-white hover:bg-primary-hover"
             >
               <Icon name="search" />
               Search
             </button>
           </div>
-          <p className="mt-2 px-2 text-xs leading-relaxed text-muted">
-            Search editorial destination previews. Hub, season, and group size
-            carry into your planning brief.
+          <p className="mt-3 border-t border-border px-2 pt-3 text-sm leading-relaxed text-muted">
+            Set discovery preferences. Season is a preference, not an
+            availability check.
           </p>
+          <div
+            className="mt-3 flex flex-wrap items-center gap-2 px-2"
+            aria-label="Popular destinations"
+          >
+            <span className="text-sm font-medium text-muted">Popular</span>
+            {destinations.map((destination) => {
+              const query = new URLSearchParams({
+                destination: destinationSlug(destination.name),
+                departure: search.hub,
+                season: search.season,
+                travelers: String(search.travelers),
+              });
+              return (
+                <Link
+                  key={destination.name}
+                  href={`/packages?${query.toString()}`}
+                  aria-label={`Search packages for ${destination.name}`}
+                  className="inline-flex min-h-control items-center rounded-pill border border-border bg-home-inset px-3.5 py-1.5 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-surface"
+                >
+                  {destination.name}
+                </Link>
+              );
+            })}
+          </div>
         </form>
       </div>
     </section>

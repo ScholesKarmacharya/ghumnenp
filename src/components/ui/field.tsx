@@ -10,7 +10,7 @@ export type FieldProps = {
 };
 
 export const fieldControlStyles =
-  "w-full min-w-0 min-h-control rounded-control border border-border-strong bg-surface px-3 py-2 text-body placeholder:text-muted disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted aria-invalid:border-danger aria-invalid:outline-danger";
+  "w-full min-w-0 min-h-control rounded-control border border-border-strong bg-surface px-3.5 py-2 text-body shadow-[inset_0_1px_2px_rgb(38_52_47/0.05)] transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-primary focus-visible:border-primary disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted disabled:shadow-none aria-invalid:border-danger aria-invalid:outline-danger";
 
 export function fieldDescription(
   { id, hint, error }: Pick<FieldProps, "id" | "hint" | "error">,

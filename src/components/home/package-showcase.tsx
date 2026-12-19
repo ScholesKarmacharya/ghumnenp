@@ -3,7 +3,11 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { JourneyPreview } from "@/features/home/content";
-import { filterJourneyPreviews } from "@/features/home/planning";
+import {
+  filterJourneyPreviews,
+  journeyPlannerHref,
+  type PlannerPreferences,
+} from "@/features/home/planning";
 import { EmptyState } from "@/components/ui/feedback";
 import { SectionHeading } from "./section-heading";
 import { Icon } from "./icon";
@@ -11,15 +15,19 @@ import { Icon } from "./icon";
 const regions = [
   ["all", "All Regions"],
   ["annapurna", "Annapurna"],
-  ["mustang", "Mustang & Dolpo"],
+  ["mustang", "Mustang"],
   ["everest", "Everest & Khumbu"],
-  ["terai", "Chitwan & Bardia"],
+  ["terai", "Chitwan"],
+  ["west", "Western Nepal"],
+  ["heritage", "Heritage"],
 ] as const;
 
 export function PackageShowcase({
   items,
+  search,
 }: {
   items: readonly JourneyPreview[];
+  search: PlannerPreferences;
 }) {
   const [region, setRegion] = useState("all");
   const [duration, setDuration] = useState("all");
@@ -34,7 +42,7 @@ export function PackageShowcase({
     <section
       id="featured-packages"
       aria-labelledby="packages-title"
-      className="bg-home-inset py-10"
+      className="border-y border-border bg-surface py-14 sm:py-20"
     >
       <div className="home-container">
         <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -42,16 +50,16 @@ export function PackageShowcase({
             id="packages-title"
             eyebrow="Ideas for your next journey"
             title="Journeys worth taking."
-            description="Explore the kind of journeys Ghumne is being built for. These itinerary previews are inspiration, not agency offers."
+            description="Mountain trails, river mornings, and living heritage. Choose an idea to help shape your own trip brief."
           />
           <p className="flex shrink-0 items-center gap-2 text-sm text-muted">
             <Icon name="compass" />
             Itinerary previews
           </p>
         </div>
-        <p className="mb-5 rounded-lg border border-border bg-white px-4 py-3 text-sm text-muted">
-          No live agency packages are published here. Preview itineraries have
-          no quoted price, confirmed inclusions, or availability.
+        <p className="mb-6 rounded-control border border-border border-l-4 border-l-terracotta bg-home-inset px-4 py-3 text-sm leading-relaxed text-muted">
+          These are itinerary ideas, not agency offers. Live packages, prices,
+          and confirmed availability are not available yet.
         </p>
         <div
           className="mb-6 flex flex-wrap items-center gap-2"
@@ -63,7 +71,7 @@ export function PackageShowcase({
               type="button"
               aria-pressed={region === value}
               onClick={() => setRegion(value)}
-              className={`home-filter ${region === value ? "bg-primary text-white" : "bg-white text-foreground"}`}
+              className={`home-filter ${region === value ? "border-primary bg-primary font-semibold text-white shadow-sm" : ""}`}
             >
               {label}
             </button>
@@ -73,7 +81,7 @@ export function PackageShowcase({
             className="mx-1 hidden h-5 w-px bg-border md:block"
           />
           {[
-            ["short", "Under 7 Days"],
+            ["short", "1–7 Days"],
             ["long", "8–14 Days"],
           ].map(([value, label]) => (
             <button
@@ -81,7 +89,7 @@ export function PackageShowcase({
               type="button"
               aria-pressed={duration === value}
               onClick={() => setDuration(duration === value ? "all" : value!)}
-              className={`home-filter ${duration === value ? "bg-primary text-white" : "bg-white text-foreground"}`}
+              className={`home-filter ${duration === value ? "border-primary bg-primary font-semibold text-white shadow-sm" : ""}`}
             >
               {label}
             </button>
@@ -90,7 +98,7 @@ export function PackageShowcase({
             type="button"
             aria-pressed={cultural}
             onClick={() => setCultural(!cultural)}
-            className={`home-filter ${cultural ? "bg-primary text-white" : "bg-white text-foreground"}`}
+            className={`home-filter ${cultural ? "border-primary bg-primary font-semibold text-white shadow-sm" : ""}`}
           >
             Cultural & Wildlife
           </button>
@@ -114,11 +122,11 @@ export function PackageShowcase({
             }
           />
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:thin]">
             {visible.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-lg bg-white shadow-sm"
+                className="home-journey flex w-[82vw] max-w-[420px] shrink-0 snap-start flex-col overflow-hidden rounded-card border border-border bg-surface shadow-card sm:w-[380px] lg:w-[400px]"
                 data-journey-preview
               >
                 <div className="relative h-56 overflow-hidden">
@@ -128,19 +136,19 @@ export function PackageShowcase({
                     fill
                     sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     placeholder="blur"
-                    className="object-cover"
+                    className="home-card-image object-cover"
                   />
-                  <p className="absolute top-3 left-3 rounded-control bg-white/95 px-2.5 py-1 text-xs font-semibold text-primary">
+                  <p className="absolute top-3 left-3 rounded-pill bg-white/95 px-3 py-1 text-xs font-semibold text-primary shadow-sm">
                     {item.place}
                   </p>
-                  <p className="absolute right-3 bottom-3 rounded bg-primary/95 px-2 py-1 text-xs text-white">
+                  <p className="absolute right-3 bottom-3 rounded-pill bg-primary/95 px-2.5 py-1 text-xs font-medium text-white shadow-sm">
                     Example · {item.days} {item.days === 1 ? "day" : "days"}
                   </p>
                 </div>
-                <div className="flex flex-1 flex-col p-4">
-                  <p className="mb-2 flex items-center gap-1.5 text-xs text-muted">
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="mb-2 flex items-center gap-1.5 text-sm text-muted">
                     <Icon name="compass" className="size-4" />
-                    Illustrative itinerary · No agency listing
+                    Itinerary idea
                   </p>
                   <h3 className="font-display text-xl leading-[1.35] font-semibold">
                     {item.title}
@@ -159,21 +167,24 @@ export function PackageShowcase({
                     {item.interests.map((interest) => (
                       <li
                         key={interest}
-                        className="rounded bg-home-inset px-2 py-1 text-xs text-muted"
+                        className="rounded-pill border border-border bg-home-inset px-2.5 py-1 text-sm text-muted"
                       >
                         {interest}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                    <div className="text-xs text-muted">
-                      Price & availability
-                      <span className="mt-1 block text-sm font-semibold text-primary">
-                        Not published
-                      </span>
-                    </div>
+                  {item.planningNote && (
+                    <p className="mb-4 text-sm leading-relaxed text-muted">
+                      {item.planningNote}
+                    </p>
+                  )}
+                  <div className="mt-auto flex flex-wrap items-center justify-end gap-3 border-t border-border pt-4">
                     <a
-                      href={`/?q=${encodeURIComponent(item.place)}#trip-finder`}
+                      href={journeyPlannerHref(
+                        item.planningDestination,
+                        search,
+                      )}
+                      data-planning-destination={item.planningDestination}
                       className="home-action bg-primary px-4 py-2 text-sm text-white hover:bg-primary-hover"
                     >
                       Plan a similar trip

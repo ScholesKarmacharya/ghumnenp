@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { destinations } from "@/features/home/content";
 import { matchesDestination, type HomeSearch } from "@/features/home/planning";
+import { destinationSlug } from "@/features/search/query";
 import { EmptyState } from "@/components/ui/feedback";
 import { Icon } from "./icon";
 import { SectionHeading } from "./section-heading";
@@ -14,14 +15,14 @@ export function DestinationGrid({ search }: { search: HomeSearch }) {
     <section
       id="destinations"
       aria-labelledby="destinations-title"
-      className="home-container pt-28 pb-10 lg:pt-32"
+      className="home-container pt-14 pb-16 sm:pt-16 lg:pt-20 lg:pb-24"
     >
       <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <SectionHeading
           id="destinations-title"
           eyebrow="Topography & regions"
           title="Where will Nepal take you?"
-          description="From high Himalayan landscapes to subtropical jungles and ancient Newari streets. A little inspiration for your next chapter."
+          description="From Himalayan landscapes to jungles and Newari streets. Select a destination to open package discovery and set your travel preferences."
         />
         <a href="#trip-finder" className="home-text-link shrink-0">
           Build your trip brief
@@ -53,15 +54,15 @@ export function DestinationGrid({ search }: { search: HomeSearch }) {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
           {visible.map((destination, index) => {
             const query = new URLSearchParams({
-              q: destination.name,
-              hub: search.hub,
+              destination: destinationSlug(destination.name),
+              departure: search.hub,
               season: search.season,
               travelers: String(search.travelers),
             });
             return (
               <article
                 key={destination.name}
-                className={`relative flex min-h-80 flex-col justify-end overflow-hidden rounded-lg bg-primary p-6 text-white ${destination.wide ? `md:min-h-[380px] lg:min-h-[440px] ${index === 0 ? "lg:col-span-7" : "lg:col-span-5"}` : "lg:col-span-4"}`}
+                className={`home-destination relative flex min-h-80 flex-col justify-end overflow-hidden rounded-card bg-primary p-6 text-white shadow-card ring-1 ring-black/10 ${destination.wide ? `md:min-h-[380px] lg:min-h-[440px] ${index === 0 ? "lg:col-span-7" : "lg:col-span-5"}` : "lg:col-span-4"}`}
               >
                 <Image
                   src={destination.image}
@@ -73,11 +74,11 @@ export function DestinationGrid({ search }: { search: HomeSearch }) {
                       : "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   }
                   placeholder="blur"
-                  className="object-cover"
+                  className="home-card-image object-cover"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,39,35,0.97),rgba(0,39,35,0.55)_45%,transparent)]" />
-                <div className="relative space-y-2">
-                  <p className="text-xs font-semibold tracking-wider text-white/90 uppercase">
+                <div className="relative space-y-2.5">
+                  <p className="inline-flex items-center rounded-pill border border-white/25 bg-white/15 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
                     {destination.region}
                   </p>
                   <h3
@@ -89,11 +90,16 @@ export function DestinationGrid({ search }: { search: HomeSearch }) {
                     {destination.description}
                   </p>
                   <Link
-                    href={`/?${query.toString()}#trip-finder`}
-                    className="inline-flex min-h-control max-w-full flex-wrap items-center gap-2 text-sm font-semibold text-sand underline-offset-4 hover:underline"
+                    href={`/packages?${query.toString()}`}
+                    className="home-photo-link inline-flex min-h-control max-w-full flex-wrap items-center gap-2.5 rounded text-sm font-semibold text-sand underline-offset-4 hover:underline"
                   >
-                    Plan a {destination.name} trip
-                    <Icon name="arrow" className="size-4" />
+                    Explore {destination.name} packages
+                    <span
+                      className="home-card-arrow border-white/40 bg-white/15 backdrop-blur-sm"
+                      aria-hidden="true"
+                    >
+                      <Icon name="arrow" className="size-4" />
+                    </span>
                   </Link>
                 </div>
               </article>
@@ -101,9 +107,9 @@ export function DestinationGrid({ search }: { search: HomeSearch }) {
           })}
         </div>
       )}
-      <p className="mt-4 text-xs text-muted">
-        Editorial destination previews with imagery from the approved design.
-        Live package counts are not available.
+      <p className="mt-4 text-sm text-muted">
+        Explore places now. Agency offers will appear in discovery when the
+        marketplace is ready.
       </p>
     </section>
   );

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 
@@ -27,13 +27,47 @@ const editorial = localFont({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+let metadataBase: URL | undefined;
+if (siteUrl) {
+  try {
+    metadataBase = new URL(siteUrl);
+  } catch {
+    metadataBase = undefined;
+  }
+}
+
+const title = "Ghumne — Discover Nepal. Plan your trip.";
+const description =
+  "Discover Nepal and plan a trip around your budget, available days, and interests.";
+const ogImage = {
+  url: "/images/home/langtang-sunset.webp",
+  alt: "Sunset over the Himalayan ridges of Langtang National Park, Nepal",
+};
+
 export const metadata: Metadata = {
+  ...(metadataBase ? { metadataBase } : {}),
   title: {
-    default: "Ghumne — Discover Nepal. Plan your trip.",
+    default: title,
     template: "%s | Ghumne",
   },
-  description:
-    "Discover Nepal and plan a trip around your budget, available days, and interests.",
+  description,
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [ogImage.url],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#173D38",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

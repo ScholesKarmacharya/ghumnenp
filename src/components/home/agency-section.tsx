@@ -5,7 +5,7 @@ export function AgencySection() {
     <section
       id="for-agencies"
       aria-labelledby="agencies-title"
-      className="relative overflow-hidden bg-primary py-10 text-white"
+      className="relative overflow-hidden bg-[linear-gradient(120deg,var(--color-primary-hover),var(--color-primary)_55%,var(--color-primary-hover))] py-16 text-white sm:py-24"
     >
       <div
         aria-hidden="true"
@@ -25,14 +25,18 @@ export function AgencySection() {
       </div>
       <div className="home-container relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
-          <p className="inline-flex rounded-control bg-white/10 px-3 py-2 text-xs font-semibold tracking-wider uppercase">
+          <p className="inline-flex items-center gap-2 text-sm font-medium text-sand">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rounded-full bg-terracotta"
+            />
             For Nepal travel providers
           </p>
           <h2
             id="agencies-title"
             className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-semibold tracking-tight"
           >
-            Take your travel business further with Ghumne.
+            Take your travel business further.
           </h2>
           <p className="max-w-xl text-lg leading-relaxed text-white/90">
             A dedicated home for Nepal’s travel experiences. Ghumne is being
@@ -56,29 +60,31 @@ export function AgencySection() {
           <div className="flex flex-wrap gap-4 pt-2">
             <a
               href="#agency-process"
+              aria-describedby="partner-status"
               className="home-action bg-white text-primary hover:bg-sand"
             >
-              Our publishing approach
+              How agency publishing will work
               <Icon name="arrow" />
             </a>
             <a
               href="#trip-finder"
-              className="home-action border border-white/30 bg-white/10 text-white"
+              className="home-action home-planning-link border border-white/30 bg-white/10 text-white"
             >
               Explore trip planning
               <Icon name="compass" />
             </a>
           </div>
+          <p id="partner-status" className="text-sm text-white/90">
+            Partner onboarding is coming soon.
+          </p>
         </div>
         <article
           id="agency-process"
-          className="rounded-2xl bg-white p-6 text-foreground shadow-xl lg:col-span-5"
+          className="rounded-3xl bg-surface p-6 text-foreground shadow-lift ring-1 ring-black/10 sm:p-8 lg:col-span-5"
         >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-3">
             <div>
-              <p className="text-xs tracking-wider text-muted uppercase">
-                In preparation
-              </p>
+              <p className="text-sm font-medium text-muted">In preparation</p>
               <h3 className="mt-1 font-display text-xl font-semibold text-primary">
                 A considered publishing process
               </h3>

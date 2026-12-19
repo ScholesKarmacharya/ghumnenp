@@ -17,6 +17,8 @@ const paths = {
   check: "m5 12 4 4L19 6",
   download: "M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4",
   compass: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-6-3-2 4-4 2 2-4 4-2Z",
+  heart:
+    "M12 20.7C6.4 16.9 3 13.6 3 9.8 3 6.9 5.1 4.9 7.7 4.9c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.6 0 4.7 2 4.7 4.9 0 3.8-3.4 7.1-9 10.9Z",
 };
 export type IconName = keyof typeof paths;
 export function Icon({

@@ -1,0 +1,16 @@
+[
+  {
+    "file": "langtang-sunset.webp",
+    "title": "Sunset in the Himalayas",
+    "location": "Langtang National Park, Nepal",
+    "author": "Sergey Pesterev",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_in_the_Himalayas.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Sunset_in_the_Himalayas.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "originalWidth": 7360,
+    "originalHeight": 4912,
+    "outputWidth": 2560,
+    "changes": "Resized and converted to WebP; responsive cropping and a dark overlay in the homepage hero. Adapted image licensed under CC BY-SA 4.0."
+  }
+]

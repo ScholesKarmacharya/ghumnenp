@@ -16,7 +16,7 @@ export function EmptyState({
   return (
     <section aria-label={title} className="max-w-reading space-y-4 py-8">
       <Heading>{title}</Heading>
-      <p className="text-muted">{description}</p>
+      <p className="leading-relaxed text-muted">{description}</p>
       {action && <div className="flex flex-wrap gap-3 pt-2">{action}</div>}
     </section>
   );

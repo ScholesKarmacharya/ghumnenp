@@ -21,6 +21,8 @@
     "test:feedback": "node scripts/test-feedback.mjs",
     "test:feedback:production": "node scripts/test-feedback.mjs --production",
     "test:home": "node scripts/test-feedback.mjs --homepage",
+    "test:marketplace": "node scripts/test-feedback.mjs --marketplace",
+    "test:auth": "node node_modules/@playwright/test/cli.js test --config=playwright.auth.config.ts",
     "prepare:reference-qa": "node scripts/prepare-reference-qa.mjs",
     "db:check": "node scripts/check-sql.mjs",
     "supabase:check": "node --env-file-if-exists=.env.local scripts/check-supabase.mjs",

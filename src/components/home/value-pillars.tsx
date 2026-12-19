@@ -1,39 +1,33 @@
-import { Icon, type IconName } from "./icon";
+import Link from "next/link";
+import { Icon } from "./icon";
 import { SectionHeading } from "./section-heading";
 
-const pillars: readonly {
+const steps: readonly {
   title: string;
-  label: string;
   description: string;
-  icon: IconName;
+  href: string;
+  cta: string;
 }[] = [
   {
-    title: "Discover Across Nepal",
-    label: "Unbiased exploration",
+    title: "Search a destination",
     description:
-      "Start with the places, landscapes, and travel experiences that speak to you.",
-    icon: "map",
+      "Start with a place — Mustang, Pokhara, Chitwan or somewhere new. Add your group size and dates as preferences, not commitments.",
+    href: "#destinations",
+    cta: "Browse destinations",
   },
   {
-    title: "Compare with Context",
-    label: "A considered marketplace",
+    title: "Compare packages",
     description:
-      "The marketplace is being built to bring eligible agency offers together with clear inclusions and group quotes.",
-    icon: "compare",
+      "See whole-group prices, what is included and not included, and day-by-day plans side by side. Live agency offers are on the way — no booking or payment happens here yet.",
+    href: "/packages",
+    cta: "Browse packages",
   },
   {
-    title: "Plan Around Your Budget",
-    label: "Clarity before commitment",
+    title: "Create your trip brief",
     description:
-      "Keep your whole group, time, and priorities in view. Unavailable prices are never treated as zero.",
-    icon: "wallet",
-  },
-  {
-    title: "Your Journey, Your Way",
-    label: "Personal planning",
-    description:
-      "Shape a trip brief that reflects your interests, then take the next step when agency offers become available.",
-    icon: "chat",
+      "Answer a few questions about your pace, budget and interests. The brief stays in this browser — download it for your planning; agencies cannot see it yet.",
+    href: "#trip-finder",
+    cta: "Build your trip brief",
   },
 ];
 
@@ -41,32 +35,40 @@ export function ValuePillars() {
   return (
     <section
       aria-labelledby="principles-title"
-      className="home-container py-10"
+      className="home-container py-14 sm:py-20"
     >
       <div className="mx-auto mb-10 max-w-4xl text-center">
         <SectionHeading
+          centered
           className="max-w-none"
           id="principles-title"
-          eyebrow="Clear principles"
-          title="Built with intention for Nepal travelers."
-          description="A clearer way to discover places, consider journeys, and plan around what matters to you."
+          eyebrow="New to Ghumne"
+          title="Three steps to your Nepal trip."
+          description="You do not need an account or a fixed plan to start. Pick a place, look at real package details, then shape the trip around you."
         />
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {pillars.map((pillar, index) => (
-          <article key={pillar.title} className="rounded-lg bg-home-inset p-6">
-            <div className="mb-4 flex size-12 items-center justify-center rounded bg-white text-primary shadow-sm">
-              <Icon name={pillar.icon} className="size-6" />
-            </div>
-            <p className="mb-2 font-mono text-xs leading-relaxed text-muted uppercase">
-              0{index + 1} / {pillar.label}
-            </p>
+      <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
+        {steps.map((step, index) => (
+          <article
+            key={step.title}
+            className="border-t-2 border-primary/25 pt-6"
+          >
+            <span
+              aria-hidden="true"
+              className="mb-5 flex size-11 items-center justify-center rounded-full bg-primary font-display text-lg font-semibold text-white shadow-sm"
+            >
+              {index + 1}
+            </span>
             <h3 className="font-display text-xl leading-[1.35] font-semibold">
-              {pillar.title}
+              {step.title}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              {pillar.description}
+              {step.description}
             </p>
+            <Link href={step.href} className="home-text-link mt-4">
+              {step.cta}
+              <Icon name="arrow" className="size-4" />
+            </Link>
           </article>
         ))}
       </div>

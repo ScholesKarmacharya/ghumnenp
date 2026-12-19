@@ -14,6 +14,18 @@ if (
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Legacy/malformed query-token links are rejected; never echo their URL in dev logs.
+  logging: {
+    incomingRequests: {
+      ignore: [
+        /^\/auth(?:\/|\?|$)/,
+        /^\/login(?:\?|$)/,
+        /^\/signup(?:\?|$)/,
+        /^\/(?:forgot|reset)-password(?:\/|\?|$)/,
+        /^\/account(?:\/|\?|$)/,
+      ],
+    },
+  },
 };
 
 export default nextConfig;
