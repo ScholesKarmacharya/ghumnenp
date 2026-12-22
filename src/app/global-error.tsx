@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/discovery/locale";
 import { Button } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/feedback";
 import { ButtonLink } from "@/components/ui/link";
@@ -26,7 +27,9 @@ export default function GlobalError({
             description="Ghumne couldn't load. Please try again or return to the home page."
             action={
               <>
-                <Button onClick={reset}>Try again</Button>
+                <Button onClick={reset}>
+                  <T>{"Try again"}</T>
+                </Button>
                 <ButtonLink href="/" variant="secondary">
                   Return home
                 </ButtonLink>

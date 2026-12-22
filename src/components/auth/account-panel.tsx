@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/discovery/locale";
 import {
   useCallback,
   useEffect,
@@ -370,7 +371,9 @@ export function AccountPanel({ mock }: { mock: boolean }) {
         <>
           <dl className="space-y-3 rounded-control border border-border bg-background p-4">
             <div className="space-y-1">
-              <dt className="text-sm text-muted">Email address</dt>
+              <dt className="text-sm text-muted">
+                <T>{"Email address"}</T>
+              </dt>
               <dd className="font-medium [overflow-wrap:anywhere]">
                 {account.email}
               </dd>
@@ -409,7 +412,7 @@ export function AccountPanel({ mock }: { mock: boolean }) {
                 isLoading={saving}
                 loadingLabel="Saving name…"
               >
-                Save display name
+                <T>{"Save display name"}</T>
               </Button>
             </fieldset>
           </form>
@@ -434,7 +437,7 @@ export function AccountPanel({ mock }: { mock: boolean }) {
           className="space-y-3 rounded-control border border-border bg-background p-4"
         >
           <h2 className="font-display text-2xl text-primary">
-            {copy[view === "ready" ? "unavailable" : view][0]}
+            <T>{copy[view === "ready" ? "unavailable" : view][0]}</T>
           </h2>
           <p className="leading-relaxed text-muted">
             {copy[view === "ready" ? "unavailable" : view][1]}
@@ -450,33 +453,35 @@ export function AccountPanel({ mock }: { mock: boolean }) {
       )}
       <div className="flex flex-wrap gap-3 border-t border-border pt-5">
         <ButtonLink href="/login" variant="secondary" prefetch={false}>
-          Back to sign in
+          <T>{"Back to sign in"}</T>
         </ButtonLink>
         {["unavailable", "missing", "conflict"].includes(view) && (
           <Button variant="secondary" onClick={() => void load()}>
-            Reload account
+            <T>{"Reload account"}</T>
           </Button>
         )}
       </div>
-      <div className="space-y-3 border-t border-border pt-5">
-        <p className="text-sm leading-relaxed text-muted">
-          Sign out of this browser session. Other devices are unaffected. Server
-          revocation may be unavailable.
-        </p>
-        <Button
-          variant="secondary"
-          className="w-full"
-          onClick={() => void logout()}
-          disabled={
-            !hydrated ||
-            view === "signing_out" ||
-            view === "signed_out" ||
-            view === "uncertain"
-          }
-        >
-          Sign out on this device
-        </Button>
-      </div>
+      {!["anonymous", "signed_out"].includes(view) && (
+        <div className="space-y-3 border-t border-border pt-5">
+          <p className="text-sm leading-relaxed text-muted">
+            Sign out of this browser session. Other devices are unaffected.
+            Server revocation may be unavailable.
+          </p>
+          <Button
+            variant="secondary"
+            className="w-full"
+            onClick={() => void logout()}
+            disabled={
+              !hydrated ||
+              view === "signing_out" ||
+              view === "signed_out" ||
+              view === "uncertain"
+            }
+          >
+            <T>{"Sign out on this device"}</T>
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

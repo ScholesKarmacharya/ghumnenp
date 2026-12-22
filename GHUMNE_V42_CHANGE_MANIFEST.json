@@ -1,0 +1,401 @@
+{
+  "version": "4.2",
+  "at": "2026-12-22T08:12:21.952Z",
+  "source": "Original GhumneAd dirty working tree; changes remain uncommitted",
+  "baseline": "build/ghumne-v42-3358ecc0-55d6-484d-9683-48f31c4102e2/baseline.json",
+  "activation": "2027-01-01T00:00:00+05:45",
+  "build": {
+    "id": "iD5-u18Ap2ZYSBpgZ4z5l",
+    "receipt": "build-f5065b09-d6d2-4c0a-a530-d92d26d3df78/receipt.json",
+    "inputs": 313,
+    "pin": "4aa0cecb17eebcad48c6385683167573f09bf55fef0c58270332ca37d64987fe",
+    "runtimeDrift": [
+      {
+        "path": "src/components/v5/travel-journal.tsx",
+        "testedSha256": "bb7888b617a73328c6dcdf1c57fa65e30be0f24b39a2315dd8d1a87dfe9a2a8d",
+        "currentSha256": "6588604b3f2ce44c7a698ec0386486956c571d2a90ac41692a2d5ceaaea6cc44",
+        "status": "Concurrent V5 context edited after build; not validated by that build"
+      }
+    ],
+    "entireCurrentCheckoutMatchesBuild": false,
+    "v42RuntimePayloadMatchesBuild": true
+  },
+  "entries": [
+    {
+      "path": "playwright.deployment.config.ts",
+      "sha256": "2ba99ca243786cefa793d5e8f1369b6c0d31fe265fd685dce1dac429a5d9903c",
+      "beforeSha256": "4adf779b93c0298eb543a9fc0482a75b677f1a68668d0e3a2f0b2704c29d05d6",
+      "kind": "test",
+      "reason": "Required version-aware route, local state or account summary integration"
+    },
+    {
+      "path": "src/app/(public)/challenge/leaderboard/page.tsx",
+      "sha256": "3817a3d6f29b68ceb7ce81b8617b8a515838865ad21072a1a721b0c916c41b1e",
+      "beforeSha256": "4730d7707179eacdc908fdbbc8eaf634c61c0cd2fa7b2745427d0d5cc83b7b36",
+      "kind": "runtime",
+      "reason": "Required version-aware route, local state or account summary integration"
+    },
+    {
+      "path": "src/app/(public)/challenge/monthly/page.tsx",
+      "sha256": "4ef48cf32e339af2f368ba8491be0833228c85ee1e88f6deda9650ceff641290",
+      "beforeSha256": "cab5a56a6301d36a2fa1ef532e52ff72fc2054b04109dd1bfa68f873514eaaef",
+      "kind": "runtime",
+      "reason": "Required version-aware route, local state or account summary integration"
+    },
+    {
+      "path": "src/app/(development)/ui-preview/v42/page.tsx",
+      "sha256": "4e8906ca879c0f045fec23d3a92fd0335f4ccb241c880d8319301ba3bde5b263",
+      "beforeSha256": null,
+      "kind": "runtime",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/components/experiences/account-overview.tsx",
+      "sha256": "54754f05827c1045a15bd5ea2712ea4b6b1494d593552284fde40f0b83f75738",
+      "beforeSha256": "3730733aa5caef9afcbe23312f8a5a2a4f60a6d86dec37eddab95cba8e5905a4",
+      "kind": "runtime",
+      "reason": "Required version-aware route, local state or account summary integration"
+    },
+    {
+      "path": "src/components/experiences/challenge-v42.tsx",
+      "sha256": "341f93fb6f9bed0a874d8cca0009a50824b0d31e490536fe372631cb44c3a5bf",
+      "beforeSha256": null,
+      "kind": "runtime",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/components/experiences/challenge.tsx",
+      "sha256": "c142897e6f115ac5cab2c8cd0fbcdac56ad4370ee77bf09966b9084d39f8a68a",
+      "beforeSha256": "3613fd666facb97854ff3ea591ecca1b2454b58d024e7582487466a42d2dc10c",
+      "kind": "runtime",
+      "reason": "Required version-aware route, local state or account summary integration"
+    },
+    {
+      "path": "src/components/experiences/local-store.ts",
+      "sha256": "43f1a27013218fc4eff51d559520e0ffc3cada29443ee9b1a04051d946f14146",
+      "beforeSha256": "5946f727e8e50e95f11eb198a84d4faa4639f1b4ccf0f38f405206d7dcb7fe1b",
+      "kind": "runtime",
+      "reason": "Required version-aware route, local state or account summary integration"
+    },
+    {
+      "path": "src/components/experiences/v42-preview.tsx",
+      "sha256": "d8e560aa2ae38777f568c097fc67f024ae2383a53f6a0f824936ff9c2c5864e9",
+      "beforeSha256": null,
+      "kind": "runtime",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/components/layout/mobile-dock.tsx",
+      "sha256": "5e2960b360d49c33460805db1e9cbb63385923dda993b6993d4b1c2352ab8f2a",
+      "beforeSha256": "467c921f0be8f5f67284796c2a67d0f2d36f1b6d5c1b98cfea0e3f6482fad3ed",
+      "kind": "runtime",
+      "reason": "Install focus controller and reconcile native focus before paint"
+    },
+    {
+      "path": "src/features/experiences/challenge-v42.ts",
+      "sha256": "2aef8e5669d1301fb23d0272414018ed898bb8585a60fa5bbba44617640e64ac",
+      "beforeSha256": null,
+      "kind": "runtime",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/features/experiences/quiz-bank-v42.ts",
+      "sha256": "599e55341a8b3c34759bd386e3fb99e72d7aeac1ce7c59d682f8cd5226ec13c3",
+      "beforeSha256": null,
+      "kind": "runtime",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/features/experiences/quiz-selection-v42.ts",
+      "sha256": "2b4e180a044a504a4f1e6bb457cd4a3938e017585496559b6c4bd35b935ea930",
+      "beforeSha256": null,
+      "kind": "runtime",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/features/v5/split.ts",
+      "sha256": "3d5fef14e310946f79ed656efb3b9c5414f0454d9847685595d3c1f82bfb41ec",
+      "beforeSha256": "b3d1c69d0aa012bc49e25b0941a241dbe7110404b831d6722b0431fd6add1b67",
+      "kind": "compatibility-type-only",
+      "reason": "Explicit Map<string, number> inference annotation only; emitted JavaScript AST unchanged; preserve concurrent V5 work"
+    },
+    {
+      "path": "src/tests/e2e/helpers/reduced-motion.ts",
+      "sha256": "fb54f76058d7b9563129ff378ce9c082ee65a91fd10f5fff3c33b218845fdfaa",
+      "beforeSha256": "2eaeff3137a0c1e7160a0f41e0394f03cbc440a8d5f6dd28b4dfa72f32abae69",
+      "kind": "test",
+      "reason": "Preserve regression assertions while adopting five-question practice, readiness and accessibility semantics"
+    },
+    {
+      "path": "src/tests/e2e/v3-journeys.spec.ts",
+      "sha256": "e149153d98094f9ca15e783b91f240060fd36d42672209df567351f86560014e",
+      "beforeSha256": "269ecd71af5ae3e79c5faa6d74ec5144628e3225db1e2828ee9ac4088dfcc41b",
+      "kind": "test",
+      "reason": "Preserve regression assertions while adopting five-question practice, readiness and accessibility semantics"
+    },
+    {
+      "path": "src/tests/e2e/v4-experiences.spec.ts",
+      "sha256": "1abda8a9d9a25c41ba253ca3a59a2b045f1e9f1506c507b91cf624e2d412396a",
+      "beforeSha256": "f0a628cb8a5ce7c9ad2ba2c030e36db721584031f89344a795296c134c9f3785",
+      "kind": "test",
+      "reason": "Preserve regression assertions while adopting five-question practice, readiness and accessibility semantics"
+    },
+    {
+      "path": "src/tests/e2e/v41-experiences.spec.ts",
+      "sha256": "80589ed0ae48812d313d6a204f0bf6010a4ddb0e4b5842997d9baf99c76854c5",
+      "beforeSha256": "627bc45f97847ce8765843cff4f27f1a6fad7c4b1525fcbf3ed313ac7eacdf93",
+      "kind": "test",
+      "reason": "Preserve regression assertions while adopting five-question practice, readiness and accessibility semantics"
+    },
+    {
+      "path": "src/tests/e2e/v42-challenge.spec.ts",
+      "sha256": "ce6de0771bf3b20b11205446f38fee7c81f22c7f137d036c4ab75861b5e4f4af",
+      "beforeSha256": null,
+      "kind": "test",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/tests/e2e/v42-development.spec.ts",
+      "sha256": "8619a010227695723c2a153f28a2126c9d08855557a9d1196f497e8f70ea0616",
+      "beforeSha256": null,
+      "kind": "test",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/tests/e2e/v42-dock.spec.ts",
+      "sha256": "f6e917a8b759e451054f999d2c796beebfb936c17b66508aa49e5caa21f3372c",
+      "beforeSha256": null,
+      "kind": "test",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/tests/e2e/v42-motion.spec.ts",
+      "sha256": "3a80967c7ee524f7dd29e9336c058155f2bf6fbe0e54f54c36efaf641c29d6d6",
+      "beforeSha256": null,
+      "kind": "test",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/tests/e2e/v42-production.spec.ts",
+      "sha256": "7ec31173c6899e4cffab001c32a1b1f329cbd3d1b6d1ef4dfa510680d611eb6c",
+      "beforeSha256": null,
+      "kind": "test",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/tests/local/frontend-3000.spec.ts",
+      "sha256": "9580d1a6b6e0622a57a38cf9f0f7fc3fd3bd4c9fb73f9cf8412acd0103b7f0a0",
+      "beforeSha256": "bfeb0cb5e5e89240a326723536e77a66f4b802f6c0d7268880e9dfc7de6295b1",
+      "kind": "test",
+      "reason": "Preserve regression assertions while adopting five-question practice, readiness and accessibility semantics"
+    },
+    {
+      "path": "src/tests/unit/v42-challenge.test.ts",
+      "sha256": "ba20c530c5fb70a2e15352399cb62e11d4923c4e0df8c6de67bba5de166d9ec3",
+      "beforeSha256": null,
+      "kind": "test",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "src/tests/unit/v42-media.test.ts",
+      "sha256": "7c110c0f858b3658a0a7ed5a5877c86433e8b8e1bd56c852548135559ea49cd4",
+      "beforeSha256": null,
+      "kind": "test",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "GHUMNE_V42_CHALLENGE_PLAN.md",
+      "sha256": "4430c6f5e3d07443c8fd7101cdd962de742053328717be807261e4de479d3796",
+      "beforeSha256": null,
+      "kind": "documentation",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "GHUMNE_V42_CHALLENGE_IMPLEMENTATION_REVIEW.md",
+      "sha256": "85823820c6ec90825e981f120d6bdcb303d381a3fcb19c8c3b8d2e3c5f3f249a",
+      "beforeSha256": null,
+      "kind": "documentation",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "GHUMNE_V42_QUESTION_BANK_REPORT.md",
+      "sha256": "48b213850713a58671c73c0ca4352ecb482e16bf93827e62a3843197c2574fba",
+      "beforeSha256": null,
+      "kind": "documentation",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "GHUMNE_V42_QA_REPORT.md",
+      "sha256": "ebfe9c170eb7f2edc83182776d81fdce8347f7646ae2860c981a28385e675667",
+      "beforeSha256": null,
+      "kind": "documentation",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "GHUMNE_V42_BACKEND_REQUIREMENTS.md",
+      "sha256": "fee91600c8f0415f06af25c7ead8c03b8734e10ec8b5ea63064df40b67b125b2",
+      "beforeSha256": null,
+      "kind": "documentation",
+      "reason": "Versioned V4.2 Challenge implementation, validation or evidence"
+    },
+    {
+      "path": "PROGRESS.md",
+      "sha256": "99d0c699629608ed3fbf7b57458d8e3b0eda62859ff46bbaf0240f7a8b773dfa",
+      "beforeSha256": "99d0c699629608ed3fbf7b57458d8e3b0eda62859ff46bbaf0240f7a8b773dfa",
+      "kind": "documentation",
+      "reason": "Record V4.2 results and limitations"
+    }
+  ],
+  "manifestSelf": "GHUMNE_V42_CHANGE_MANIFEST.json is excluded from its own digest; SHA-256 sidecar is in the task evidence directory",
+  "unexpectedExistingChanges": [],
+  "frameworkGeneratedChanges": [],
+  "unchangedDependencies": [
+    {
+      "path": "src/features/experiences/challenge-v41.ts",
+      "sha256": "f939aedc57e6e97af1b023db0d168350bf679bec5ebc753fa87fd593ddb92dc1"
+    },
+    {
+      "path": "src/features/experiences/quiz-bank.ts",
+      "sha256": "c269ecffdaae38d1fdbe4d100c5472329bb1ba9680c40c0577e229c9ecef530d"
+    },
+    {
+      "path": "public/images/discovery/pokhara.webp",
+      "sha256": "da4b69f693cbd7fb039b45666b8177bd537754e12d9d1c6cb745f106bf3225c0"
+    },
+    {
+      "path": "public/images/discovery/photography.json",
+      "sha256": "af31b8507cb8ec89f8805d840f8306e9aac426b4c5b38092a3fadb31c7370c73"
+    }
+  ],
+  "exclusions": [
+    "Private environment and credentials",
+    ".git writes",
+    "node_modules and generated .next output",
+    "All SQL/Auth authority changes",
+    "Frozen and sealed releases",
+    "Existing unrelated working-tree changes",
+    "Ignored task infrastructure/artifacts are evidence, not application payload"
+  ],
+  "limitations": [
+    "149/1100 source-reviewed questions; 951 missing",
+    "Editorial difficulty, English only; no independent content calibration",
+    "Daily pools repeat after exhaustion",
+    "One licensed photo per season’s monthly sets; coordinate diagrams are not boundary maps",
+    "Device-local GP is not cheating-resistant or reward authorization",
+    "Real rankings, approved rewards, Auth/API/RLS and restore validation remain unimplemented or unverified"
+  ],
+  "deployment": "NO-GO",
+  "concurrentCheckout": {
+    "evidence": "concurrent-context-1797926896587.json",
+    "sha256": "bf1a929908c068fb269d08d6892f0b78d0faa559cec9f7fcf860ffd2c3775866",
+    "existingChanges": [
+      {
+        "path": "src/components/experiences/entry-cards.tsx",
+        "beforeSha256": "171021211ca978dfcbd71a470683bb0040c9dfe719edab78d3e30445f336d1f6",
+        "sha256": "8aa2cdb521b2a792298e590d18538e2d7a7a6e8ccb346a9dd67eb88b7a424595"
+      },
+      {
+        "path": "src/components/experiences/passport-personal-ui.tsx",
+        "beforeSha256": "87d5d3f92620aa94f72258ff0f9cb565604afa54b50e67a0ef7cc05ab015b641",
+        "sha256": "eb7ef67bfdfd94d88110f60421fe4e9d768952e43cd8894b59e49ed4b86df8cf"
+      },
+      {
+        "path": "src/components/experiences/together-workspace.tsx",
+        "beforeSha256": "1f7524ff780cf82db22e4592273ea65de16e5f02881a97a0f7aa1c7a1424b199",
+        "sha256": "5e61a7235759689530ec85df47896478006e9ecf5aad26561c7a1a30a2417d4c"
+      },
+      {
+        "path": "src/components/home/icon.tsx",
+        "beforeSha256": "de794e9d301c126d4de26e3bfb2bd261ac4a7feda593f38902c7f89d8fea974f",
+        "sha256": "9b427a7717dfedbd67dfa99a559d6286f7a0d777bfad88672b89897121f0ffbd"
+      },
+      {
+        "path": "src/components/layout/site-header.tsx",
+        "beforeSha256": "9ccbbdd1a4d594cdb5e0e80ca7e5bbc1acf3e90e81fa149f0dd15bbe604202c5",
+        "sha256": "2d854c5c6f678ab139884c9d94a57458bad9e9bf3cdfa367dd0cb4efca3ab978"
+      }
+    ],
+    "sourceAdditions": [
+      {
+        "path": "src/app/(auth)/account/notifications/page.tsx",
+        "sha256": "ea2249a4e13bc67d6129a05b3525327da5ad210a011b04bc12a612f326f6b157"
+      },
+      {
+        "path": "src/app/(public)/discover/surprise-me/page.tsx",
+        "sha256": "c155fcb6549600b13d0b9b1616c92a08679ec380c1c302ef6c95b0381a39ded1"
+      },
+      {
+        "path": "src/app/(public)/passport/journal/page.tsx",
+        "sha256": "bf382ffc194110d15a17a3e8678e4a30590722c67ca74407ef66e786387bfb52"
+      },
+      {
+        "path": "src/app/(public)/passport/wrapped/page.tsx",
+        "sha256": "ea5eade8a826b144b1f3f9e273b8f18b9cd883ae4b7a1d56bb14ab9ac2825742"
+      },
+      {
+        "path": "src/components/v5/notification-bell.tsx",
+        "sha256": "c9293035d3ef96718bf54ffb97d93684159662b331f0571c59052fa2427f0ccf"
+      },
+      {
+        "path": "src/components/v5/notifications-center.tsx",
+        "sha256": "e6ca5be044d22efe32d75c180512107c74da722ecd773abde767e94a9856171d"
+      },
+      {
+        "path": "src/components/v5/surprise-me.tsx",
+        "sha256": "6afa2717c0a7f4ce324201b9d8d395ee20b4edf9a67e2fa858ca6236dcb3c954"
+      },
+      {
+        "path": "src/components/v5/travel-journal.tsx",
+        "sha256": "6588604b3f2ce44c7a698ec0386486956c571d2a90ac41692a2d5ceaaea6cc44"
+      },
+      {
+        "path": "src/components/v5/trip-split.tsx",
+        "sha256": "717526614d62845c836bd9fd23a99c84f7e338fbd75c8db18d634a078df39e00"
+      },
+      {
+        "path": "src/components/v5/use-notifications.ts",
+        "sha256": "53cff66b3414f0b6d643e81c79f16c71637f58e43bb5320e0b0f934abd310eaf"
+      },
+      {
+        "path": "src/components/v5/wrapped-viewer.tsx",
+        "sha256": "c3a4b315dea7f32b62cdb2766c7574ff685a6ba19d6e8a79b2f6e2893148176a"
+      },
+      {
+        "path": "src/features/v5/journal.ts",
+        "sha256": "7db3b82f44af466811c46122aedfbbcbb25e448ca7d2b332ab9844016d84158e"
+      },
+      {
+        "path": "src/features/v5/notifications.ts",
+        "sha256": "7ec8b0e4e895112810f01cfaa835d9ea362e2973949a5f519e10c0fe651a380b"
+      },
+      {
+        "path": "src/features/v5/recap.ts",
+        "sha256": "d2614b2abf50c739c7b07fc262a992c06daefa90a51039e5f86e2a1b708cbeb4"
+      },
+      {
+        "path": "src/features/v5/surprise.ts",
+        "sha256": "794efe0b2b0fb065ae3a69db914db0c1c1bd4cc13bb7fdc5b85b65a2dc6b3986"
+      },
+      {
+        "path": "src/tests/e2e/v5-features.spec.ts",
+        "sha256": "4589a3071f227148bfa2c87a7e6a2b6d1106680350e89df627e723f12192a57a"
+      },
+      {
+        "path": "src/tests/unit/v5-logic.test.ts",
+        "sha256": "96463485514644489bd4f0d7cf4fa760da7c4f3d9aa483fb48db6e858a4049a3"
+      }
+    ],
+    "authorship": "Preserved concurrent V5 context, excluded from the V4.2 authored payload; split.ts contains only the separately recorded type annotation",
+    "typeCompatibility": {
+      "source": "src/features/v5/split.ts",
+      "beforeSha256": "b3d1c69d0aa012bc49e25b0941a241dbe7110404b831d6722b0431fd6add1b67",
+      "afterSha256": "3d5fef14e310946f79ed656efb3b9c5414f0454d9847685595d3c1f82bfb41ec",
+      "emittedJavaScriptTextIdentical": false,
+      "emittedJavaScriptAstIdentical": true,
+      "beforeAstSha256": "6d4502a937ada9aef3eaf97835e103d243ee421bd2688ae6df1845f4f5ac5fae",
+      "afterAstSha256": "6d4502a937ada9aef3eaf97835e103d243ee421bd2688ae6df1845f4f5ac5fae",
+      "concurrentFormattingObserved": true,
+      "purpose": "Type-only Map annotation; concurrent formatting retained; no V5 feature implementation"
+    }
+  }
+}

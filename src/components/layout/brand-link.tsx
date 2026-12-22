@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export function BrandLink({
   prefetch,
-  logo = false,
+  logo = true,
 }: { prefetch?: false; logo?: boolean } = {}) {
   return (
     <Link

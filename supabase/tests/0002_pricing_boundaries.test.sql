@@ -140,9 +140,14 @@ select is((select reason from public.audit_logs where action='agency_state_chang
 select throws_ok($$select public.admin_set_agency_state(pg_temp.fixture_id(2,2),false,' '||repeat('x',1999)||' ',gen_random_uuid())$$,'23514',null,'agency state rejects 2001 stored characters even with 1999 trimmed characters');
 select is((select operational_status from public.agencies where id=pg_temp.fixture_id(2,2)),'suspended','failed oversized state reason leaves agency state unchanged');
 select public.admin_set_agency_state(pg_temp.fixture_id(2,2),false,'SYNTHETIC restore',gen_random_uuid());
-select set_config('test.boundary_plan',public.admin_create_plan_version('synthetic-boundary-pilot','SYNTHETIC TEST PILOT','free_pilot',0,true,100,'none',false,0,pg_temp.fixture_id(10,4))::text,true);
+select set_config('test.boundary_plan',public.admin_create_plan_version('synthetic_boundary_pilot','SYNTHETIC TEST PILOT','free_pilot',0,true,100,'none',false,0,pg_temp.fixture_id(10,4))::text,true);
 select set_config('test.boundary_subscription',public.admin_assign_subscription(pg_temp.fixture_id(2,1),current_setting('test.boundary_plan')::uuid,statement_timestamp()-interval '1 day',statement_timestamp()+interval '365 days','SYNTHETIC ONLY',pg_temp.fixture_id(10,5))::text,true);
 select public.admin_assign_subscription(pg_temp.fixture_id(2,2),current_setting('test.boundary_plan')::uuid,statement_timestamp()-interval '1 day',statement_timestamp()+interval '365 days','SYNTHETIC ONLY',pg_temp.fixture_id(10,6));
+-- Subscription reasons intentionally have a narrower 1000-character stored limit.
+select lives_ok($$select public.admin_assign_subscription(pg_temp.fixture_id(2,1),current_setting('test.boundary_plan')::uuid,statement_timestamp()+interval '366 days',statement_timestamp()+interval '367 days',' '||repeat('x',998)||' ',pg_temp.fixture_id(10,23))$$,'subscription accepts exactly 1000 stored characters including spaces');
+select is((select reason from public.audit_logs where action='subscription_assigned' and target_id=(select id from public.agency_subscriptions where request_id=pg_temp.fixture_id(10,23))),' '||repeat('x',998)||' ','subscription audit preserves the complete padded reason');
+select throws_ok($$select public.admin_assign_subscription(pg_temp.fixture_id(2,1),current_setting('test.boundary_plan')::uuid,statement_timestamp()+interval '368 days',statement_timestamp()+interval '369 days',' '||repeat('x',999)||' ',pg_temp.fixture_id(10,24))$$,'23514',null,'subscription rejects 1001 stored characters even with 999 trimmed characters');
+select is((select count(*)::integer from public.agency_subscriptions where request_id=pg_temp.fixture_id(10,24)),0,'oversized subscription reason leaves no assignment');
 reset role;
 
 select pg_temp.actor(2);

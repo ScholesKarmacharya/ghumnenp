@@ -1,3 +1,4 @@
+import { T } from "@/components/discovery/locale";
 import { MarketplaceLink } from "./marketplace-navigation";
 import type { PublicPackage } from "@/features/packages/contracts";
 import { detailHref } from "@/features/packages/paths";
@@ -93,9 +94,16 @@ export function PackageCard({
           )}
         </ul>
         <div className="mt-auto space-y-3 pt-6">
+          {item.quote.complete && item.quote.basis === "per_person" && (
+            <p className="text-sm text-muted">
+              Base {formatNpr(item.quote.baseMinor)} per person, before
+              applicable mandatory charges. Group total below includes those
+              charges.
+            </p>
+          )}
           <div className="border-t border-border pt-4">
             <p className="mb-1 text-sm font-medium text-muted">
-              Package group total
+              <T>{"Package group total"}</T>
             </p>
             <p className="font-display text-[1.75rem] leading-tight text-primary">
               {item.quote.complete

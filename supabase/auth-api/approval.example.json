@@ -1,0 +1,14 @@
+{
+  "projectRef": "enyfguwoqhcprqeuhain",
+  "runId": null,
+  "stage": null,
+  "bundleSha256": null,
+  "packetSha256": null,
+  "authorizationReference": null,
+  "authorizedHostedWrite": false,
+  "quietWindowConfirmed": false,
+  "issuedAt": null,
+  "expiresAt": null,
+  "maxWriteRequests": 0,
+  "recoveryAfterFailure": false
+}

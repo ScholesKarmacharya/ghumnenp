@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useHydrated } from "@/components/ui/use-hydrated";
 import type { PublicPackage } from "@/features/packages/contracts";
 import { PackagePhoto } from "./package-photo";
 
@@ -21,9 +22,11 @@ function PhotoChoice({
   onSelect: () => void;
 }) {
   const [failed, setFailed] = useState(false);
+  const ready = useHydrated();
   return (
     <button
       type="button"
+      disabled={!ready}
       onClick={onSelect}
       aria-label={`Show photo ${index + 1} of ${total}: ${photo.alt}`}
       aria-pressed={selected}

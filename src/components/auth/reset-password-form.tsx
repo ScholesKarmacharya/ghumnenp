@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/discovery/locale";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -184,7 +185,9 @@ export function ResetPasswordForm({
             verification succeeds.
           </p>
           <fieldset disabled={view === "pending"} className="min-w-0 space-y-5">
-            <legend className="sr-only">New password</legend>
+            <legend className="sr-only">
+              <T>{"New password"}</T>
+            </legend>
             <div className="space-y-2">
               <Input
                 ref={password}
@@ -277,7 +280,7 @@ export function ResetPasswordForm({
       )}
       <div className="flex flex-wrap gap-3 border-t border-border pt-5">
         <ButtonLink href="/login" variant="secondary" prefetch={false}>
-          Back to sign in
+          <T>{"Back to sign in"}</T>
         </ButtonLink>
         {(view === "invalid" ||
           view === "expired" ||

@@ -1,3 +1,4 @@
+import { T } from "@/components/discovery/locale";
 import { MarketplaceLink } from "./marketplace-navigation";
 import type { PublicPackage } from "@/features/packages/contracts";
 import { searchBase } from "@/features/packages/paths";
@@ -16,12 +17,13 @@ export function DetailPricePanel({
 }) {
   return (
     <aside
+      id="package-price-context"
       aria-label="Group price and inquiry"
-      className="min-w-0 self-start overflow-hidden rounded-card border border-border bg-surface shadow-lift [overflow-wrap:anywhere] lg:col-start-2 lg:row-start-1 lg:row-span-2"
+      className="min-w-0 self-start overflow-hidden rounded-card border border-border bg-surface shadow-lift [overflow-wrap:anywhere] lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:row-span-2"
     >
       <div className="space-y-3 border-b border-white/10 bg-primary p-4 text-white sm:p-6">
         <h2 className="text-sm font-semibold text-white">
-          Group price context
+          <T>{"Group price context"}</T>
         </h2>
         <p className="text-sm text-white/80">
           Total for your group of {search.travelers}
@@ -102,16 +104,20 @@ export function DetailPricePanel({
             Ask the agency
           </h3>
           <p className="text-sm leading-relaxed text-muted">
-            Prepare your questions below — nothing is sent yet, and no booking
-            or payment is made. When live inquiries open, this draft will be
-            sent to the agency and they will reply to your email or phone.
+            Prepare your questions in a private draft. Nothing is sent or
+            reserved, and the draft will never be submitted automatically.
           </p>
-          <InquiryForm
-            packageTitle={item.title}
-            agencyName={item.agency.name.trim() || "the agency"}
-            initialTravelers={search.travelers}
-            initialStartsOn={search.startsOn}
-          />
+          <details>
+            <summary className="min-h-control cursor-pointer py-3 text-sm font-semibold text-primary">
+              Prepare inquiry draft
+            </summary>
+            <InquiryForm
+              packageTitle={item.title}
+              agencyName={item.agency.name.trim() || "the agency"}
+              initialTravelers={search.travelers}
+              initialStartsOn={search.startsOn}
+            />
+          </details>
         </section>
         <MarketplaceLink
           href={packageSearchHref(search, {}, searchBase(demo))}

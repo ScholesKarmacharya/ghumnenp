@@ -29,7 +29,7 @@ export default function NotFound() {
               <ButtonLink href="/packages" variant="secondary">
                 Browse travel packages
               </ButtonLink>
-              <ButtonLink href="/#destinations" variant="secondary">
+              <ButtonLink href="/destinations" variant="secondary">
                 Explore destinations
               </ButtonLink>
             </>

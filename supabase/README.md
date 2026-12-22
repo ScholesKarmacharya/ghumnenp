@@ -1,8 +1,12 @@
 # Ghumne database review bundle
 
-**Hosted Supabase Cloud only. No Docker, WSL, Linux, local database, deployment or billing.** These nine SQL files are unapplied review drafts targeting Supabase PostgreSQL 17+. No migration/test runner is wired into npm checks, builds or deployment.
+[Fixture-only identity approval packet](IDENTITY_FIXTURE_ONLY_EXECUTION_PLAN.md): all configuration DML removed; separate pinned suite and opt-in, rollback/role/source/default/activity guards, before/after read-only comparisons. **Prepared only; execution requires explicit approval.** The original identity suite remains held; no runtime security pass is claimed.
+
+**Hosted Supabase Cloud only. No Docker, WSL, Linux, local database, deployment or billing.** Of nine SQL files, **001 and its ledger are applied/verified; 002–009 remain unapplied** on the dedicated development project enyfguwoqhcprqeuhain. No migration/test execution is wired into npm checks, builds or deployment; db:check only parses SQL, including held validation files.
 
 Read the [cloud workflow and first-migration approval steps](../SUPABASE_DEVELOPMENT_SETUP.md), [implementation review](../DATABASE_IMPLEMENTATION_REVIEW.md), [complete RLS inventory](RLS_REVIEW.md) and [V1 policies](../V1_BUSINESS_POLICIES.md).
+
+Current audit: 2026-10-22. Fresh explicit hosted read-only inspection confirms unchanged 001/ledger metadata and no selected identity/Auth/Storage records; this is not blanket disposability or recovery proof. [Identity test preparation](IDENTITY_VALIDATION_PLAN.md), [210-assertion dependency inventory](IDENTITY_PGTAP_SCOPE_REVIEW.md) and [002 readiness](MIGRATION_002_REVIEW.md) are prepared. **No runtime test/fixture/signup/pgTAP or 002 write is approved or executed.** Stop for separate approval. Earlier all-nine workflow examples in linked historical sections are not current execution permission.
 
 ## Preserved dependency order
 
@@ -18,23 +22,25 @@ Read the [cloud workflow and first-migration approval steps](../SUPABASE_DEVELOP
 | 008   | 202610200008_catalog_operations.sql     | Ledger/eligibility-dependent safe public catalog and operational RPCs                                  |
 | 009   | 202610200009_integrity_controls.sql     | Final constraints/triggers and role/lifecycle controls over prior objects                              |
 
-All nine names/order are preserved. No file was added, removed, renamed, squashed or applied. Full stored approval/review reasons in 002/004 now share 001's 2,000-character audit limit, including surrounding spaces; blank reasons fail and text is never truncated. Existing unsupported-discount rejection in 006 and corrected verification audit target in 007 are preserved. If an already-applied environment is discovered, inspect history and prepare forward changes instead of rewriting applied history.
+All nine names/order are preserved. No file was added, removed, renamed, squashed or applied. Full stored approval/review reasons in 002/004 share 001's 2,000-character audit limit; 002 now also bounds complete subscription reasons to the narrower intended 1,000 characters. Space-only reasons fail and text is never truncated. Existing unsupported-discount rejection in 006 and corrected verification audit target in 007 are preserved. If an already-applied environment is discovered, inspect history and prepare forward changes instead of rewriting applied history.
 
 ## Safe hosted application
 
-The owner identifies project `enyfguwoqhcprqeuhain` as dedicated Ghumne development; its configured host/key passes a read-only Auth check. The ignored allowlist pins this reference. CLI installation/link and independent dashboard/catalog/history inspection remain pending. Never infer project identity from a database named postgres or a local config label.
+The owner identifies project `enyfguwoqhcprqeuhain` as dedicated Ghumne development; its configured host/key passes a read-only Auth check. The ignored allowlist pins this reference. CLI 2.121.0 is installed only in ignored local tooling with version/help checked; login/link and independent dashboard/catalog/history inspection remain pending. Never infer project identity from a database named postgres or a local config label.
 
-`npm.cmd run db:first:prepare` creates an ignored, fingerprinted workdir containing **001 only**. Linked checks and a one-file dry run precede owner approval. Ordinary db push in the full checkout would apply all pending files; do not use it for a 001-only approval. The exact native Windows login/link/dry-run/apply commands are in the cloud guide. No application command was executed.
+`npm.cmd run db:first:prepare` creates an ignored, fingerprinted workdir containing **001 only**. The refreshed snapshot fingerprints the subscription fix. Linked checks and a one-file dry run precede migration approval, but the CLI planning connection can mint a temporary login role and itself needs permission for that potential write first. Ordinary db push in the full checkout would apply all pending files; do not use it for a 001-only approval. Exact native Windows commands, read-only SQL and separate planning/migration/test approvals are in [CLOUD_TEST_PLAN.md](CLOUD_TEST_PLAN.md). No connecting CLI command was executed.
 
 Each file has its own transaction. A later failure leaves earlier migrations committed; inspect the prefix and repair forward. There is no destructive down/reset workflow. Review hosted Auth roles, PostgreSQL version, migration ownership, empty/conflicting schemas, extension schema and exposed schemas using [read-only preflight SQL](preflight/hosted-read-only.sql). Never relocate extensions automatically. Real first-admin creation is a separate reviewed action, not a fixture seed.
 
 ## Prepared pgTAP — zero execution results
 
 - 0001_marketplace.test.sql: original **81 assertions**, unchanged. LF-normalized SHA-256: `90d178d90e90a2404239864f6f555adaa08027eaecee7304eb4c975ba516c09a`.
-- 0002_pricing_boundaries.test.sql: **125 assertions**, including 28 added in cloud preparation.
-- **206 total: 0 executed, no passing/failing runtime result.**
+- 0002_pricing_boundaries.test.sql: **129 assertions**, including four added in this review for complete subscription reasons and atomic failure.
+- **210 total: 0 executed, no passing/failing runtime result.**
 
-After all nine migrations and synthetic fixture writes are separately approved, run the whole guarded copies against this isolated hosted development database through its SQL Editor or optional native Windows psql. No Docker/WSL/Linux is required. Do not use the CLI's containerized test db runner.
+Only after all nine migrations are approved/applied, catalog/data inspection and explicit owner disposable classification are recorded, and synthetic fixture writes are separately approved, run the whole guarded copies through SQL Editor or optional native Windows psql. They assume empty application tables and temporarily change global settings; rollback alone does not make important records safe. If this project is unsuitable, stop pending separate approval of an empty hosted validation target; do not create or access another project automatically. No Docker/WSL/Linux is required. Do not use the CLI's containerized test db runner.
+
+The 0002 successful plan fixture now uses `synthetic_boundary_pilot`, fixing a hyphenated value rejected by the existing plan-code CHECK constraint. All 129 assertions remain; no migration changed in this audit. A local AST regression checks fixture plan codes against the actual constraint. This is not an executed pgTAP pass.
 
 `npm.cmd run db:tests:prepare -- --planned` (or --linked after the main checkout is linked) checks the target and creates ignored copies only. Copies use transaction-local fixture opt-in/timeouts, fixed assertion plans, finish(true) to raise SQL errors on failed assertions/incomplete plans, rollback and a completion marker. Originals remain guarded and unchanged except the intentionally expanded second suite. SQL Editor must execute each complete copy; native psql uses ON_ERROR_STOP and TLS/password prompts. See the cloud guide for exact steps and result criteria. Never run fixtures on production or a project containing real users/data.
 

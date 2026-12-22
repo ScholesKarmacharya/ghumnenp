@@ -1,5 +1,12 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { T } from "@/components/discovery/locale";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/link";
@@ -24,6 +31,10 @@ export function ForgotPasswordForm({
     feedback = useRef<HTMLDivElement>(null);
   const sent = useRef(false),
     mounted = useRef(false);
+  useLayoutEffect(() => {
+    if (view === "check_email" || view === "unavailable")
+      feedback.current?.focus();
+  }, [view]);
   useEffect(() => {
     mounted.current = true;
     void Promise.resolve().then(() => {
@@ -73,7 +84,6 @@ export function ForgotPasswordForm({
     values.delete("email");
     if (!mounted.current) return;
     setView(result);
-    requestAnimationFrame(() => feedback.current?.focus());
   }
   return (
     <div className="space-y-6">
@@ -164,7 +174,7 @@ export function ForgotPasswordForm({
       )}
       <div className="border-t border-border pt-5">
         <ButtonLink href="/login" variant="secondary" prefetch={false}>
-          Back to sign in
+          <T>{"Back to sign in"}</T>
         </ButtonLink>
       </div>
     </div>

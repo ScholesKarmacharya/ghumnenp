@@ -1,6 +1,9 @@
 import type { SVGProps } from "react";
 
 const paths = {
+  book: "M4 3h13a3 3 0 0 1 3 3v15H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 0v18m4-13h5m-5 4h5M3 17h17",
+  challenge:
+    "M8 3h8v5a4 4 0 0 1-8 0V3Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v7m-4 2h8",
   arrow: "M4 12h16m-6-6 6 6-6 6",
   diagonal: "M5 5l14 14M7 19h12V7",
   search: "M21 21l-5-5M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Z",
@@ -19,6 +22,7 @@ const paths = {
   compass: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-6-3-2 4-4 2 2-4 4-2Z",
   heart:
     "M12 20.7C6.4 16.9 3 13.6 3 9.8 3 6.9 5.1 4.9 7.7 4.9c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.6 0 4.7 2 4.7 4.9 0 3.8-3.4 7.1-9 10.9Z",
+  bell: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0",
 };
 export type IconName = keyof typeof paths;
 export function Icon({

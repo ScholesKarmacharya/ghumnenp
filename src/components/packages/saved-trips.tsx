@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/discovery/locale";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
@@ -92,11 +93,12 @@ export function SaveTripAction({
   variant?: "icon" | "labeled";
   className?: string;
 }) {
+  const { t } = useLocale();
   const { trips, toggle } = useSavedTrips();
   const saved = trips.some((savedTrip) => savedTrip.id === trip.id);
   const label = saved
-    ? `Remove ${trip.title} from saved trips`
-    : `Save ${trip.title}`;
+    ? `${t("Remove")} ${trip.title} ${t("from saved trips")}`
+    : `${t("Save")} ${trip.title}`;
   if (variant === "labeled") {
     return (
       <button
@@ -111,7 +113,7 @@ export function SaveTripAction({
           className={saved ? "size-5 text-accent" : "size-5"}
           fill={saved ? "currentColor" : "none"}
         />
-        {saved ? "Saved" : "Save trip"}
+        <T>{saved ? "Remove" : "Save"}</T>
       </button>
     );
   }
@@ -155,7 +157,7 @@ export function SavedTripsPanel({
     >
       {!hideHeading && (
         <h2 className="text-sm font-semibold text-primary">
-          Saved trips
+          <T>{"Saved trips"}</T>
           {trips.length > 0 && (
             <span className="font-normal text-muted"> · {trips.length}</span>
           )}

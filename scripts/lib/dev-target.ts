@@ -51,6 +51,7 @@ export async function checkDevTarget(
     [
       "SUPABASE_WORKDIR",
       "SUPABASE_PROJECT_REF",
+      "SUPABASE_PROJECT_ID",
       "SUPABASE_EXPERIMENTAL_STACK",
       "DATABASE_URL",
       "SUPABASE_DB_URL",

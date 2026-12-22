@@ -30,7 +30,10 @@
     "db:tests:prepare": "node --env-file-if-exists=.env.local scripts/prepare-db-tests.mjs",
     "db:first:prepare": "node --env-file-if-exists=.env.local scripts/prepare-first-migration.mjs --prepare",
     "db:first:check": "node --env-file-if-exists=.env.local scripts/prepare-first-migration.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run db:check && npm run test && npm run build"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run db:check && npm run test && npm run build",
+    "test:deployment": "node scripts/test-deployment.mjs",
+    "test:frontend:development": "node scripts/test-v3-development.mjs",
+    "test:frontend:connected": "node scripts/test-v3-connected.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/discovery/locale";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -186,7 +187,7 @@ export function LoginForm({
             isLoading={view === "pending"}
             loadingLabel="Signing in…"
           >
-            Sign in
+            <T>{"Sign in"}</T>
           </Button>
         </fieldset>
         <p
@@ -223,7 +224,7 @@ export function LoginForm({
             prefetch={false}
             aria-describedby="login-recovery-availability"
           >
-            Forgot password?
+            <T>{"Forgot password?"}</T>
           </ButtonLink>
           <p id="login-recovery-availability">
             {recoveryMode === "held"

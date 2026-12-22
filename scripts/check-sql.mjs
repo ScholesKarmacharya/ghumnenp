@@ -2,7 +2,13 @@
 import { readdir, readFile } from "node:fs/promises";
 import { parse, parsePlPgSQL } from "@libpg-query/parser";
 
-const roots = ["supabase/migrations", "supabase/tests", "supabase/preflight"];
+const roots = [
+  "supabase/migrations",
+  "supabase/tests",
+  "supabase/preflight",
+  "supabase/plans",
+  "supabase/validation",
+];
 for (const root of roots) {
   const files = (await readdir(root))
     .filter((name) => name.endsWith(".sql"))

@@ -1,0 +1,541 @@
+{
+  "version": 1,
+  "scope": "V4.1 local Passport and Challenge delta in original GhumneAd; not a Git release or sealed candidate",
+  "createdAt": "2026-12-22T02:17:23.161Z",
+  "root": "C:\\Users\\Acer\\Desktop\\CODE\\GhumneAd",
+  "baseGitCommit": "c7fba74bd44f713c1feea56fadba329aca63d18f",
+  "baseline": "build/ghumne-v41-a821bfe1-5260-4145-8eff-f1cfa7efe58c/baseline.json",
+  "counts": {
+    "changes": 50,
+    "totalIncludingManifest": 51,
+    "runtime": 31,
+    "test": 9,
+    "documentation": 10
+  },
+  "changes": [
+    {
+      "path": "ARCHITECTURE.md",
+      "beforeTaskSha256": "43c1707f8b9d7bd3a8dab65f32440e1d34043b224f7aed4e32a31d4e87c51f21",
+      "sha256": "afb5c0c654fae9953af84cb15b8cf93f3569b560af0791cab985d8096f77ea2f",
+      "status": "modified",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "DESIGN_SYSTEM.md",
+      "beforeTaskSha256": "12b959cb21a651384b492b8d798d800f15a9a6de8173ddbd36a46997bb132674",
+      "sha256": "35cac6d139dd2470ceb6bb92cb92621cbb7a21e4d7709c91294e52c6888eb8df",
+      "status": "modified",
+      "category": "documentation",
+      "reason": "Only the dated V4.1 section was added; concurrent design-document changes were preserved"
+    },
+    {
+      "path": "GHUMNE_CHALLENGE_IMPLEMENTATION_REVIEW.md",
+      "beforeTaskSha256": null,
+      "sha256": "079367f39092a28e6144572ab9b7966c201c5fe1b1c655bb2c86ef13611be424",
+      "status": "added",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "GHUMNE_PASSPORT_DESIGN_REGISTRY.json",
+      "beforeTaskSha256": null,
+      "sha256": "921c17464f9d6ab94cf73674aafa464f7b4550a13d94b77ae7f43a17832e85ea",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Required runtime JSON: sourced, versioned 77-district stamp identities"
+    },
+    {
+      "path": "GHUMNE_PASSPORT_IMPLEMENTATION_REVIEW.md",
+      "beforeTaskSha256": null,
+      "sha256": "d96c371697573c50b32c06b74d27871acf9d82cd9c9ac0ee01de53181710f6a7",
+      "status": "added",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "GHUMNE_QUIZ_CONTENT_REVIEW.md",
+      "beforeTaskSha256": null,
+      "sha256": "794a1fe8cfa396f39083ab000cd9fb2cce0692bdf219917a7e57850c46f79b7c",
+      "status": "added",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "GHUMNE_REWARD_RULES.md",
+      "beforeTaskSha256": null,
+      "sha256": "7ac96886a818c469f71dcb2a4267e674b76fb4ccf0782d8dd2696fc5655edca1",
+      "status": "added",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "GHUMNE_V41_BACKEND_REQUIREMENTS.md",
+      "beforeTaskSha256": null,
+      "sha256": "796ce722a3e09e1f81febb211a49422e257eb5f3923680c31b6e0e92f615c516",
+      "status": "added",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "GHUMNE_V41_IMPLEMENTATION_PLAN.md",
+      "beforeTaskSha256": null,
+      "sha256": "1fbcb4a913a15fee5dfc741df847cbfa8bb36c7fd8df6e32796bfa6cf26bd79c",
+      "status": "added",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "GHUMNE_V41_QA_REPORT.md",
+      "beforeTaskSha256": null,
+      "sha256": "cfe5bf04bdc8bcd8c20913dc3302fbe357acd8c73ca7d9f6600bbe740a161c95",
+      "status": "added",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "playwright.deployment.config.ts",
+      "beforeTaskSha256": "9472e13f5d313476b42c486e8d93d631ff186a686623b3c4983f5d0644e55fd8",
+      "sha256": "4adf779b93c0298eb543a9fc0482a75b677f1a68668d0e3a2f0b2704c29d05d6",
+      "status": "modified",
+      "category": "test",
+      "reason": "Include V4.1 Production safety and public tests; exclude development scenarios"
+    },
+    {
+      "path": "PROGRESS.md",
+      "beforeTaskSha256": "73c0b2a2200ac3a7922b1011b7ad80be4b5d1004857c496b3f5fcc4eff83ddb3",
+      "sha256": "99d0c699629608ed3fbf7b57458d8e3b0eda62859ff46bbaf0240f7a8b773dfa",
+      "status": "modified",
+      "category": "documentation",
+      "reason": "Implementation, evidence, source review or current architecture documentation"
+    },
+    {
+      "path": "src/app/(development)/ui-preview/passport-trip/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "01e76c0acc2c2f6fbf8718047f9ed40960ee745b6df8a137443717f915d5a7be",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(development)/ui-preview/v41/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "af45482a6abb4a72b75fca2cbd631e0c6ac31d9f82d3a785a06874962e3f095b",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(public)/challenge/leaderboard/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "4730d7707179eacdc908fdbbc8eaf634c61c0cd2fa7b2745427d0d5cc83b7b36",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(public)/challenge/monthly/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "cab5a56a6301d36a2fa1ef532e52ff72fc2054b04109dd1bfa68f873514eaaef",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(public)/passport/collect/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "d568f110e782a40057113e6010f6337cdcbfe6cc3ea03981648eae204851d377",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(public)/passport/collection/[district]/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "5811323692e9f0cf2db73592780439efeadf68827d43d5118749ba416e1c18fe",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(public)/passport/collection/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "4e2063ebb062a5d7f98a18826bbd1e42155cb88e630d66a5ac92e16ef3d1dcff",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(public)/passport/create/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "8ede2570ede37a07dbadd3aa10025cedbf538c2c5ec92d6012ec4b625ae1e555",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(public)/passport/edit/page.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "639c6d21b349feb9b79433206fbf231fe81085d594b5997f03a854b5e9a517bb",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/app/(public)/passport/loading.tsx",
+      "beforeTaskSha256": "06d754f90d03f0ecc7979d14e034d0c16a7607f5ec4d1ecad5fc46241f36367c",
+      "sha256": "5e420a09472af4057fa9d21dc64e7b54df551bae18a40078198af3a337aaaeb3",
+      "status": "modified",
+      "category": "runtime",
+      "reason": "Compose the approved Passport/Challenge route and privacy/loading metadata"
+    },
+    {
+      "path": "src/components/experiences/account-overview.tsx",
+      "beforeTaskSha256": "10640c9b30dcf318fcda822b489d8e96c2742a4e69ffd7dc503b9ac6b94cac0e",
+      "sha256": "3730733aa5caef9afcbe23312f8a5a2a4f60a6d86dec37eddab95cba8e5905a4",
+      "status": "modified",
+      "category": "runtime",
+      "reason": "Local Passport/Challenge summary; preserve server-authorized account boundary"
+    },
+    {
+      "path": "src/components/experiences/agency-stamp-demo.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "846630d3047e487095ef04348a3718cee3e4327427c200604760ff3d7966d279",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/challenge-v41.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "2feb8e531a88d389f6683b7633fcd583f338543fa7032f9810bb5974ebaa160e",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/challenge.tsx",
+      "beforeTaskSha256": "39bd1dd98266efdc77726dc5ad48f92246fdae6d76e60a316340a7a551c6d160",
+      "sha256": "3613fd666facb97854ff3ea591ecca1b2454b58d024e7582487466a42d2dc10c",
+      "status": "modified",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/district-stamp.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "5fda6412a90f2febe58c74cc54abeb98945ffabc98daf8f88a9e4408c2d0c4c8",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/experience-dialog.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "be33b3621d728b3942bd3b7725a33095f4ccd6d7b05469935eb3f582fd310c72",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/local-store.ts",
+      "beforeTaskSha256": "7b9adacb18aabbbe865fba4c6a9d590ab4d1677e8ee195290e40eacbf6f92814",
+      "sha256": "5946f727e8e50e95f11eb198a84d4faa4639f1b4ccf0f38f405206d7dcb7fe1b",
+      "status": "modified",
+      "category": "runtime",
+      "reason": "Add separate bounded profile, claim and V4.1 keys; preserve original stores"
+    },
+    {
+      "path": "src/components/experiences/passport-challenge.module.css",
+      "beforeTaskSha256": null,
+      "sha256": "9564887a0adfb4a58abf51c509f263fbfb3f6eaa8fcc0f551d5d5c4ce8ceffa0",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Scoped book/dialog/motion styling using existing brand tokens"
+    },
+    {
+      "path": "src/components/experiences/passport-personal-ui.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "87d5d3f92620aa94f72258ff0f9cb565604afa54b50e67a0ef7cc05ab015b641",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/passport.tsx",
+      "beforeTaskSha256": "084e7cd87ddc183bc520c957f111bcc253b8b9e76c869f2c185eb14698786524",
+      "sha256": "9610153e69331049af70180eaae49c5e7d27dd26b0f3924d10c2dc626ed744be",
+      "status": "modified",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/shared.tsx",
+      "beforeTaskSha256": "04da74e596df9a3afe801164a6dec9cc28a6b9e37a62d7d255bd0d82e704aabc",
+      "sha256": "49237bcd47989db335c2ef557e52ceb1d60f6829deca7d36c59d9e65b9be4cb7",
+      "status": "modified",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/stamp-collection.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "936fa2398cec090a42eba1247200823a33ed2f7b81cbe4ff3928ec38106fc312",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/components/experiences/v41-scenarios.tsx",
+      "beforeTaskSha256": null,
+      "sha256": "771467343556bf9ed59bfc3335bebca38d74d7c0c2c6d7867fe1669c6174e466",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Reusable Passport/Challenge presentation and readiness handling"
+    },
+    {
+      "path": "src/features/experiences/challenge-v41.ts",
+      "beforeTaskSha256": null,
+      "sha256": "f939aedc57e6e97af1b023db0d168350bf679bec5ebc753fa87fd593ddb92dc1",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Typed pure frontend profile, stamp, question, attempt, points and season model"
+    },
+    {
+      "path": "src/features/experiences/contracts.ts",
+      "beforeTaskSha256": "226cba3447e4b030c2d4387bc4ac2c2f68b36f85950147e2c46a2d221457e415",
+      "sha256": "0d4a86b2bc58803504c8c988eda743e45a18b337bfae2eec9f6129ff93539e5b",
+      "status": "modified",
+      "category": "runtime",
+      "reason": "Update the future frontend attempt port to active V4.1 model"
+    },
+    {
+      "path": "src/features/experiences/passport-personal.ts",
+      "beforeTaskSha256": null,
+      "sha256": "f5f1554230ddef8b5a43d170f55a71cf5607fe4edead0ff341b1b98513cecafb",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Typed pure frontend profile, stamp, question, attempt, points and season model"
+    },
+    {
+      "path": "src/features/experiences/quiz-bank.ts",
+      "beforeTaskSha256": null,
+      "sha256": "c269ecffdaae38d1fdbe4d100c5472329bb1ba9680c40c0577e229c9ecef530d",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Typed pure frontend profile, stamp, question, attempt, points and season model"
+    },
+    {
+      "path": "src/features/experiences/stamp-registry.ts",
+      "beforeTaskSha256": null,
+      "sha256": "15637a9f80bb1c96b9c6e319e816545aadcee0da776bb2c2323e70e62387e1b0",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Typed pure frontend profile, stamp, question, attempt, points and season model"
+    },
+    {
+      "path": "src/features/experiences/translations.ts",
+      "beforeTaskSha256": "69f604203dc4412251ca3e4bc9a129fc2ad6c9414937f7a2812c7c28806d9e39",
+      "sha256": "3d837209bb29e432215d6d2ab25ed1e608ab48acc564d2c5f67631b3bc06553a",
+      "status": "modified",
+      "category": "runtime",
+      "reason": "Reuse EN/NP localization for new common labels"
+    },
+    {
+      "path": "src/features/experiences/v41-translations.ts",
+      "beforeTaskSha256": null,
+      "sha256": "5edad956865cf4be08302d130d82717548c3b68adcd18df0eb3e47e4ed1ee44e",
+      "status": "added",
+      "category": "runtime",
+      "reason": "Reuse EN/NP localization for new common labels"
+    },
+    {
+      "path": "src/tests/e2e/helpers/v41.ts",
+      "beforeTaskSha256": null,
+      "sha256": "8b5a6d3470de8581ae3eaf5d9eed6ba7e3e128f78df0781306b3fae142f14db6",
+      "status": "added",
+      "category": "test",
+      "reason": "Local regression/validation source; no hosted execution"
+    },
+    {
+      "path": "src/tests/e2e/v4-experiences.spec.ts",
+      "beforeTaskSha256": "356dd01200838b298dafdc333c550dcd8ed73ea9e5a0d38ed44e70c06b1ce24f",
+      "sha256": "f0a628cb8a5ce7c9ad2ba2c030e36db721584031f89344a795296c134c9f3785",
+      "status": "modified",
+      "category": "test",
+      "reason": "Local regression/validation source; no hosted execution"
+    },
+    {
+      "path": "src/tests/e2e/v41-development.spec.ts",
+      "beforeTaskSha256": null,
+      "sha256": "90ce4d60a8f024bd984ed69845e8a6f9b858f92d5bd0fde1fefc24eb226685d8",
+      "status": "added",
+      "category": "test",
+      "reason": "Local regression/validation source; no hosted execution"
+    },
+    {
+      "path": "src/tests/e2e/v41-experiences.spec.ts",
+      "beforeTaskSha256": null,
+      "sha256": "627bc45f97847ce8765843cff4f27f1a6fad7c4b1525fcbf3ed313ac7eacdf93",
+      "status": "added",
+      "category": "test",
+      "reason": "Local regression/validation source; no hosted execution"
+    },
+    {
+      "path": "src/tests/e2e/v41-privacy.spec.ts",
+      "beforeTaskSha256": null,
+      "sha256": "72c1165cf86ea83d0c6ea669c7463cdebdbc03f532e07c569c1346b6dbe21669",
+      "status": "added",
+      "category": "test",
+      "reason": "Local regression/validation source; no hosted execution"
+    },
+    {
+      "path": "src/tests/e2e/v41-production.spec.ts",
+      "beforeTaskSha256": null,
+      "sha256": "6756c3683cb0e95f849c8125828d3e0573bd7764617e6f5f4d0fc5f0d5c921dc",
+      "status": "added",
+      "category": "test",
+      "reason": "Local regression/validation source; no hosted execution"
+    },
+    {
+      "path": "src/tests/local/frontend-3000.spec.ts",
+      "beforeTaskSha256": "eb2fa47bbedf77dc84a4e16b384988aed0883300c69c80cf08f6d192d56b922a",
+      "sha256": "bfeb0cb5e5e89240a326723536e77a66f4b802f6c0d7268880e9dfc7de6295b1",
+      "status": "modified",
+      "category": "test",
+      "reason": "Local regression/validation source; no hosted execution"
+    },
+    {
+      "path": "src/tests/unit/v41-passport-challenge.test.ts",
+      "beforeTaskSha256": null,
+      "sha256": "be5c25566f1c662ea87d6f6a40755dade2613fb187b1af5009eede80e60f97ed",
+      "status": "added",
+      "category": "test",
+      "reason": "Local regression/validation source; no hosted execution"
+    }
+  ],
+  "requiredUnchangedAsset": {
+    "path": "public/images/ghumnelogo.png",
+    "sha256": "33e659342dec20b11e82cf9adbcf864c22560c9ab989ad7a197f1b91a87d1d92",
+    "note": "Original 474x158 logo, reused without artwork changes; no new image asset or dependency"
+  },
+  "runtimeBuildInputPins": "build/ghumne-v41-a821bfe1-5260-4145-8eff-f1cfa7efe58c/final-build-inputs-v3-before.json",
+  "postBuildTestOnlyChanges": [
+    "src/tests/e2e/helpers/v41.ts",
+    "src/tests/local/frontend-3000.spec.ts"
+  ],
+  "completeCheckoutInputPins": "build/ghumne-v41-a821bfe1-5260-4145-8eff-f1cfa7efe58c/final-verification-inputs.json",
+  "unrelatedChangesPreserved": [
+    {
+      "path": "src/app/(auth)/login/page.tsx",
+      "before": "05097aea9adb270e1ea832dc57f86acedd9d86c506347bb05dca0d04869fd298",
+      "sha256": "32f3b10783c203e04b1cc7b5463c2c17f179e91aca0b0be6788e28110d26650d",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/app/(auth)/signup/page.tsx",
+      "before": "305e5121195206c8eb634361ea75702d286326090c24950ccbc574a7261ad72d",
+      "sha256": "cdee009e09edcd724aaf56111a6fbfed378b339a0d676e4aaeccc19d31f27610",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/app/(public)/page.tsx",
+      "before": "e5bb9c22cfe3b55969a25f0e63931aae08bbfeb59d0f21bc3d79323e43a2ff7b",
+      "sha256": "fb389a174215f8981f62cfa2d3c8bde0fdaf44aef44dd5ec6eb21aa4d5f7d72d",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/app/tokens.css",
+      "before": "7ab7ae552b36b81ad0523efcc9ba45c730fab754f6b78b75fdbfe1083fd64f84",
+      "sha256": "837a12fab947031af62e37f70deb6cfc59775d9a957c0c18967188756abe435d",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/auth/recovery-shell.tsx",
+      "before": "3dc6d75167051c5b28b76d9ff15d1f205c7117857d3811f9099cbfa7831cadcf",
+      "sha256": "6703492069252cb3f1a1530a6e1fb2555a6b62f7a7977559b9cee565bca1853c",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/home/agency-section.tsx",
+      "before": "61bbb0f1ca38578e8052c98ee00f8cf3acbd5394d0cd104358a84b0fbbe44f58",
+      "sha256": "feb6064eefd39f64b2b30dafadb7a5c9e43dea2569cbcec0747f8ba3e99ad806",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/home/duo-promo.tsx",
+      "before": null,
+      "sha256": "1b2f29b83e03634c611ea3442ac6eb7ab0c738ccc733dc46036d493c5b31eb35",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/home/home-hero.tsx",
+      "before": "e1a3f859094c82d67de60631e57eaa299655d57acc88dc9c9ed271ab8a2cfc65",
+      "sha256": "7e83b2f744857538ffeee4ca1d6d1be223745fda20ed1917ffe158fad0fe5c40",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/home/newsletter-form.tsx",
+      "before": null,
+      "sha256": "17b31a19e366272532441426b798702dbc0bc7ed9e84614e0da749f60a4a3227",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/home/package-showcase.tsx",
+      "before": "084bd4fdf93d9cb5df247fafa7c7587fee20eda784b22ef43b0e9c882b714cc1",
+      "sha256": "61c27f0b64002807510cc7952666e03898916349dfdbe341ed0d19054fea9353",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/home/travel-stories.tsx",
+      "before": "fffd5f2d5463c5e4cd00030a2c9699eb1330b8af650f798dae4aad3b7820b685",
+      "sha256": "dea5f8cf1576c8ace34b5d288f8a48771915413b527919546ff5b8e91385a336",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/layout/site-footer.tsx",
+      "before": "a796b02345c5e7a790f8beeb2c410ae175ac5bcd353ddf4e6e1a33c1af7a8486",
+      "sha256": "0abccbc79c2ed52af23d6e3d9c334345526b8275032685ab1ced88477c5d1081",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/layout/site-header.tsx",
+      "before": "da26f24d94d28f12b5a025f273e4c2bcf84fcc4fd8d42fa0bd4b61ff0774587e",
+      "sha256": "9ccbbdd1a4d594cdb5e0e80ca7e5bbc1acf3e90e81fa149f0dd15bbe604202c5",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/layout/site-navigation.tsx",
+      "before": "14ef978fcde4d4b04888f2ba3b1ff522f8208624f0d1bde7da6cde5f598781ca",
+      "sha256": "57a009b70c9e2eb89d453903437a61a869760253a94caf7f372129a4ed87d0b0",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/components/packages/search-page.tsx",
+      "before": "0425eb0952184b233f9de264a81fad272eaf9c476fa02d6a3fd36b50fb0e46cc",
+      "sha256": "a307b21cf12edd7b90990f336081d017e52dc95c7ba48ab567270e216e3ee277",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    },
+    {
+      "path": "src/tests/e2e/homepage.spec.ts",
+      "before": "26fe17b7fef412a59e68cf2a08100fbf798e5dc344b5ec3d095c1cc11dcd7464",
+      "sha256": "6a6de9c9e4914252d352f944a9d1caf9e3bc84d3ad3ab722f13cc307a4c782f0",
+      "classification": "unrelated edit preserved, not V4.1 authorship"
+    }
+  ],
+  "exclusions": [
+    "Auth authority, frozen/sealed releases and candidates",
+    "Supabase credentials/settings/SQL/migrations",
+    "Existing pricing, availability and live-inventory gates",
+    "Unrelated Discover/Together/homepage/navigation/presentation edits",
+    "Private environment, generated builds, browser artifacts, logs and archives"
+  ],
+  "limitations": [
+    "Frontend device-local demonstrations only",
+    "90 source-reviewed learning questions; 1010 remaining",
+    "Non-scannable QR illustration; manual claims development-only",
+    "No real verification, GP authority, ranking, rewards or account sync",
+    "Deployment NO-GO"
+  ],
+  "evidenceTask": "build/ghumne-v41-a821bfe1-5260-4145-8eff-f1cfa7efe58c"
+}

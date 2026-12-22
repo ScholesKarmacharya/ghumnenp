@@ -6,6 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv } from "@/lib/env/public";
 
 import type { Database } from "./database.types";
+import { createAuthFetch } from "./auth-fetch";
 
 export async function updateSupabaseSession(request: NextRequest) {
   const env = getSupabaseEnv();
@@ -15,6 +16,8 @@ export async function updateSupabaseSession(request: NextRequest) {
     env.NEXT_PUBLIC_SUPABASE_URL,
     env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     {
+      auth: { debug: false },
+      global: { fetch: createAuthFetch(env.NEXT_PUBLIC_SUPABASE_URL) },
       cookies: {
         getAll() {
           return request.cookies.getAll();

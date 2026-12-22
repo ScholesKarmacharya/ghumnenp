@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { fileURLToPath } from "node:url";
 
 import { getSupabaseEnv } from "./src/lib/env/public.ts";
 
@@ -12,6 +13,7 @@ if (
 }
 
 const nextConfig: NextConfig = {
+  turbopack: { root: fileURLToPath(new URL(".", import.meta.url)) },
   poweredByHeader: false,
   reactStrictMode: true,
   // Legacy/malformed query-token links are rejected; never echo their URL in dev logs.

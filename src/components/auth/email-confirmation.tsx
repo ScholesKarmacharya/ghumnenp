@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/discovery/locale";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/link";
@@ -129,7 +130,9 @@ export function EmailConfirmation() {
         aria-busy={view === "loading" || view === "submitting"}
         className="space-y-4"
       >
-        <p className="text-sm font-medium text-muted">Your Ghumne account</p>
+        <p className="text-sm font-medium text-muted">
+          <T>{"Your Ghumne account"}</T>
+        </p>
         <h1
           id="confirmation-heading"
           ref={heading}
@@ -168,7 +171,7 @@ export function EmailConfirmation() {
         <p className="text-sm leading-relaxed text-muted">
           Already have a confirmed account?{" "}
           <ButtonLink href="/login" variant="ghost" prefetch={false}>
-            Sign in
+            <T>{"Sign in"}</T>
           </ButtonLink>
         </p>
       )}

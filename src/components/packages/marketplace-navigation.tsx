@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/discovery/locale";
 import {
   createContext,
   useContext,
@@ -153,6 +154,9 @@ export function MarketplaceProvider({
   }, [base, auxiliaryPage, key, formState, filtersOpen]);
 
   useEffect(() => {
+    // A later-hydrating auxiliary page must not take focus back from a
+    // traveler who has already opened or entered the shared navigation.
+    if (document.activeElement?.closest("[data-site-header]")) return;
     if (auxiliaryPage || savedComparisonDraft(base, key))
       focusResults(comparisonPage, detailPath);
     // New routes receive useful heading focus; query-only changes restore the
@@ -416,7 +420,7 @@ export function ClearFiltersAction({
       onClick={clearFilters}
       className={`${className} disabled:cursor-wait disabled:opacity-60`}
     >
-      Clear all filters
+      <T>{"Clear all filters"}</T>
     </button>
   );
 }

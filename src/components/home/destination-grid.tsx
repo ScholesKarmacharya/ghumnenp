@@ -1,3 +1,4 @@
+import { T } from "@/components/discovery/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { destinations } from "@/features/home/content";
@@ -45,7 +46,7 @@ export function DestinationGrid({ search }: { search: HomeSearch }) {
           description="No editorial destination preview matches that search. Try Mustang, Pokhara, Chitwan, Rara, or Bandipur."
           action={
             <Link href="/#destinations" className="home-text-link">
-              Explore all previews
+              <T>{"Explore all previews"}</T>
               <Icon name="arrow" />
             </Link>
           }

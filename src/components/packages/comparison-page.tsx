@@ -19,6 +19,7 @@ import {
   RemoveComparisonAction,
 } from "./comparison-controls";
 import { ComparisonMatrix } from "./comparison-matrix";
+import { ComparisonShare } from "./comparison-share";
 import { Icon } from "@/components/home/icon";
 
 export function ComparisonPage({
@@ -105,6 +106,7 @@ export function ComparisonPage({
         <div className="space-y-4 rounded-card border border-border bg-surface p-4 shadow-card sm:p-5">
           <ComparisonLink />
           <OmittedComparisonNotice />
+          <ComparisonShare />
         </div>
         {!enabled ? (
           <section

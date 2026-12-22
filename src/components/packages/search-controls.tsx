@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/discovery/locale";
 import { useId, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -79,7 +80,7 @@ export function SearchControls() {
         onClick={() => setOpen(!open)}
         className="home-action mb-4 w-full border border-border-strong bg-surface text-primary lg:hidden"
       >
-        Filters and dates
+        <T>{"Filters and dates"}</T>
         {activeFilterCount > 0 && (
           <span className="inline-flex min-w-6 items-center justify-center rounded-pill bg-primary px-1.5 py-0.5 text-xs font-bold text-white">
             {activeFilterCount}
@@ -112,10 +113,10 @@ export function SearchControls() {
       >
         <div className="space-y-1">
           <h2 className="font-display text-2xl text-primary">
-            Shape your journey
+            <T>{"Shape your journey"}</T>
           </h2>
           <p className="text-sm text-muted">
-            Choose what matters to your group.
+            <T>{"Choose what matters to your group."}</T>
           </p>
         </div>
         <div className="sticky top-24 z-20 grid grid-cols-2 gap-2 border-b border-border bg-white py-3 lg:static">
@@ -145,7 +146,7 @@ export function SearchControls() {
             className="space-y-2 rounded-control border border-danger bg-danger-surface p-3 text-sm"
           >
             <p className="font-semibold text-danger">
-              Check your search preferences
+              <T>{"Check your search preferences"}</T>
             </p>
             <ul className="space-y-2">
               {Object.entries(errors).map(([name, message]) => (
@@ -247,7 +248,7 @@ export function SearchControls() {
             className="min-w-0 border-b border-border pb-5"
           >
             <legend className="mb-2 text-sm font-semibold text-primary">
-              Travel interests
+              <T>{"Travel interests"}</T>
             </legend>
             <p className="mb-2 text-sm text-muted">
               Packages may match any selected interest.
@@ -320,8 +321,15 @@ export function SearchControls() {
             onChange={(event) => updateField("sort", event.currentTarget.value)}
           >
             <option value="relevance">Relevance</option>
-            <option value="price">Total group price · low to high</option>
-            <option value="duration">Duration · short to long</option>
+            <option value="price">
+              <T>{"Total group price · low to high"}</T>
+            </option>
+            <option value="price-desc">
+              <T>{"Total group price · high to low"}</T>
+            </option>
+            <option value="duration">
+              <T>{"Duration · short to long"}</T>
+            </option>
           </Select>
           {search.compare.length > 0 && (
             <input
@@ -339,7 +347,7 @@ export function SearchControls() {
           onClick={close}
           className="home-text-link lg:hidden"
         >
-          Hide filters
+          <T>{"Hide filters"}</T>
         </button>
       </form>
     </aside>

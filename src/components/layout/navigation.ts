@@ -1,4 +1,8 @@
-export type NavigationItem = { href: string; label: string };
+export type NavigationItem = {
+  href: string;
+  label: string;
+  discover?: boolean;
+};
 
 // Parent-section context is a location, not a claim that a detail URL is the
 // directory page. Keep matching bounded so unrelated/slightly similar paths
@@ -8,8 +12,28 @@ export function navigationCurrent(
   pathname: string,
   activeSection = "",
 ): "page" | "location" | undefined {
-  if (activeSection) return activeSection === href ? "location" : undefined;
+  if (activeSection) {
+    if (href === "/discover" && pathname === "/") return "location";
+    return activeSection === href ? "location" : undefined;
+  }
   if (pathname === href) return "page";
+  if (
+    href === "/discover" &&
+    (pathname === "/" ||
+      /^\/(destinations|packages|agencies)(\/|$)/.test(pathname) ||
+      pathname.startsWith("/ui-preview/marketplace"))
+  )
+    return "location";
+  if (
+    ["/passport", "/challenge", "/together"].includes(href) &&
+    pathname.startsWith(`${href}/`)
+  )
+    return "location";
+  if (
+    (href === "/destinations" && pathname.startsWith("/destinations/")) ||
+    (href === "/agencies" && /^\/agencies\/[^/]+\/?$/.test(pathname))
+  )
+    return "location";
   if (
     href === "/packages" &&
     (/^\/packages\//.test(pathname) ||
@@ -24,12 +48,16 @@ export function navigationCurrent(
 
 // Add routes when their feature tasks make them available.
 export const primaryNavigation: readonly NavigationItem[] = [
-  { href: "/", label: "Home" },
-  { href: "/#destinations", label: "Explore Destinations" },
-  { href: "/packages", label: "Travel Packages" },
+  { href: "/discover", label: "Discover" },
+  { href: "/passport", label: "Passport" },
+  { href: "/challenge", label: "Challenge" },
+  { href: "/together", label: "Together" },
   { href: "/saved", label: "Saved trips" },
-  { href: "/#trip-finder", label: "Find My Trip" },
-  { href: "/#travel-guides", label: "Travel Guides" },
   { href: "/#for-agencies", label: "For agencies" },
   { href: "/account", label: "Account" },
+  { href: "/", label: "Home", discover: true },
+  { href: "/destinations", label: "Explore Destinations", discover: true },
+  { href: "/packages", label: "Travel Packages", discover: true },
+  { href: "/#trip-finder", label: "Find My Trip", discover: true },
+  { href: "/#travel-guides", label: "Travel Guides", discover: true },
 ];

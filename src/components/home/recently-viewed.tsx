@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/discovery/locale";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -116,6 +117,8 @@ export function RecentlyViewed() {
     };
   }, []);
 
+  if (!trips.length) return null;
+
   return (
     <section
       aria-labelledby="recent-title"
@@ -149,7 +152,7 @@ export function RecentlyViewed() {
             href="/packages"
             className="font-medium text-primary underline underline-offset-4"
           >
-            Explore packages
+            <T>{"Explore packages"}</T>
           </Link>{" "}
           and the ones you open will be kept here on this device.
         </div>
