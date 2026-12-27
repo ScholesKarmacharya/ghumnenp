@@ -17,6 +17,7 @@ export function placeLabel(value: string) {
 export const sortLabels = {
   relevance: "Relevance",
   price: "Total group price · low to high",
+  "price-desc": "Total group price · high to low",
   duration: "Duration · short to long",
 } as const;
 

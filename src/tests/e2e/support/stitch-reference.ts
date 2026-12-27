@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import { test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
 async function referenceAsset(file: string) {
@@ -51,7 +51,7 @@ export async function captureReference(page: Page, width: number) {
   );
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
-    path: `test-results/homepage/reference-${width}.png`,
+    path: test.info().outputPath(`homepage/reference-${width}.png`),
     fullPage: true,
   });
   if (width === 1440) {
@@ -69,7 +69,9 @@ export async function captureReference(page: Page, width: number) {
         .locator("main section")
         .nth(index)
         .screenshot({
-          path: `test-results/homepage/reference-${names[index]}.png`,
+          path: test
+            .info()
+            .outputPath(`homepage/reference-${names[index]}.png`),
           style: "header { visibility: hidden; }",
         });
   }

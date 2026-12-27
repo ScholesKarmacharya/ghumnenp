@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 import { ACCOUNT_EVENT_KEY } from "@/features/auth/account-events";
 
 // Explicit browser-intercepted identity fixture, never an application dataset.
@@ -86,7 +85,8 @@ for (const [state, status, heading] of [
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
     await expect(name(page)).toHaveCount(0);
     expect(await page.content()).not.toContain(ACCOUNT.email);
-    await expect(signout(page)).toBeEnabled();
+    if (state === "anonymous") await expect(signout(page)).toHaveCount(0);
+    else await expect(signout(page)).toBeEnabled();
   });
 test("Unicode saves use only display name and optimistic concurrency markers with accessible feedback", async ({
   page,
@@ -385,7 +385,10 @@ test("sign-out in a second tab immediately hides private account information", a
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.getByRole("status")).toHaveAttribute("aria-busy", "false");
+  await expect(page.locator('[role="status"][aria-busy]')).toHaveAttribute(
+    "aria-busy",
+    "false",
+  );
   await expect(name(page)).toHaveCount(0);
 });
 
@@ -424,7 +427,7 @@ test("stored signed-out tabs stay signed out through visibility and history even
       window.dispatchEvent(new Event("focus"));
     }, state);
     await expect(heading).toBeVisible();
-    await expect(page.getByRole("status")).toHaveAttribute(
+    await expect(page.locator('[role="status"][aria-busy]')).toHaveAttribute(
       "aria-busy",
       "false",
     );
@@ -464,7 +467,7 @@ test("uncertain logout survives hidden and visible transitions without reloading
       document.dispatchEvent(new Event("visibilitychange"));
     }, state);
     await expect(heading).toBeVisible();
-    await expect(page.getByRole("status")).toHaveAttribute(
+    await expect(page.locator('[role="status"][aria-busy]')).toHaveAttribute(
       "aria-busy",
       "false",
     );
@@ -474,9 +477,11 @@ test("uncertain logout survives hidden and visible transitions without reloading
   expect(reads).toBe(before);
   await expect(name(page)).toHaveCount(0);
   expect(await page.content()).not.toContain(ACCOUNT.email);
-  await mkdir("test-results/auth-turn4ha/screenshots", { recursive: true });
+
   await page.screenshot({
-    path: "test-results/auth-turn4ha/screenshots/account-uncertain-return.png",
+    path: test
+      .info()
+      .outputPath("auth-turn4ha/screenshots/account-uncertain-return.png"),
     fullPage: true,
   });
 });
@@ -752,9 +757,11 @@ for (const width of [320, 375, 768, 1440])
     await page.goto("/login");
     await open(page);
     await page.evaluate(() => document.fonts.ready);
-    await mkdir("test-results/auth-turn4ha/screenshots", { recursive: true });
+
     await page.screenshot({
-      path: `test-results/auth-turn4ha/screenshots/account-${width}.png`,
+      path: test
+        .info()
+        .outputPath(`auth-turn4ha/screenshots/account-${width}.png`),
       fullPage: true,
     });
   });

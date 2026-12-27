@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 
 test.beforeEach(async ({ page }) => {
   await page.route("**/*", (route) =>
@@ -72,7 +71,7 @@ test("unavailable comparison is accessible and fits mobile, tablet and desktop",
   page,
 }) => {
   test.setTimeout(90000);
-  await mkdir("test-results/marketplace-turn2c", { recursive: true });
+
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -107,7 +106,9 @@ test("unavailable comparison is accessible and fits mobile, tablet and desktop",
         ).violations,
       ).toEqual([]);
     await page.screenshot({
-      path: `test-results/marketplace-turn2c/public-comparison-${width}.png`,
+      path: test
+        .info()
+        .outputPath(`marketplace-turn2c/public-comparison-${width}.png`),
       fullPage: true,
     });
   }

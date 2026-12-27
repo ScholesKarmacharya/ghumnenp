@@ -72,7 +72,7 @@ export function SearchPage({
       resultMessage={resultMessage}
     >
       <main id="main-content" tabIndex={-1} className="min-w-0 pb-16">
-        <div className="border-b border-border bg-surface py-8 sm:py-10">
+        <div className="border-b border-border bg-background py-8 sm:py-10">
           <div className="home-container">
             <p className="mb-3 text-sm font-medium text-muted">
               Discover · Compare · Plan
@@ -175,10 +175,10 @@ export function SearchPage({
                 )}
                 <div
                   className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-5"
-                  aria-label="Popular destinations"
+                  aria-label="Destination ideas"
                 >
                   <span className="text-sm font-medium text-muted">
-                    Popular right now:
+                    Places to explore:
                   </span>
                   {(
                     [

@@ -1,7 +1,26 @@
+import { openDiscoverShortcuts } from "./helpers/discover-navigation";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { mkdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { expectReducedMotionSettled } from "./helpers/reduced-motion";
+
+async function showAllPreferences(page: Page) {
+  const section = page.locator("#trip-finder");
+  await expect(section).toHaveCount(1);
+  const button = section.getByRole("button", {
+    name: "Show all preferences",
+    exact: true,
+  });
+  await expect(
+    section.getByRole("button", {
+      name: /^(Show all preferences|Use guided steps)$/,
+    }),
+  ).toBeEnabled();
+  if (await button.count()) await button.click();
+  await expect(
+    section.getByRole("button", { name: "Use guided steps", exact: true }),
+  ).toBeVisible();
+}
 
 const runtimeErrors = new WeakMap<Page, string[]>();
 test.beforeEach(async ({ page }) => {
@@ -34,7 +53,8 @@ test("homepage preserves the approved section order and honest inventory boundar
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Your next story starts in Nepal.",
   );
-  await expect(page.locator("main > section")).toHaveCount(8);
+  await expect(page.locator("main > section")).toHaveCount(9);
+  await expect(page.locator("#recent-title")).toHaveCount(0);
   await expect(page.locator("[data-journey-preview]")).toHaveCount(6);
   await expect(
     page.getByText("These are itinerary ideas, not agency offers.", {
@@ -62,7 +82,9 @@ test("homepage search opens package discovery and preserves preferences", async 
   page,
 }) => {
   await page.goto("/");
-  await page.getByLabel("Destination", { exact: true }).fill("Pokhara");
+  await page
+    .getByRole("combobox", { name: "Destination or attraction", exact: true })
+    .fill("Pokhara");
   await page
     .getByLabel("Starting hub", { exact: true })
     .selectOption("Pokhara");
@@ -71,7 +93,7 @@ test("homepage search opens package discovery and preserves preferences", async 
     .selectOption("Winter");
   await page.getByLabel("Travelers", { exact: true }).fill("4");
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  await expect(page).toHaveURL(/\/packages\?destination=Pokhara/);
+  await expect(page).toHaveURL(/\/packages\?destination=pokhara/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "pokhara journeys",
   );
@@ -111,18 +133,20 @@ test("itinerary filters, empty-state recovery, and preview links work", async ({
     .getByRole("link", { name: "Plan a similar trip" })
     .click();
   await expect(page).toHaveURL(/q=mustang.*#trip-finder$/);
+  await expect(page.locator("#finder-title:visible")).toBeFocused();
+  await showAllPreferences(page);
   await expect(
     page
       .getByLabel("Destination idea", { exact: false })
       .filter({ visible: true }),
   ).toHaveValue("mustang");
-  await expect(page.locator("#finder-title:visible")).toBeFocused();
 });
 
 test("trip finder creates and downloads an honest brief and clears stale output", async ({
   page,
 }) => {
   await page.goto("/");
+  await showAllPreferences(page);
   await page.getByLabel("Destination idea", { exact: false }).fill("Rara Lake");
   await page.getByLabel("Number of travelers").fill("4");
   await page.getByRole("button", { name: "Create my trip brief" }).click();
@@ -154,6 +178,7 @@ for (const [place, canonical] of [
     page,
   }) => {
     await page.goto("/?hub=Pokhara&season=Autumn&travelers=5");
+    await showAllPreferences(page);
     const planner = page.getByRole("form", { name: "Smart Trip Finder" });
     await planner
       .getByRole("radio", { name: "Biratnagar", exact: true })
@@ -178,6 +203,7 @@ for (const [place, canonical] of [
       .getByRole("link", { name: "Plan a similar trip" })
       .click();
     await expect(page.locator("#finder-title:visible")).toBeFocused();
+    await showAllPreferences(page);
     await expect(
       planner
         .getByLabel("Destination idea", { exact: false })
@@ -236,6 +262,7 @@ test("itinerary selection keeps an explicit destination and the latest preferenc
   page,
 }) => {
   await page.goto("/");
+  await showAllPreferences(page);
   await page.getByLabel("Destination idea", { exact: false }).fill("Pokhara");
   await page.getByLabel("Number of travelers").fill("6");
   // Later hero edits are also deliberate preferences, not defaults to discard.
@@ -250,6 +277,7 @@ test("itinerary selection keeps an explicit destination and the latest preferenc
   await page.getByLabel("Number of travelers").fill("9");
   await page.locator('[data-planning-destination="rara"]').click();
   await expect(page.locator("#finder-title:visible")).toBeFocused();
+  await showAllPreferences(page);
   await expect(
     page
       .getByLabel("Destination idea", { exact: false })
@@ -273,6 +301,7 @@ test("an invalid explicit group size cannot be silently replaced by itinerary na
   page,
 }) => {
   await page.goto("/");
+  await showAllPreferences(page);
   await page.getByLabel("Number of travelers").fill("0");
   await page.locator('[data-planning-destination="rara"]').click();
   await expect(page).toHaveURL("/");
@@ -329,7 +358,7 @@ test("photography links have a contrasting keyboard focus indicator", async ({
   }
 });
 
-test("mobile navigation and editorial disclosures work with the keyboard", async ({
+test("mobile navigation and sourced guide links work with the keyboard", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -341,15 +370,16 @@ test("mobile navigation and editorial disclosures work with the keyboard", async
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
-  const story = page.locator("#travel-guides summary").first();
-  await story.scrollIntoViewIfNeeded();
-  await story.focus();
-  await expect(story).toBeFocused();
-  await story.press("Enter");
-  await expect(page.locator("#travel-guides details").first()).toHaveAttribute(
-    "open",
-    "",
-  );
+  const guide = page
+    .locator("#travel-guides")
+    .getByRole("link", { name: "Read destination guide", exact: false })
+    .first();
+  await guide.scrollIntoViewIfNeeded();
+  await guide.focus();
+  await expect(guide).toBeFocused();
+  await guide.press("Enter");
+  await expect(page).toHaveURL(/\/destinations\/mustang$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mustang");
 });
 
 test("planning link has restrained hover feedback and scrolls with keyboard focus", async ({
@@ -410,6 +440,7 @@ test("repeated planning activation does not restart the panel highlight", async 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.clock.install();
   await page.goto("/");
+  await openDiscoverShortcuts(page);
   const navLink = page
     .getByRole("navigation", { name: "Primary", exact: true })
     .getByRole("link", { name: "Find My Trip" });
@@ -429,6 +460,7 @@ test("trip preferences update and invalid group sizes receive a clear message", 
   page,
 }) => {
   await page.goto("/");
+  await showAllPreferences(page);
   const count = page.getByLabel("Number of travelers");
   await count.fill("0");
   await expect(page.locator("output")).toContainText("Set your group size");
@@ -471,13 +503,14 @@ test("sticky navigation identifies the visible section", async ({ page }) => {
       behavior: "instant",
     }),
   );
+  await openDiscoverShortcuts(page);
   const nav = page.getByRole("navigation", { name: "Primary", exact: true });
   await expect(
     nav.getByRole("link", { name: "Travel Packages" }),
   ).not.toHaveAttribute("aria-current");
   await expect(
     nav.getByRole("link", { name: "Explore Destinations" }),
-  ).toHaveAttribute("aria-current", "location");
+  ).not.toHaveAttribute("aria-current");
   await expect(page.locator("header")).toHaveAttribute("data-scrolled", "");
   await page.evaluate(() =>
     window.scrollTo({
@@ -494,6 +527,14 @@ test("sticky navigation identifies the visible section", async ({ page }) => {
   );
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(page.locator("header")).not.toHaveAttribute("data-scrolled", "");
+  await nav.getByRole("link", { name: "Explore Destinations" }).click();
+  await expect(page).toHaveURL(/\/destinations$/);
+  await openDiscoverShortcuts(page);
+  await expect(
+    page
+      .getByRole("navigation", { name: "Primary", exact: true })
+      .getByRole("link", { name: "Explore Destinations" }),
+  ).toHaveAttribute("aria-current", "page");
 });
 
 test.describe("touch navigation", () => {
@@ -521,6 +562,8 @@ for (const width of [320, 375, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
+    await showAllPreferences(page);
+    await page.locator("[data-home-search] summary").click();
     for (const size of ["100%", "200%"]) {
       await page.evaluate((value) => {
         document.documentElement.style.fontSize = value;
@@ -563,9 +606,14 @@ for (const width of [320, 375, 390, 768, 1024, 1440]) {
           "[data-home-search] input, [data-home-search] select, [data-home-search] button",
         )
         .all()) {
-        expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(
-          44,
-        );
+        const targetHeight = await control.evaluate((element) => {
+          const target =
+            element instanceof HTMLInputElement && element.type === "checkbox"
+              ? element.closest("label")
+              : element;
+          return target?.getBoundingClientRect().height ?? 0;
+        });
+        expect(targetHeight).toBeGreaterThanOrEqual(44);
       }
     }
   });
@@ -589,7 +637,7 @@ test("capture refined homepage at desktop, tablet and small mobile widths", asyn
 }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await mkdir("test-results/homepage-turn1", { recursive: true });
+
   for (const width of [1440, 768, 375, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
@@ -609,14 +657,16 @@ test("capture refined homepage at desktop, tablet and small mobile widths", asyn
         ),
     );
     await page.screenshot({
-      path: `test-results/homepage-turn1/homepage-${width}-viewport.png`,
+      path: test
+        .info()
+        .outputPath(`homepage-turn1/homepage-${width}-viewport.png`),
     });
     await page.screenshot({
-      path: `test-results/homepage-turn1/homepage-${width}-full.png`,
+      path: test.info().outputPath(`homepage-turn1/homepage-${width}-full.png`),
       fullPage: true,
     });
     await page.locator("main > section:first-child").screenshot({
-      path: `test-results/homepage-turn1/homepage-${width}-hero.png`,
+      path: test.info().outputPath(`homepage-turn1/homepage-${width}-hero.png`),
       style: "header { visibility: hidden; }",
     });
     if (width === 1440) {
@@ -628,7 +678,7 @@ test("capture refined homepage at desktop, tablet and small mobile widths", asyn
         "for-agencies",
       ])
         await page.locator(`#${id}`).screenshot({
-          path: `test-results/homepage-turn1/${id}.png`,
+          path: test.info().outputPath(`homepage-turn1/${id}.png`),
           style: "header { visibility: hidden; }",
         });
     } else {
@@ -638,7 +688,11 @@ test("capture refined homepage at desktop, tablet and small mobile widths", asyn
         "#travel-guides",
       ])
         await page.locator(selector).screenshot({
-          path: `test-results/homepage-turn1/homepage-${width}-${selector.includes("first-child") ? "hero" : selector.slice(1)}.png`,
+          path: test
+            .info()
+            .outputPath(
+              `homepage-turn1/homepage-${width}-${selector.includes("first-child") ? "hero" : selector.slice(1)}.png`,
+            ),
           style: "header { visibility: hidden; }",
         });
     }

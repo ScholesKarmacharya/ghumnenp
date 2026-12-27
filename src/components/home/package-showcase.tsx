@@ -9,7 +9,6 @@ import {
   type PlannerPreferences,
 } from "@/features/home/planning";
 import { EmptyState } from "@/components/ui/feedback";
-import { SectionHeading } from "./section-heading";
 import { Icon } from "./icon";
 
 const regions = [
@@ -42,18 +41,25 @@ export function PackageShowcase({
     <section
       id="featured-packages"
       aria-labelledby="packages-title"
-      className="border-y border-border bg-surface py-14 sm:py-20"
+      className="border-y border-border bg-background py-14 sm:py-20"
     >
       <div className="home-container">
-        <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <SectionHeading
+        <div className="mb-6 text-center">
+          <p className="mb-3 text-sm font-medium text-muted">
+            Ideas for your next journey
+          </p>
+          <h2
             id="packages-title"
-            eyebrow="Ideas for your next journey"
-            title="Journeys worth taking."
-            description="Mountain trails, river mornings, and living heritage. Choose an idea to help shape your own trip brief."
-          />
-          <p className="flex shrink-0 items-center gap-2 text-sm text-muted">
-            <Icon name="compass" />
+            className="font-display text-[clamp(1.9rem,4vw,2.75rem)] leading-tight font-medium tracking-wide text-scarlet uppercase"
+          >
+            Journeys worth taking.
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl leading-relaxed text-muted">
+            Mountain trails, river mornings, and living heritage. Choose an idea
+            to help shape your own trip brief.
+          </p>
+          <p className="mt-3 flex items-center justify-center gap-2 text-sm text-muted">
+            <Icon name="compass" className="size-4" />
             Itinerary previews
           </p>
         </div>
@@ -62,7 +68,7 @@ export function PackageShowcase({
           and confirmed availability are not available yet.
         </p>
         <div
-          className="mb-6 flex flex-wrap items-center gap-2"
+          className="mb-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
           aria-label="Filter itinerary previews"
         >
           {regions.map(([value, label]) => (
@@ -71,8 +77,14 @@ export function PackageShowcase({
               type="button"
               aria-pressed={region === value}
               onClick={() => setRegion(value)}
-              className={`home-filter ${region === value ? "border-primary bg-primary font-semibold text-white shadow-sm" : ""}`}
+              className={`inline-flex min-h-control items-center gap-2 px-3 py-2 text-sm font-medium transition-colors ${region === value ? "font-semibold text-scarlet" : "text-muted hover:text-primary"}`}
             >
+              {region === value && (
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-full bg-scarlet"
+                />
+              )}
               {label}
             </button>
           ))}
@@ -89,8 +101,14 @@ export function PackageShowcase({
               type="button"
               aria-pressed={duration === value}
               onClick={() => setDuration(duration === value ? "all" : value!)}
-              className={`home-filter ${duration === value ? "border-primary bg-primary font-semibold text-white shadow-sm" : ""}`}
+              className={`inline-flex min-h-control items-center gap-2 px-3 py-2 text-sm font-medium transition-colors ${duration === value ? "font-semibold text-scarlet" : "text-muted hover:text-primary"}`}
             >
+              {duration === value && (
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-full bg-scarlet"
+                />
+              )}
               {label}
             </button>
           ))}
@@ -98,8 +116,14 @@ export function PackageShowcase({
             type="button"
             aria-pressed={cultural}
             onClick={() => setCultural(!cultural)}
-            className={`home-filter ${cultural ? "border-primary bg-primary font-semibold text-white shadow-sm" : ""}`}
+            className={`inline-flex min-h-control items-center gap-2 px-3 py-2 text-sm font-medium transition-colors ${cultural ? "font-semibold text-scarlet" : "text-muted hover:text-primary"}`}
           >
+            {cultural && (
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-scarlet"
+              />
+            )}
             Cultural & Wildlife
           </button>
         </div>
@@ -140,6 +164,9 @@ export function PackageShowcase({
                   />
                   <p className="absolute top-3 left-3 rounded-pill bg-white/95 px-3 py-1 text-xs font-semibold text-primary shadow-sm">
                     {item.place}
+                  </p>
+                  <p className="absolute top-3 right-3 rounded-sm bg-scarlet px-2 py-1 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm">
+                    Preview
                   </p>
                   <p className="absolute right-3 bottom-3 rounded-pill bg-primary/95 px-2.5 py-1 text-xs font-medium text-white shadow-sm">
                     Example · {item.days} {item.days === 1 ? "day" : "days"}

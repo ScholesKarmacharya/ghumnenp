@@ -1,0 +1,3370 @@
+{
+  "schemaVersion": 1,
+  "localOnly": true,
+  "disposableOnly": true,
+  "officialCandidate": false,
+  "applicationManifestSha256": "fc55ec666e631a478ae4fad4c0a66be8828c58ce9edeac805f5ff9ee960e80d0",
+  "applicationBuildInputCount": 138,
+  "unitFiles": [
+    "src/tests/unit/auth-account.test.ts",
+    "src/tests/unit/auth-api-harness.test.ts",
+    "src/tests/unit/auth-confirmation.test.ts",
+    "src/tests/unit/auth-integration-links.test.ts",
+    "src/tests/unit/auth-login.test.ts",
+    "src/tests/unit/auth-proxy.test.ts",
+    "src/tests/unit/auth-recovery.test.ts",
+    "src/tests/unit/auth-release-input.test.ts",
+    "src/tests/unit/auth-signup.test.ts",
+    "src/tests/unit/auth-stateful-provider.test.ts",
+    "src/tests/unit/database-contracts.test.ts",
+    "src/tests/unit/database-preflight.test.ts",
+    "src/tests/unit/database-preparation.test.ts",
+    "src/tests/unit/detail-navigation.test.ts",
+    "src/tests/unit/env.test.ts",
+    "src/tests/unit/feedback.test.ts",
+    "src/tests/unit/home-planning.test.ts",
+    "src/tests/unit/homepage-focus.test.ts",
+    "src/tests/unit/identity-fixture-only.test.ts",
+    "src/tests/unit/identity-validation-preparation.test.ts",
+    "src/tests/unit/marketplace-comparison.test.ts",
+    "src/tests/unit/marketplace-filters.test.ts",
+    "src/tests/unit/marketplace-presentation.test.ts",
+    "src/tests/unit/marketplace-readiness.test.ts",
+    "src/tests/unit/marketplace.test.ts",
+    "src/tests/unit/native-migration-plan.test.ts",
+    "src/tests/unit/package-detail.test.ts",
+    "src/tests/unit/supabase-check.test.ts",
+    "src/tests/unit/supabase-clients.test.ts",
+    "src/tests/unit/supabase-proxy.test.ts",
+    "src/tests/unit/test-infrastructure.test.ts"
+  ],
+  "inputs": [
+    {
+      "path": ".gitignore",
+      "sha256": "ccab4608bd051ed1b9be6d361074a41f699a65cbaca59d68c9964be87f582345",
+      "bytes": 409,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": ".prettierignore",
+      "sha256": "79f3a573978d3098f4d12f52ecc9394ca89580bc913c5373362e4dbbe597cfa2",
+      "bytes": 296,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": ".prettierrc.json",
+      "sha256": "447ee15ff4895d6432ff643961f1ca5ac7c16cf07c6957bc1aa759eb09f0cf6a",
+      "bytes": 51,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "f67a7940ac31618ebcdc35012b1f4b91f80e7aad0c4ef08ce60a98f00f0d365e",
+      "bytes": 519,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "playwright.auth-offline.config.ts",
+      "sha256": "568d4566943ad3b19857bf8c1a41074114b5ef33824216e16e8f7cbc653c1f90",
+      "bytes": 3166,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "playwright.auth-release.config.ts",
+      "sha256": "5c83c16d9cd6b50587a90fafc1a1b8745c2b5183f19f132125c7296b0fd18fcd",
+      "bytes": 3472,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "e96e963a8f5c74764242e5d7e62950f4278e3d2998282b96e82d46af7bd3596c",
+      "bytes": 1881,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/build-auth-immutable-candidate.mjs",
+      "sha256": "865644705eea54ede5c7d516631267f5ca996d7857e3e23528c7b05b22f62a03",
+      "bytes": 13018,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/check-supabase.mjs",
+      "sha256": "ef8157bf04bc7ddf74055574a25f6c96f839803e3f4c7910cbcb71a6a8f6c908",
+      "bytes": 1561,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/diagnose-auth-loopback.mjs",
+      "sha256": "d0303da3b0310d3d329d489e814bee330abcf459c899e104d2b29bc25f48b5ce",
+      "bytes": 14511,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/run-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/ghumne-auth-api.mjs",
+      "sha256": "baf3f6c74c93342bb83ee03b21517ef27ba6d6ed8db3deb283c427a4b8fd73c1",
+      "bytes": 10145,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from src/tests/unit/auth-api-harness.test.ts",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/ghumne-auth-api.mjs"
+      ],
+      "execution": "Node plan argument only; network/child guarded"
+    },
+    {
+      "path": "scripts/Invoke-GhumneAuthApi.ps1",
+      "sha256": "90b54cf6d5a1359b096d6fb58f8ed4074b67f5be35db4d02e3585853e4d21722",
+      "bytes": 7959,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from src/tests/unit/auth-api-harness.test.ts",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/ghumne-auth-api.mjs"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "scripts/lib/auth-api-contract.ts",
+      "sha256": "a6b218d5fab36b260ff95b9a99212993d6cd6d049ed27337b338040e3a75c389",
+      "bytes": 16496,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Import from src/tests/unit/auth-api-harness.test.ts",
+        "Import from scripts/ghumne-auth-api.mjs",
+        "Existing literal file reference from scripts/ghumne-auth-api.mjs",
+        "Import from scripts/lib/auth-api-http.ts",
+        "Import from scripts/lib/auth-api-sql.ts",
+        "Import from scripts/lib/auth-api-snapshot.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/auth-api-http.ts",
+      "sha256": "00ea993a9aa6aa9e20d1d62fb76c7cdbd80d4eb943df861c9dc964a39fa48f39",
+      "bytes": 30917,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Import from src/tests/unit/auth-api-harness.test.ts",
+        "Import from scripts/ghumne-auth-api.mjs",
+        "Existing literal file reference from scripts/ghumne-auth-api.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/auth-api-snapshot.ts",
+      "sha256": "f0541603750030e102b23d8f302ce0bf4f7f0bf0598356efc076a08e04512392",
+      "bytes": 7562,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Import from src/tests/unit/auth-api-harness.test.ts",
+        "Import from scripts/ghumne-auth-api.mjs",
+        "Existing literal file reference from scripts/ghumne-auth-api.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/auth-api-sql.ts",
+      "sha256": "34d16398494522c88f98cc5344ff44d407cf403d3630bed708057d80d7107988",
+      "bytes": 18583,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Import from src/tests/unit/auth-api-harness.test.ts",
+        "Import from scripts/ghumne-auth-api.mjs",
+        "Existing literal file reference from scripts/ghumne-auth-api.mjs",
+        "Import from scripts/lib/auth-api-snapshot.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/auth-release-input.ts",
+      "sha256": "b8d48345d4c77ce9ec028df22f0b1c7fbdc6afc7adeae050911b6f22827dcb77",
+      "bytes": 4551,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from playwright.auth-release.config.ts",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs",
+        "Import from scripts/test-auth-release.mjs",
+        "Import from src/tests/unit/auth-release-input.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/block-auth-test-network.mjs",
+      "sha256": "0ed29290dee1d5dafb2500a786c3d7cfa41ab7403eca0ad3b6af38ca393996f5",
+      "bytes": 657,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/setup-auth-test-server.mjs",
+        "Existing literal file reference from scripts/test-auth-release.mjs",
+        "Existing literal file reference from src/tests/unit/auth-login.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/connected-auth-network.mjs",
+      "sha256": "90dcb32bbddbdfec7c1f7212cd6108c2b17397934a9032b0afb5dde42c20aed3",
+      "bytes": 3363,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/setup-auth-test-server.mjs",
+        "Existing literal file reference from scripts/test-auth-release.mjs",
+        "Existing literal file reference from scripts/test-connected-auth.mjs",
+        "Existing literal file reference from src/tests/unit/auth-stateful-provider.test.ts",
+        "Import from scripts/lib/offline-server-network.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/dev-target.ts",
+      "sha256": "86b91093985fb0d3e61c2350720b69d703c22c519498a60b0bdf953660d4f3c6",
+      "bytes": 4576,
+      "classification": "Offline verification input",
+      "reasons": ["Import from src/tests/unit/database-preparation.test.ts"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/first-migration.ts",
+      "sha256": "81d61a3584b277efb67ea8c8ed15f2cdfce4857681d4651e01fbb2e948163655",
+      "bytes": 458,
+      "classification": "Offline verification input",
+      "reasons": ["Import from src/tests/unit/database-preparation.test.ts"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/local-test-server.ts",
+      "sha256": "10e06c9926ac4e634fd422e217f17af060beef9ed49d5978380f89dcc7fb946b",
+      "bytes": 7368,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from scripts/serve-auth-test.mjs",
+        "Import from scripts/serve-connected-auth.mjs",
+        "Import from scripts/setup-auth-test-server.mjs",
+        "Import from src/tests/fixtures/local-server-child.mjs",
+        "Import from src/tests/unit/test-infrastructure.test.ts",
+        "Import from scripts/diagnose-auth-loopback.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/loopback-proxy-policy.ts",
+      "sha256": "9e21ffbc4a8c012d5a2baa27c5dc37ca68465eecc9b70871d69d3d11833aef37",
+      "bytes": 1417,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Import from scripts/serve-auth-test.mjs",
+        "Import from playwright.auth-offline.config.ts",
+        "Import from scripts/diagnose-auth-loopback.mjs",
+        "Import from scripts/lib/offline-verification-network.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/offline-server-network.mjs",
+      "sha256": "1b43acb7e4fa4c906ab98ad31d427155ac44073d87aaf2f159af2f7817b737d1",
+      "bytes": 224,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/setup-auth-test-server.mjs",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/diagnose-auth-loopback.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/offline-verification-input.d.mts",
+      "sha256": "83324db107ec7c9740ad8eb3f7f6d871dcbf2242f27aaf5e26039f1493ee76e5",
+      "bytes": 1117,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/offline-verification-input.mjs",
+      "sha256": "58fbb9f6c40aed0ad909344647779753a62a07229d42a3a189778eca0ce99c5c",
+      "bytes": 7068,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Import from src/tests/unit/auth-release-input.test.ts",
+        "Import from vitest.auth-offline.config.mts",
+        "Import from playwright.auth-offline.config.ts",
+        "Import from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Import from scripts/run-auth-offline-simulation.mjs",
+        "Import from scripts/diagnose-auth-loopback.mjs",
+        "Import from scripts/build-auth-immutable-candidate.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/offline-verification-network.mjs",
+      "sha256": "f6006a301debf680cc7ab3760b1f3ca118e56e7050b67a11ecd86dba1f94c8b1",
+      "bytes": 6002,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/run-auth-offline-simulation.mjs",
+        "Import from scripts/lib/offline-server-network.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/playwright-output.ts",
+      "sha256": "dc205f8bb9639ad8c6947aa17e0608a558446ebab29e2f5c02273d3ff2194b4b",
+      "bytes": 1148,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from playwright.auth-release.config.ts",
+        "Import from playwright.config.ts",
+        "Import from scripts/lib/run-local-node.ts",
+        "Import from scripts/test-auth-release.mjs",
+        "Import from scripts/test-connected-auth.mjs",
+        "Import from src/tests/unit/test-infrastructure.test.ts",
+        "Import from playwright.auth-offline.config.ts",
+        "Import from scripts/run-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/recovery-mock-configuration.d.mts",
+      "sha256": "21314f194600ff3f76a21b2f38b2e9b88595d7ba8d1817578ad45aada9056d6f",
+      "bytes": 48,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/recovery-mock-configuration.mjs",
+      "sha256": "4b5e0ab0d6851a4f70f4534b2a5911d87dc541a424a2cdd1c1e1a7622d0f1ae3",
+      "bytes": 481,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from playwright.auth-release.config.ts",
+        "Import from scripts/test-auth-release.mjs",
+        "Import from scripts/test-connected-auth.mjs",
+        "Import from src/tests/unit/auth-integration-links.test.ts",
+        "Import from playwright.auth-offline.config.ts",
+        "Import from scripts/run-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/run-local-node.ts",
+      "sha256": "657034c8c6c5172f44e0393b4c1c7ecd47ae18194fca01ca35335cafbf8df8a9",
+      "bytes": 1544,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from scripts/test-auth-release.mjs",
+        "Import from scripts/test-connected-auth.mjs",
+        "Import from src/tests/unit/test-infrastructure.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/signup-mock-configuration.d.mts",
+      "sha256": "a23d5dd96d93a596b88f594b17a374fa3977335e6c0ffeafefabbf82792e3624",
+      "bytes": 46,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/signup-mock-configuration.mjs",
+      "sha256": "e47229f13f1fb858a297584a7846634e813d9c13093dc5b71476e9723ff5e370",
+      "bytes": 519,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from playwright.auth-release.config.ts",
+        "Import from scripts/test-auth-release.mjs",
+        "Import from scripts/test-connected-auth.mjs",
+        "Import from src/tests/unit/auth-integration-links.test.ts",
+        "Import from playwright.auth-offline.config.ts",
+        "Import from scripts/run-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/lib/stateful-auth-provider.ts",
+      "sha256": "84aec5a8747a0c4e193ed447877a831a314d72cdef67adf46fbe6926f9449449",
+      "bytes": 12150,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from scripts/serve-connected-auth.mjs",
+        "Import from src/tests/connected/helpers.ts",
+        "Import from src/tests/unit/auth-stateful-provider.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/prepare-auth-offline-simulation.mjs",
+      "sha256": "14ca331637f5e5496376d82c9d33772d24238b9af78ad9b0fa5123b01dd7a69b",
+      "bytes": 14977,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/prepare-auth-public-foundation.mjs",
+      "sha256": "4a909908ba0514f58656ebd99c318397072d48f6e1e841eb6ae50177aa199958",
+      "bytes": 12319,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/run-auth-offline-simulation.mjs",
+      "sha256": "5ae40301cce408f01be2401e76e49f780182c4d918ed3deee61ca6a6cbadf4b6",
+      "bytes": 15606,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/run-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/Seal-GhumneAuthCandidate.ps1",
+      "sha256": "6d0cc816dad9bf8d87cde125c34ee330f040dbf897397bde96d9ad310f41df40",
+      "bytes": 3893,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/build-auth-immutable-candidate.mjs"
+      ],
+      "execution": "Local ACL seal for newly constructed packets only; no hosted operation"
+    },
+    {
+      "path": "scripts/serve-auth-test.mjs",
+      "sha256": "8772052a325178352285a3072e4a90b1351876a6e859e87beebe5334445eea16",
+      "bytes": 4482,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/setup-auth-test-server.mjs",
+        "Existing literal file reference from scripts/diagnose-auth-loopback.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/serve-connected-auth.mjs",
+      "sha256": "46f2b6030108085caed9cfa1770dad67ebc166d3062ef074067bf0b19155befb",
+      "bytes": 5128,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/setup-auth-test-server.mjs",
+        "Existing literal file reference from scripts/diagnose-auth-loopback.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/setup-auth-test-server.mjs",
+      "sha256": "edc85a5ab6db65b499c11012bd994132492b0ed544f6ffa6024bb8092a0b4359",
+      "bytes": 2779,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/test-auth-release.mjs",
+      "sha256": "fa547ce4b928724435bad836627df2460c045b02390c30feaaa07e2079d761c8",
+      "bytes": 9260,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "scripts/test-connected-auth.mjs",
+      "sha256": "d04b06cc20e899dfc4f2ac2523b2101e5d5a562adf2dcb2e1a529b93a59740ac",
+      "bytes": 4182,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from src/tests/unit/auth-stateful-provider.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/components/dev/marketplace-fixtures.ts",
+      "sha256": "9473c923a8e676b006f91f6ba12c5f9405482e65499278954df8bd008ed2e84d",
+      "bytes": 4272,
+      "classification": "Test-only fixture",
+      "reasons": [
+        "Import from src/tests/unit/detail-navigation.test.ts",
+        "Import from src/tests/unit/marketplace-comparison.test.ts",
+        "Import from src/tests/unit/marketplace.test.ts",
+        "Import from src/tests/unit/package-detail.test.ts",
+        "Import from src/tests/fixtures/detail-scenarios.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/components/packages/detail-gallery.tsx",
+      "sha256": "a168afa28f06e5468ff9ee58741fbfe28536c0adf3fdbdbde5d4adea74e44f44",
+      "bytes": 2890,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs",
+        "Import from src/components/packages/package-detail.tsx"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/components/packages/detail-presentation.ts",
+      "sha256": "bfa037700c16f6e111e01160e8c192b136340988e35a65e191dd0022694cefb6",
+      "bytes": 2098,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Import from src/tests/unit/package-detail.test.ts",
+        "Import from src/components/packages/package-detail.tsx"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/components/packages/detail-price-panel.tsx",
+      "sha256": "81208c63f55f9a18d1344e043a93917f6c87d7ed91c6d44ec193179c8f620968",
+      "bytes": 4677,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs",
+        "Import from src/components/packages/package-detail.tsx"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/components/packages/detail-view.ts",
+      "sha256": "6e25733fc1a7b32b9eae5dcf1f391265f8000fa67f8a25b470afd38d8badc7b0",
+      "bytes": 1739,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs",
+        "Import from src/tests/unit/detail-navigation.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/components/packages/package-detail.tsx",
+      "sha256": "46895909f085b2e287fe7879c4af64d329528756a62a1fafb1350921a3c3480c",
+      "bytes": 11366,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/features/inquiries/contract.ts",
+      "sha256": "7b02e2cf747b572c71ea00ef91548f1e21c1ac14f592cd41f617037d625761cf",
+      "bytes": 831,
+      "classification": "Offline verification input",
+      "reasons": ["Import from src/tests/unit/marketplace.test.ts"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/features/packages/supabase-contracts.ts",
+      "sha256": "af26174507b84fe63d771c73e79ad38e9e8861586de7fb595ccfcace0f0fd56e",
+      "bytes": 3672,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs",
+        "Import from src/tests/unit/marketplace.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/lib/supabase/client.ts",
+      "sha256": "3045b0c0a58c92c7badb60c22f02cb9f34f61a11dd64286103646c9816ade575",
+      "bytes": 461,
+      "classification": "Offline verification input",
+      "reasons": ["Import from src/tests/unit/supabase-clients.test.ts"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/lib/supabase/server.ts",
+      "sha256": "0339eb7cda0a92f3a8d745d03f3d7683199fa20a342231bae7b2392a25846ec9",
+      "bytes": 1177,
+      "classification": "Offline verification input",
+      "reasons": ["Import from src/tests/unit/supabase-clients.test.ts"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/connected/auth-journeys.spec.ts",
+      "sha256": "b76d3e8ff9224e4790d5dd8f1bcd115c28d49ecf3408d964635266b5ace20b14",
+      "bytes": 33173,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from src/tests/unit/auth-stateful-provider.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/connected/helpers.ts",
+      "sha256": "a4ca7e91935a4a16ec8eaa5e7368430fb0681a0d8e69682c65a0c37e5390642e",
+      "bytes": 4228,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from src/tests/connected/auth-journeys.spec.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/auth-account.spec.ts",
+      "sha256": "b6be5c21978a32c29d2f1c24dec276a513352768f1fbd273f0a6dad705e3e08e",
+      "bytes": 25462,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/auth-confirmation.spec.ts",
+      "sha256": "be4e0b4ff0f002d77ac6bc1b6aa4f2e8ae8d3409426162129248a3f4124d5ba9",
+      "bytes": 7506,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/auth-integration-fixes.spec.ts",
+      "sha256": "3e6b2847f1779cb098794850638583bd17cd4f9392be7dc560e1045c2d416bec",
+      "bytes": 5295,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/auth-login.spec.ts",
+      "sha256": "7b6c76c2be48ce66e4a96659075e74f34075dd8261f5e95280bc08efb5a23b38",
+      "bytes": 13527,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/auth-recovery.spec.ts",
+      "sha256": "6475f4f4bd53dad90d2c22ba53904d8f0174d5735687c875f9777f60c57859f9",
+      "bytes": 18805,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/auth-signup.spec.ts",
+      "sha256": "55bdc99d0f1a2fd9b0bd86a72d263b952b4bc720491438d5ac43b04516ed6076",
+      "bytes": 12692,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/branding.spec.ts",
+      "sha256": "3d916c2eaeaab8e082b99be8f449924c509450cf5514de02a52d44e4da03b3ad",
+      "bytes": 4615,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/feedback-production.spec.ts",
+      "sha256": "2b158008a553702514bdd21357202fefd58e1051c98e67827f4630ec3f081a5b",
+      "bytes": 542,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/helpers/reduced-motion.ts",
+      "sha256": "2eaeff3137a0c1e7160a0f41e0394f03cbc440a8d5f6dd28b4dfa72f32abae69",
+      "bytes": 2413,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Import from src/tests/e2e/homepage-focus.spec.ts",
+        "Import from src/tests/e2e/homepage.spec.ts",
+        "Import from src/tests/e2e/test-infrastructure.spec.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/homepage-focus.spec.ts",
+      "sha256": "7640dfe47d8cc8e2f09ea01b698ae1ee7b8ebf7b4bc2bce4e76f547cea63d698",
+      "bytes": 17139,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/homepage.spec.ts",
+      "sha256": "59029caf1e625274bc5b88b0c2706e01fb0dbf2321c31f932ad92f80b338f1eb",
+      "bytes": 24228,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/marketplace-comparison-production.spec.ts",
+      "sha256": "2bf8f4a1152af51c3e596ccfe826bd25a9503d6b13fa37ec60debcfe2ec70b8f",
+      "bytes": 4515,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/marketplace-detail-production.spec.ts",
+      "sha256": "1c676533a8294d32691d33d220bd7ce8e77826c066bae353dcb0c32e1136e0cd",
+      "bytes": 1657,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/marketplace-production.spec.ts",
+      "sha256": "351ea34e8ccecb82567d249abde2bf6efd80503b4133ee11260230e89c5ba24c",
+      "bytes": 10086,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/e2e/test-infrastructure.spec.ts",
+      "sha256": "52ed1e380f082f30da85a5b5ebae687d9f31a3d95a0c958ce17dc4abdd32a5cc",
+      "bytes": 1947,
+      "classification": "Offline verification input",
+      "reasons": ["Previously pinned verification input"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/fixtures/detail-scenarios.ts",
+      "sha256": "cb7d03fc073fefac8bfc023a9d1e3fa19e6ba93e6f33263fc4e9e750838b32f7",
+      "bytes": 1956,
+      "classification": "Test-only fixture",
+      "reasons": ["Import from src/tests/unit/detail-navigation.test.ts"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/fixtures/local-server-child.mjs",
+      "sha256": "c191f881112089af8e541b83eabc94911a49d639fe63e65dda531e73ddcf4e23",
+      "bytes": 1412,
+      "classification": "Test-only fixture",
+      "reasons": [
+        "Previously pinned verification input",
+        "Existing literal file reference from src/tests/unit/test-infrastructure.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-account.test.ts",
+      "sha256": "e0206d0036b7d62972a0d5a5ad2cca862118ff9ad4e8bc8fb9283ede10db55d3",
+      "bytes": 22742,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-api-harness.test.ts",
+      "sha256": "30a9ae9fc66d9cb9267946a84fb10035aadddff3225229096a0272f83774db45",
+      "bytes": 36364,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-confirmation.test.ts",
+      "sha256": "51dba47292df0cabb05aa6a54973b64cc4d013d266583351c24dee0cc872490b",
+      "bytes": 21304,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-integration-links.test.ts",
+      "sha256": "3f1c0f8edbb74530572f662bdf317beb4d36bac3581e3ce6bba516ff26e326a3",
+      "bytes": 5841,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-login.test.ts",
+      "sha256": "a77fb580def99abad24ffba81e8694f926862718886543ce023735b532461e87",
+      "bytes": 15779,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-proxy.test.ts",
+      "sha256": "9a0a059466c5f8558d642db6b4b06d5410a2be019b84c84bae138e239f40ffb4",
+      "bytes": 5352,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-recovery.test.ts",
+      "sha256": "592eb067e70f925080c9475a728b6f5f5bf0d6af55be3c7b7ce23cc45a205a9c",
+      "bytes": 19245,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-release-input.test.ts",
+      "sha256": "4f1a7b10019a7560ce837883e968743c6cad2a5957851e71adb662e2a07c8ee3",
+      "bytes": 9662,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite",
+        "Existing literal file reference from scripts/prepare-auth-public-foundation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-signup.test.ts",
+      "sha256": "adf38b61148e9e2e4e5c6aebee6f5ddb2699fac7ecc80842cdeb44a1014305ab",
+      "bytes": 14168,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/auth-stateful-provider.test.ts",
+      "sha256": "ca4d33b5d03bb7412c43a85bc7d050eae0e7447bdfae0acd217f7f73a7ffa8f2",
+      "bytes": 8740,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/database-contracts.test.ts",
+      "sha256": "aeb68df8a005e7d56f810946fd2fdd87b756f4e62cbdba6a5dae20f930a0d18b",
+      "bytes": 9423,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/database-preflight.test.ts",
+      "sha256": "62ac89ad1ec4bdc420ffc3d7ca27f73494c4c1d699132a3a30168fb85474cded",
+      "bytes": 18709,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/database-preparation.test.ts",
+      "sha256": "98e5f65a74424b175f1b496ad18dff16bd7c03ce71293ab84f287012647bf8d8",
+      "bytes": 6949,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/detail-navigation.test.ts",
+      "sha256": "b3d7edb2a589f7c1cfd93f3c244c1096683d7f0be1d4ba78573694f633a097c6",
+      "bytes": 7902,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/env.test.ts",
+      "sha256": "9860a97c9fc6083a28291b124b8de4701ac5413d8fa08694f8b7c9f6f7ddaf27",
+      "bytes": 5660,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/feedback.test.ts",
+      "sha256": "7002153f7c5ef35f4400cda5d531b1ea5c850fed0c677897353b050e576170fe",
+      "bytes": 3304,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/home-planning.test.ts",
+      "sha256": "61b4fab0a45e10e26344848a0060d1fd7d9f8b5f49322b5e0ddd81e19265d133",
+      "bytes": 9475,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/homepage-focus.test.ts",
+      "sha256": "2d2f3b9d65282358ed6867a15ce67894bd2873a1d25da5d6ef364e8dea4c693e",
+      "bytes": 1863,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/identity-fixture-only.test.ts",
+      "sha256": "9283f219a24837f0cae99a5299e1e31ab23b35a34097ce563dc48e74fcc0b2d6",
+      "bytes": 7027,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/identity-validation-preparation.test.ts",
+      "sha256": "df9e38a77a4b9174586271519518af3f5fce2d124c776388055ac1ea646a4e9a",
+      "bytes": 6065,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/marketplace-comparison.test.ts",
+      "sha256": "8028fb896c79c184b7f45ed49a92a48a4adb4e2adbfb710331fbd03d7bacd704",
+      "bytes": 10350,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/marketplace-filters.test.ts",
+      "sha256": "3153e6bd0314831969953519214dd35fa5cdc1169473b388e3d93e0931c2ca97",
+      "bytes": 6839,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/marketplace-presentation.test.ts",
+      "sha256": "e602d06a31619a3aad40449c926fd6148fee79c02edf7e49c66bfb7915afd443",
+      "bytes": 4051,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/marketplace-readiness.test.ts",
+      "sha256": "8099cf1ca2d739b91baab360b50d4ab63f9571adb2c91858fc3920b23076912c",
+      "bytes": 1158,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/marketplace.test.ts",
+      "sha256": "f0d62896d99d1badd9f7a40efa57c149ef88e19d8b4805ba970934dfe78cfe99",
+      "bytes": 19891,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/native-migration-plan.test.ts",
+      "sha256": "7ddbbfb6ab946bfa7b5ed272ab5110d4abd27c46b7e5518e73ef0d45a2607a3d",
+      "bytes": 4170,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/package-detail.test.ts",
+      "sha256": "76e4a52295decd19eb6a097b1e7e45397b7655e309dc4288d9ef1c0be22c773a",
+      "bytes": 5005,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/supabase-check.test.ts",
+      "sha256": "14ad46aceccd4b6636d38b63db857b8360ff2289bc1f997923dd26cf6b0c6811",
+      "bytes": 4562,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/supabase-clients.test.ts",
+      "sha256": "1696a16e2bedb706f7fb3fb7f7f5fe7fa72791bd80238071ac75c6d5907d8690",
+      "bytes": 8022,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/supabase-proxy.test.ts",
+      "sha256": "fa5c0f0ca01ac1bd23c47d949f466bef7bfbdd86721fb36a534110f037f9ddce",
+      "bytes": 4791,
+      "classification": "Offline verification input",
+      "reasons": ["Full existing 31-file unit suite"],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "src/tests/unit/test-infrastructure.test.ts",
+      "sha256": "72304905411548e2b83987b60e99c3e88568787d66bf8b2ea0372624042d26f7",
+      "bytes": 6233,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Previously pinned verification input",
+        "Full existing 31-file unit suite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "supabase/auth-api/dashboard-findings.json",
+      "sha256": "a0be71ea0b0edcda01536e03ee7e469f771c4129e779e9b62a80dac0c94d0205",
+      "bytes": 1087,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from src/tests/unit/auth-api-harness.test.ts",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "supabase/auth-api/reviewed-identity.json",
+      "sha256": "b8c356907cebd53dfdf235c53143d053c2c8bdfdcf1057c12592b72d65882863",
+      "bytes": 36259,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from src/tests/unit/auth-api-harness.test.ts",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/ghumne-auth-api.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "supabase/auth-api/settings.example.json",
+      "sha256": "2c084b67cfb146573b29e218f9359dd83a95a545163a95b234591aa50be20deb",
+      "bytes": 482,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs",
+        "Existing literal file reference from scripts/ghumne-auth-api.mjs"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "supabase/auth-api/templates/confirm-signup-local.html",
+      "sha256": "f7f8b68711e88bf53aa316eeb98f9156d36376ba9cb511af8c9793a089cb0ec5",
+      "bytes": 464,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing Auth template assertion; static local reference only"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "supabase/auth-api/templates/confirm-signup.html",
+      "sha256": "992f62476a42699e91b4757d34712c627af37c54f3aac7f8db6ffbd176735dff",
+      "bytes": 1245,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing Auth template assertion; static local reference only"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "supabase/auth-api/templates/reset-password.html",
+      "sha256": "c81784ce335169e6d2895006fb590aa72f9fc58fabf03f837afb21ba0196798f",
+      "bytes": 1424,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing Auth template assertion; static local reference only",
+        "Existing literal file reference from src/tests/unit/auth-integration-links.test.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "supabase/dev-target.local.json",
+      "sha256": "c44b202ab15238eae09e6526ff799c6821880a3eaf7395880cc1f9e226bef037",
+      "bytes": 114,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Existing literal file reference from scripts/lib/dev-target.ts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "supabase/migrations/202610200001_identity.sql",
+      "sha256": "d144d34a2dc6187384bfbd52cb280e10480a6b92de2b27eda0544addb8f044c1",
+      "bytes": 6918,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only",
+        "Existing literal file reference from src/tests/unit/identity-validation-preparation.test.ts",
+        "Existing literal file reference from src/tests/unit/native-migration-plan.test.ts"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/migrations/202610200002_agencies_subscriptions.sql",
+      "sha256": "31e1380239e820e997cc00c5160d7dff222f908a7fbe499e4178633049c2b38a",
+      "bytes": 12453,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only",
+        "Existing literal file reference from src/tests/unit/database-preparation.test.ts",
+        "Existing literal file reference from src/tests/unit/identity-validation-preparation.test.ts"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/migrations/202610200003_destinations.sql",
+      "sha256": "a0c65d87bf10a113c941edd8180338e9cb673c40d99af7497bf4329c078ab53a",
+      "bytes": 11351,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/migrations/202610200004_packages.sql",
+      "sha256": "1b8a0086532b10db34940346f302f458332507d4decf7b0f9cf6a4e42eb8b135",
+      "bytes": 22446,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/migrations/202610200005_travelers_marketplace.sql",
+      "sha256": "eae14cd274de43fa4a445851c40e9d1c2bd107ed36779d1c28ae08e16db8be1a",
+      "bytes": 12006,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/migrations/202610200006_pricing_visibility.sql",
+      "sha256": "84f832cad0cb31ccab19de5d4ea5ffcd97c845dbfd300efe1a69bcb817e1921d",
+      "bytes": 9277,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/migrations/202610200007_workflows.sql",
+      "sha256": "e13f813ec5ab6810851e57782de9176e0241d30b50ca8e2cb3212c6f79594d3c",
+      "bytes": 23055,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/migrations/202610200008_catalog_operations.sql",
+      "sha256": "dc7cbcaa470fb525a57e5b7fe6ffd4ada5d1dd6e0ec47f3dc67ff984e54f72ef",
+      "bytes": 21322,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/migrations/202610200009_integrity_controls.sql",
+      "sha256": "9ad4d25a407c941b55ea701fd5ab508a55978957a8a52f39571a409e0c84d4e1",
+      "bytes": 9892,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/migrations for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/plans/001-native-ledger-after-apply.sql",
+      "sha256": "ff89ee1c650654076feb535c2cea646e8adcf973c5de52fc7f0c5174f6e58b6f",
+      "bytes": 9328,
+      "classification": "SQL reference",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from src/tests/unit/native-migration-plan.test.ts",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-001-dependencies-read-only.sql",
+      "sha256": "026216af79da7333bf3742843698476d02d260799c0e6cf9a61a10ecfe9e9f87",
+      "bytes": 5649,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only",
+        "Existing literal file reference from src/tests/unit/database-preflight.test.ts"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-001-ledger-post-read-only.sql",
+      "sha256": "626fb4637e48631b6c3912bdea95f3d8448832b7a7c379e48838a810c0a94505",
+      "bytes": 6644,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-001-ledger-pre-read-only.sql",
+      "sha256": "7a91f7df0c3812b48accf502699a80b75695537182410f7e5fa46f4eb31d54c8",
+      "bytes": 2739,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-001-post-read-only.sql",
+      "sha256": "32eab89500d6e9df2c2a8513ff2a40d188146c79eb3a197ca242aea68e027587",
+      "bytes": 9644,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only",
+        "Existing literal file reference from src/tests/unit/database-preflight.test.ts"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-auth-api-cleanup-read-only.sql",
+      "sha256": "3321b12c5871f5322ae8876d5626c3938f1588fe79af37eacb1f71430d5ed837",
+      "bytes": 5434,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-backup-read-only.sql",
+      "sha256": "33dbf3952d705fbdbd2e3c661826e084a755e934689bad8ad1c7414afcbef7c7",
+      "bytes": 2931,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-data-presence-read-only.sql",
+      "sha256": "5a9d639ce181f961eafa1eaee43cdd3fee69983a0c53baf1f3b5dbdb7fa0c488",
+      "bytes": 922,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-history-read-only.sql",
+      "sha256": "0410d47787154d445fed47b3f9a9ac1b643835a8c9a7f89d787cdfc9e1425894",
+      "bytes": 593,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-identity-002-read-only.sql",
+      "sha256": "df22e27a342abeb4da4697bc8970ba439fb2e3bcf48fc6ca58fcc2ee379638c5",
+      "bytes": 6099,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-identity-activity-read-only.sql",
+      "sha256": "411dea97764e55c6116d8af1bb06c1fa4c795663bdf919fc78a005e449a2b35a",
+      "bytes": 1117,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-identity-safety-read-only.sql",
+      "sha256": "67bbe5005b4cf8ea0252c4ba716cfe866bb69fe2d65b336e5a0f0b637ebdf0d1",
+      "bytes": 9359,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only",
+        "Existing literal file reference from src/tests/unit/identity-validation-preparation.test.ts"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-read-only.sql",
+      "sha256": "39624d761aae9a3479084e637ea1b4bc51caa2e281b5d5bac6fd9f01f0003b16",
+      "bytes": 5893,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/preflight/hosted-summary-read-only.sql",
+      "sha256": "0e833ed417caf31df1d79a8991fda6223bf67b7df02afa211c517d7137f4389f",
+      "bytes": 11805,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/preflight for local parsing only"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/tests/0001_marketplace.test.sql",
+      "sha256": "90d178d90e90a2404239864f6f555adaa08027eaecee7304eb4c975ba516c09a",
+      "bytes": 26307,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/tests for local parsing only",
+        "Existing literal file reference from src/tests/unit/database-preparation.test.ts",
+        "Existing literal file reference from src/tests/unit/identity-validation-preparation.test.ts"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/tests/0002_pricing_boundaries.test.sql",
+      "sha256": "d4ded2b95401f7db7f2ab7be7ac26b830a72829313f4b2d2a81e9a353f36901e",
+      "bytes": 35930,
+      "classification": "SQL reference",
+      "reasons": [
+        "Existing tests enumerate all SQL in supabase/tests for local parsing only",
+        "Existing literal file reference from src/tests/unit/identity-validation-preparation.test.ts"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/validation/identity-001-fixture-only-rollback.sql",
+      "sha256": "cbc749aa742e5dce66632c823d505b7d730dabbeeb8c3962e66fae492c96d06f",
+      "bytes": 24882,
+      "classification": "SQL reference",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from src/tests/unit/identity-fixture-only.test.ts",
+        "Existing literal file reference from src/tests/unit/identity-validation-preparation.test.ts",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "supabase/validation/identity-001-rollback.sql",
+      "sha256": "1b47e863140579af145b17aaed8e2770a2ab41d3b4eaab5cb8b068eddf35a679",
+      "bytes": 15677,
+      "classification": "SQL reference",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Existing literal file reference from src/tests/unit/identity-fixture-only.test.ts",
+        "Existing literal file reference from src/tests/unit/identity-validation-preparation.test.ts",
+        "Existing literal file reference from scripts/prepare-auth-offline-simulation.mjs"
+      ],
+      "execution": "read-as-text-only; no database/shell execution"
+    },
+    {
+      "path": "vitest.auth-offline.config.mts",
+      "sha256": "2401bc6ffd992d416531eb8e8f3fbaabddc7ec5050ecfbbc2382d11174566cf8",
+      "bytes": 2317,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    },
+    {
+      "path": "vitest.config.mts",
+      "sha256": "0277ba80e7022b53a2112ac3f2bb37094d33a3b36b334c56f2b7e98756a6a3fb",
+      "bytes": 343,
+      "classification": "Offline verification input",
+      "reasons": [
+        "Explicit offline configuration/tool/static-reference prerequisite",
+        "Import from vitest.auth-offline.config.mts"
+      ],
+      "execution": "offline test/tool or inert imported dependency"
+    }
+  ],
+  "applicationReferences": [
+    {
+      "path": "next.config.ts",
+      "sha256": "813c2230772499ac94b25bfa76d595df965be96233d2925d3da8542ca178ba81",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "39bd0a55b554fd1f4f52d984314d1be451d8afefa809e026372c3f614fa2661a",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "package.json",
+      "sha256": "93766e8faa9b989769d1ff9dabe9a5857ea12b57060708c0d774432a8c4303f8",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/ghumnelogo.png",
+      "sha256": "33e659342dec20b11e82cf9adbcf864c22560c9ab989ad7a197f1b91a87d1d92",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/annapurna.webp",
+      "sha256": "4ac2f8bf2c219993bb75d7913a5e5e8a9019416065f617e37214be443c61d604",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/bandipur.webp",
+      "sha256": "3392b4797c2c834581857230a3d0b76760098d3bac99fbcd64860ac81c99a5dc",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/camping.webp",
+      "sha256": "515ccf3d6593ecc9ffd01a8d05b31b4f4379662c05cde4ff44271365b77b6ee5",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/canoe.webp",
+      "sha256": "1d29306b2169057b0b5b2f43e622d6888bd423ba884b72e4d77c2ec074fc1463",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/chitwan.webp",
+      "sha256": "ccaec9fefe94157468fa075b28bb137364cc0d160657015228fc06a79f84b7cf",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/dolpo-guide.webp",
+      "sha256": "f260ebab082c50de27088d530f1ad473f478c6ca9906e362a4ab3a9dbc6225fd",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/helicopter.webp",
+      "sha256": "90e6a42ae5ddf94cefe2c925fb782f3b93e5c6accd9cef5f8e2bc5207248409e",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/heritage.webp",
+      "sha256": "387dac8e5526c1768303f314ec2054104c8041146a6e993693a88a4ad8b59c78",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/langtang-sunset.webp",
+      "sha256": "e7a168eba3dca199f765fc6111448f890cc743486f295464b89926a8c800c937",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/monsoon-guide.webp",
+      "sha256": "09b52093392aa52bf0cef344b8ced362933c5b465fe0913ea5aea6bd3e1310ce",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/mustang.webp",
+      "sha256": "980a59409a1b7381e92691060a9b166049f5d1b629a94941d1aca675ad48a970",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/overland.webp",
+      "sha256": "b34217f0ced803b3d7b881396479ccd3f75d27e1a71353de793856301ed4641a",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/permits-guide.webp",
+      "sha256": "8f2ad4b0c43156fc4fc3b331ba27d66d76fd7d122d741f5118a7ad99ed816a9f",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/photography.json",
+      "sha256": "91559cec83d6e6b7f34d0aceb338c664ba2688a57e933954af85cb7475f98d98",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/pokhara.webp",
+      "sha256": "59eafe26644d6bf2d7837c2c3eedc1c568bda3aefe9413348f90edac8f5b6e0d",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/rara.webp",
+      "sha256": "c8b844c43bd370711727c145b0ce3f2523877aedba9f1892a353368395b089d1",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "public/images/home/teahouse-guide.webp",
+      "sha256": "f7544608e49b641c99afc7d09b107768f785a6d0849fcd7743ac43bdc622ebb6",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(auth)/account/page.tsx",
+      "sha256": "cbb666423342326fae25d78e8b125ed824061c18043f8f51666cc77c0c005fe1",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(auth)/forgot-password/page.tsx",
+      "sha256": "cc8a63bc8bdce2ccd0fe2b7b98c3b24b66d06cab7487e901349fb6eb8530866a",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(auth)/login/page.tsx",
+      "sha256": "5f61a994d2c74aed389fee78bef8c7b10b2ce4fcb55a93f1dfc66a1312213ce0",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(auth)/reset-password/page.tsx",
+      "sha256": "5bb339b6307905dedc1c26b3d0504c5b3b502bac49e28e6cc3033220035def28",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(auth)/signup/page.tsx",
+      "sha256": "04c9b22fabcf9d1c7724668e21de0a99df85087ab35666ffa9b92a016864c04f",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(public)/agencies/[agencySlug]/packages/[packageSlug]/page.tsx",
+      "sha256": "4f5645730b600227dcd9a9df819a3340ef7f4ba2301b541c0f655dc00e7e2a62",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(public)/error.tsx",
+      "sha256": "5e19ff9c9cf114a311482713bc3de18cb6880296b5708e8d6c74f140a25ec208",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(public)/layout.tsx",
+      "sha256": "6328f30e3214533dbaf0b6fb8d16abc4fa6b08f9641044baf449e3ada98c6856",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(public)/loading.tsx",
+      "sha256": "1257b410d55e679ad5438df309f0fd439c801c1bb56ac3d3514e2bbc536d3855",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(public)/packages/compare/page.tsx",
+      "sha256": "68916d60af4c216279194afe18af64b4c66700d1ce4f42be739d4d0076692b83",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(public)/packages/loading.tsx",
+      "sha256": "4e5bd90d1523ae9bb9b89f999034fc8e0abd3345920130c7f142f81dfab32700",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(public)/packages/page.tsx",
+      "sha256": "cb8bc1ca4cb4f1a6334b86ddef7591c29a48d8021c015ab7005c51a599562b09",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/(public)/page.tsx",
+      "sha256": "f949091a3d2f9e840a9325c6a8cbf11ccc523a666744b2b4fe23e99beb2be19e",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/account/profile/route.ts",
+      "sha256": "1fe72aa07bf09e38c70b442e6fc9df2edd65233fa204cf723693ced5d0fe7bad",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/account/route.ts",
+      "sha256": "ab48a30421d00c0b9b62b2fb2433a3a8df928c181541939f0f8ed69b89cd0eab",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/confirm/page.tsx",
+      "sha256": "f08198efae82219f9ef0ccaa1e2178bef9b5c767f0f30abc011eb40db99adce9",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/confirm/verify/route.ts",
+      "sha256": "64e00b008ed3a48d535120b4f582025bb46283b356cd2e10ad0ccf6f691cd8da",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/login/route.ts",
+      "sha256": "d7738af92f7dbbe0acc339dc085f981f318f52e2e6fcafe217e721bc07f67e44",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/logout/route.ts",
+      "sha256": "7c687f45720284939409ade58005969a9f0ec9e1e07494d48d40d7d947f46f42",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/recovery/request/route.ts",
+      "sha256": "a417e157747253ebb17ad7c51e873f9268027d445ff9f259d1cb99b20855c654",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/recovery/reset/route.ts",
+      "sha256": "ce547419db6cd6ec5b482e2477ac2820c6d69f5886c8bbe82cd3c9896c94e8e1",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/auth/signup/route.ts",
+      "sha256": "0c87635a37d2e5288e072a6ef87c90e249305c6dc17f36b1e984e8e1f5cdf0b3",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/fonts/playfair-display-italic.woff2",
+      "sha256": "54af24bd0f911f0fd7399d5445ea2023ff501d6a69f2d728f1213072f977ab14",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/fonts/playfair-display.woff2",
+      "sha256": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/fonts/playfairdisplay-OFL.txt",
+      "sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/fonts/plus-jakarta-sans.woff2",
+      "sha256": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/fonts/plusjakartasans-OFL.txt",
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/global-error.tsx",
+      "sha256": "8f95f59ebe910473dce14a7c354de5740f697d23e22111a7e10d9220f794f19a",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "df65bc54dcb7eeafaf9fe002a4f3dd62ef1f642766de7f70b5ebd623c69016f3",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "4d5ebb5b2df7b97505f99cef2b5b773d71c9ab9ec8b60f16e8e9a05d585db294",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "sha256": "2970d1fb776b183fbfd4df2d57c3efc1373a34fe355e57369c902bf462cf34f2",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/app/tokens.css",
+      "sha256": "27602e2326bb35bfb63a9e49043042a8ff5b0e935298c8c778cede638d857baa",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/auth/account-notice.tsx",
+      "sha256": "26c6e37b60dd013d362d74a18d5e3d691828246e3411b06a14638577f9d4e5de",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/auth/account-panel.tsx",
+      "sha256": "280509a5fdf8f0d747ebdde632c13a400d36d55d8e0012085a799140332159ac",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/auth/email-confirmation.tsx",
+      "sha256": "efcb8273cfd2f57ad0c4bc26b4b690595c0cd8471603669f5322352598740907",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/auth/forgot-password-form.tsx",
+      "sha256": "419ac6b8bd5ac2761b82c6c9327cb1b66c16caa113c7b64f9a84aac219393e81",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/auth/login-form.tsx",
+      "sha256": "13439183718d05016b379e1909b53345cb399ecb543e4d6c3ec37cef6b208c3a",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/auth/recovery-shell.tsx",
+      "sha256": "83ebeb5729936b002a7d0c18249ca7399da8e8d987821b4146c6fa687eda749d",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/auth/reset-password-form.tsx",
+      "sha256": "28b96eb0e416bff745254d70ac0a516ce14509915c5f6e30754949da7f0cf55d",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/auth/signup-form.tsx",
+      "sha256": "5e5e130c03625574d9b7035a19616e87b712f2c98d7874ae328bd821813cc02f",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/agency-section.tsx",
+      "sha256": "f186938bb0fca100bf31191fd82a6fa062c024b30c5da5d99b6672f922054530",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/destination-grid.tsx",
+      "sha256": "042245aafe8e7d2ffec064309cd2d9be4585c08e426dbeb1de0d2148ca8d8066",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/home-enhancements.tsx",
+      "sha256": "e4e7cd142e11a8f0f97180e9254ace234e669e123f9da29d17495d273f7f722b",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/home-hero.tsx",
+      "sha256": "43ecdd011d0bbae8e21fc496ce68fd38a22ce82d920917ddcd65737210afb71c",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/icon.tsx",
+      "sha256": "405df35da472f9578c7cc0c63083797ed6693fe2590db91b787b188d238e65a1",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/package-showcase.tsx",
+      "sha256": "3bb2cfe515f9c594cbf80834bb2ff82f98bccbd07e9f1565435a5c148ce529e4",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/section-heading.tsx",
+      "sha256": "e6a542d2d11ca9d345cc3681d4e3f8c372f7af04304888117c6ff5ef150dcf78",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/travel-stories.tsx",
+      "sha256": "97005a66ab114bccc65ee830bf52a935743669ea8d52a7b2ff12ebdc66c26b37",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/trip-finder.tsx",
+      "sha256": "31fcbb1cf71c5dea386a06545d762d50645462df6c71fe68d811b1537764d07f",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/home/value-pillars.tsx",
+      "sha256": "c46c2c2a7ea5ac34c38289c611b3ecfaca3e7460c773f728c4f317e09e57e10e",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/layout/brand-link.tsx",
+      "sha256": "ba403efe04ffedcbebc97587b7677ab60cdf82ad4da9ceb9aa76365207696995",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/layout/navigation.ts",
+      "sha256": "a9f5c1bbdeb27d2d8e5ec733a50cecffdf6b92a2df98b2ea6136b301dc13fac4",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/layout/site-footer.tsx",
+      "sha256": "5498f22802b05846dc27f61cae492b17a6022c023e1ecd0910b75dab72367c2e",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/layout/site-header.tsx",
+      "sha256": "d9646a16f3c80fad2e29ba22fbf00fcca679c3622df402b4b8e3775f40c149dc",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/layout/site-navigation.tsx",
+      "sha256": "5a036777ec9a83fb5df5c177b76664d9420a778e494d642f0a7556dcd5b6d7d6",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/applied-filter-chips.tsx",
+      "sha256": "328a66c66a9e769590ee565185fab168cc58ae5d734b4c8fe8317857c1b5861a",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/comparison-controls.tsx",
+      "sha256": "fe21f793714137db567f730ca0f3786f29888b46da959a943c85130c0a5fa3f7",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/comparison-draft.ts",
+      "sha256": "7e945989e9fbf14528b916df6baaa52111cf7f60f400a8f64284080a78574407",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/comparison-matrix.tsx",
+      "sha256": "8d48316f2767cc120bc79bda1b2568fa7e2d01fa848c4c84cab64312766c13d9",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/comparison-page.tsx",
+      "sha256": "fad786635682a07d4764d7f21bea4e4b237267b892358a143472ac5aea732a6c",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/marketplace-navigation.tsx",
+      "sha256": "3f687f9b933cf902a5fb56344e031f459caf0964e3ab8168deeeffb57713eeb4",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/marketplace-paths.ts",
+      "sha256": "ed5c6fa252f7bb6ed3e624ba1ab1f221ab0237dffda6a8cd872ace8c27c67980",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/marketplace-view.ts",
+      "sha256": "d366fe37d287451be5b7960ab70ba7d7c10e8e786f0f4dfc18ce3fb27b6190a8",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/package-card.tsx",
+      "sha256": "79d975be75c9e19246ac76ee9ab46f665a2437598c5418899c47ac800a798340",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/package-photo.tsx",
+      "sha256": "ea903174479a56df8261d0f9ec7845a4588ac92758a951eaf3950ffd9202949c",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/search-controls.tsx",
+      "sha256": "597a1a472632ea478ea24f4cec7a6e17af38608d312de4fd055d068a2f2e906b",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/search-page.tsx",
+      "sha256": "6fd7ff8059120908ee328f6cee32bb738b977829bc94f8c67164097528b7f9bf",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/packages/search-skeleton.tsx",
+      "sha256": "b2920f960385afd66105599d3226bc23c62b3dadfd520734677a3a185854f4f6",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/ui/button-styles.ts",
+      "sha256": "c3e4e9aebaf0462180f2eaafd518534dc2cf6bd79154b9e20218964a4a72e47c",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "sha256": "c9927c18d77dc710f571593b58e54f45110a97420e4be99496b763d295093e13",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/ui/feedback.tsx",
+      "sha256": "f37331f50b5b27f2ae4ac30d0b1cb523324d41363f5b82d74a68f4353e865be6",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/ui/field.tsx",
+      "sha256": "cd042ac69ea2098c101f7f6cbfcded251b374c5f095ce81b22bddbadbaeb7819",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "sha256": "426181b3d00bbc7809c1cb5791047c817b666348a144d27627f3d0c6e72c6e01",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/ui/link.tsx",
+      "sha256": "151a18a28e4ce4d962ad05916607cf9cf250ebdf9fbc14c46ea8ba153f90617b",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/ui/loading-state.tsx",
+      "sha256": "3fb444ff82463aae6254089e416a3f47e820420e4f13615e9f72f287d71eebca",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "sha256": "f1859828717b32802c00b423fe17463c44f9b425c9bdcff6986949d1114d85b7",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/auth/account-events.ts",
+      "sha256": "76d5d872cdc91a6a9a21ae81e8525b315d2d7bbd69e48237ec49dc9cbd119b97",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/auth/account-policy.ts",
+      "sha256": "fa2c3d037f05d6b2a48599dcded8e37f97d9f97d49ba3ad2863b7e1919ac5f1f",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/auth/confirmation-policy.ts",
+      "sha256": "afa5eb5649035ffdd09b06ee34faaf58653ebcffc64f2c4b78b79f5c754d4ca8",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/auth/login-policy.ts",
+      "sha256": "6f15fe335d7965e4c94f2d295d3f7505558769db9b92cfa14e5a1b9981639172",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/auth/recovery-policy.ts",
+      "sha256": "3b2d5da07b83c0a1038f120a69821a703886da4162c6eb44a71eff9f609e7c50",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/auth/signup-policy.ts",
+      "sha256": "dc3f1366cbc675dee549833abd849be132e6a98d5788552e35e7a9754fa5e2ea",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/availability/check.ts",
+      "sha256": "3cbb047e86b3c2d69621c7fa73809cb87cbcf5819e047914779c497fd977694b",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/home/content.ts",
+      "sha256": "6c8e2fb17d61bea1231373a36ac66e12be1035f4838a77b780b91d008caeb175",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/home/planning.ts",
+      "sha256": "c554c6d57a75624b50e5404fcf7ac42599571c501ec31b52026774c8357153c6",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/packages/contracts.ts",
+      "sha256": "0ed87411c520f8d93735af2bb52bee51f40376845735f057d758bf1f0601e452",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/packages/paths.ts",
+      "sha256": "5b5c52189dddbcd1ccfb327d18617a75c539109d2610a280019823d06f1cbde9",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/packages/repository.server.ts",
+      "sha256": "b801eb958e109872cbcd6a26cd9123ae78f15054207fa5ae25a6c003d27bcc08",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/pricing/group-quote.ts",
+      "sha256": "1b880fb127e9264ce4ab6e4e10bfe71c485f7f84adb4df65c9996d9abc957e8f",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/search/applied-filters.ts",
+      "sha256": "d92b6b90ade4f6862ea50ad3daaf3a26ae4dfa3fef89d477108d49c13bd6f32c",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/search/comparison.ts",
+      "sha256": "d7de76c7a1ae9393ea4112a5316dbd33decccfd9bf4d367f06f2250db7cc59bc",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/search/filter-form.ts",
+      "sha256": "7111325eb36c2619e97f5f3d107bcc83a5ade2f6306df588af1bc0de722556d3",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/search/query.ts",
+      "sha256": "5bd2e7035dd89992818508a8c410b8ce15e507ceb4640ab58b15fc90e5ab59db",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/features/search/service.ts",
+      "sha256": "be23f6fd489a4bd6facfd83b4efaf29b08ba89e36f13921aa45c75d47596bf10",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/env/public.ts",
+      "sha256": "e083c84486bcf29abbcf3e15737e8e5cb1e85c90e4fb270c79a91dd6898f5f60",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/env/schema.ts",
+      "sha256": "ea9cac285294ede568731d1430b626b1e6e59b967faf515f9ef89fa1616a7ea2",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/account-client.ts",
+      "sha256": "0606b29e9bdfe431e236c9704bd0aabe3859401226f2009c8c59ef6100fb7f99",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/account-configuration.ts",
+      "sha256": "15ba7705b1e5b4d66ea55b84b4b86e54a44a3f166c22dac28622e68e25412595",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/account.ts",
+      "sha256": "563508dbca2e0c065169fee6a6a7c5ca03f6d0b2e023a5fc038df36b1ae076d2",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/auth-fetch.ts",
+      "sha256": "b8196a82c1f8892c693bd074e506a2fac61831a639f7536b37f6e410245a4d06",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/confirmation.ts",
+      "sha256": "68a45ce3936fd6d0f8f70537fe96d4ecbe0aee2cf01640db1ad8c8a00a12f3ef",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/database.types.ts",
+      "sha256": "36a1e7100bb3e317b07bb0eed7885ac277e94cac3d43c47cac12109889479e64",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/logout.ts",
+      "sha256": "7eae1d9cb31876fd3e3f43bb6351d5754d0029680ff46975387474d42b532225",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/password-fetch.ts",
+      "sha256": "2b934b47e91e992fb874d8d3c6bb0a03c441deb4549c64325d45375441062cec",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/password.ts",
+      "sha256": "4385bb5f8477f907a2aa09990287dc7b0b74589762e0299b57c402dc3ffb18d6",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/proxy.ts",
+      "sha256": "a9ab9789dea869dc45693c4ece5444f5d710f07696e93fd3309a78d5923e1346",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/recovery-configuration.ts",
+      "sha256": "ffb3cabb4412cd3079eb4ffda1a9c42f46e38875926b4810ebc312a40dc82aab",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/recovery-http.ts",
+      "sha256": "b169cd5775b01482619d564f6904250352e050ae975fed7454e3504fa8cc89bd",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/recovery.ts",
+      "sha256": "3e37035561bab5e86396417a6a95d7cd3fa6a29aba1374f32d86ed9d7ab5345e",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/session-response.ts",
+      "sha256": "1962b1ad90addf31a85cd6b46d5594a802f91e83c3d029c7245c2b113a4d3ccb",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/signup-configuration.ts",
+      "sha256": "52dc9f241c5b49c48151bc4b7df371e23f1c54a7de578e2c828605c7a480d044",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/signup-fetch.ts",
+      "sha256": "6e34283c808c47db627e894e1a89e6e5d8f723d44d262f0cdedd31f499ef1f15",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/supabase/signup.ts",
+      "sha256": "8458977cae9fde8761d6a32d9b33c06db71ddc8184e77355029ab6f0954098d6",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/lib/utils/cn.ts",
+      "sha256": "5424ae91da0283645b2deec8945963cc470b5b877a98b5feed205cf59e413c26",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "src/proxy.ts",
+      "sha256": "26b04b2e9f6108eeb268ce70f85a3de0a3786bdf0ec295c6a082c3fee696f3fb",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "bf7dad6e919d7fd77e1273b0216f7b960a5efe22747fdcc09c37110e073cc1cd",
+      "classification": "Application build input",
+      "binding": "hardlink in verification for static reads; module resolution to isolated application root"
+    }
+  ],
+  "importEdges": [
+    {
+      "from": "playwright.auth-release.config.ts",
+      "specifier": "./scripts/lib/playwright-output.ts",
+      "to": "scripts/lib/playwright-output.ts"
+    },
+    {
+      "from": "playwright.auth-release.config.ts",
+      "specifier": "./scripts/lib/signup-mock-configuration.mjs",
+      "to": "scripts/lib/signup-mock-configuration.mjs"
+    },
+    {
+      "from": "playwright.auth-release.config.ts",
+      "specifier": "./scripts/lib/recovery-mock-configuration.mjs",
+      "to": "scripts/lib/recovery-mock-configuration.mjs"
+    },
+    {
+      "from": "playwright.auth-release.config.ts",
+      "specifier": "./scripts/lib/auth-release-input.ts",
+      "to": "scripts/lib/auth-release-input.ts"
+    },
+    {
+      "from": "playwright.config.ts",
+      "specifier": "./scripts/lib/playwright-output.ts",
+      "to": "scripts/lib/playwright-output.ts"
+    },
+    {
+      "from": "scripts/lib/run-local-node.ts",
+      "specifier": "./playwright-output.ts",
+      "to": "scripts/lib/playwright-output.ts"
+    },
+    {
+      "from": "scripts/serve-auth-test.mjs",
+      "specifier": "./lib/local-test-server.ts",
+      "to": "scripts/lib/local-test-server.ts"
+    },
+    {
+      "from": "scripts/serve-auth-test.mjs",
+      "specifier": "./lib/loopback-proxy-policy.ts",
+      "to": "scripts/lib/loopback-proxy-policy.ts"
+    },
+    {
+      "from": "scripts/serve-connected-auth.mjs",
+      "specifier": "./lib/stateful-auth-provider.ts",
+      "to": "scripts/lib/stateful-auth-provider.ts"
+    },
+    {
+      "from": "scripts/serve-connected-auth.mjs",
+      "specifier": "./lib/local-test-server.ts",
+      "to": "scripts/lib/local-test-server.ts"
+    },
+    {
+      "from": "scripts/setup-auth-test-server.mjs",
+      "specifier": "./lib/local-test-server.ts",
+      "to": "scripts/lib/local-test-server.ts"
+    },
+    {
+      "from": "scripts/test-auth-release.mjs",
+      "specifier": "./lib/auth-release-input.ts",
+      "to": "scripts/lib/auth-release-input.ts"
+    },
+    {
+      "from": "scripts/test-auth-release.mjs",
+      "specifier": "./lib/run-local-node.ts",
+      "to": "scripts/lib/run-local-node.ts"
+    },
+    {
+      "from": "scripts/test-auth-release.mjs",
+      "specifier": "./lib/playwright-output.ts",
+      "to": "scripts/lib/playwright-output.ts"
+    },
+    {
+      "from": "scripts/test-auth-release.mjs",
+      "specifier": "./lib/signup-mock-configuration.mjs",
+      "to": "scripts/lib/signup-mock-configuration.mjs"
+    },
+    {
+      "from": "scripts/test-auth-release.mjs",
+      "specifier": "./lib/recovery-mock-configuration.mjs",
+      "to": "scripts/lib/recovery-mock-configuration.mjs"
+    },
+    {
+      "from": "scripts/test-connected-auth.mjs",
+      "specifier": "./lib/playwright-output.ts",
+      "to": "scripts/lib/playwright-output.ts"
+    },
+    {
+      "from": "scripts/test-connected-auth.mjs",
+      "specifier": "./lib/run-local-node.ts",
+      "to": "scripts/lib/run-local-node.ts"
+    },
+    {
+      "from": "scripts/test-connected-auth.mjs",
+      "specifier": "./lib/signup-mock-configuration.mjs",
+      "to": "scripts/lib/signup-mock-configuration.mjs"
+    },
+    {
+      "from": "scripts/test-connected-auth.mjs",
+      "specifier": "./lib/recovery-mock-configuration.mjs",
+      "to": "scripts/lib/recovery-mock-configuration.mjs"
+    },
+    {
+      "from": "src/tests/connected/auth-journeys.spec.ts",
+      "specifier": "./helpers",
+      "to": "src/tests/connected/helpers.ts"
+    },
+    {
+      "from": "src/tests/connected/helpers.ts",
+      "specifier": "../../../scripts/lib/stateful-auth-provider.ts",
+      "to": "scripts/lib/stateful-auth-provider.ts"
+    },
+    {
+      "from": "src/tests/e2e/auth-account.spec.ts",
+      "specifier": "@/features/auth/account-events",
+      "to": "src/features/auth/account-events.ts"
+    },
+    {
+      "from": "src/tests/e2e/homepage-focus.spec.ts",
+      "specifier": "./helpers/reduced-motion",
+      "to": "src/tests/e2e/helpers/reduced-motion.ts"
+    },
+    {
+      "from": "src/tests/e2e/homepage.spec.ts",
+      "specifier": "./helpers/reduced-motion",
+      "to": "src/tests/e2e/helpers/reduced-motion.ts"
+    },
+    {
+      "from": "src/tests/e2e/test-infrastructure.spec.ts",
+      "specifier": "./helpers/reduced-motion",
+      "to": "src/tests/e2e/helpers/reduced-motion.ts"
+    },
+    {
+      "from": "src/tests/fixtures/local-server-child.mjs",
+      "specifier": "../../../scripts/lib/local-test-server.ts",
+      "to": "scripts/lib/local-test-server.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/features/auth/confirmation-policy",
+      "to": "src/features/auth/confirmation-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/features/auth/account-policy",
+      "to": "src/features/auth/account-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/app/auth/account/route",
+      "to": "src/app/auth/account/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/app/auth/account/profile/route",
+      "to": "src/app/auth/account/profile/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/app/auth/logout/route",
+      "to": "src/app/auth/logout/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/app/auth/login/route",
+      "to": "src/app/auth/login/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/app/auth/confirm/verify/route",
+      "to": "src/app/auth/confirm/verify/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/lib/supabase/account-client",
+      "to": "src/lib/supabase/account-client.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/lib/supabase/account-configuration",
+      "to": "src/lib/supabase/account-configuration.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-account.test.ts",
+      "specifier": "@/proxy",
+      "to": "src/proxy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-confirmation.test.ts",
+      "specifier": "../../features/auth/confirmation-policy",
+      "to": "src/features/auth/confirmation-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-confirmation.test.ts",
+      "specifier": "../../app/auth/confirm/verify/route",
+      "to": "src/app/auth/confirm/verify/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-confirmation.test.ts",
+      "specifier": "../../proxy",
+      "to": "src/proxy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-confirmation.test.ts",
+      "specifier": "../../lib/supabase/auth-fetch",
+      "to": "src/lib/supabase/auth-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-confirmation.test.ts",
+      "specifier": "../../lib/supabase/session-response",
+      "to": "src/lib/supabase/session-response.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-integration-links.test.ts",
+      "specifier": "@/app/(auth)/login/page",
+      "to": "src/app/(auth)/login/page.tsx"
+    },
+    {
+      "from": "src/tests/unit/auth-integration-links.test.ts",
+      "specifier": "@/features/auth/login-policy",
+      "to": "src/features/auth/login-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-integration-links.test.ts",
+      "specifier": "@/features/auth/confirmation-policy",
+      "to": "src/features/auth/confirmation-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-integration-links.test.ts",
+      "specifier": "@/features/auth/recovery-policy",
+      "to": "src/features/auth/recovery-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-integration-links.test.ts",
+      "specifier": "@/components/layout/navigation",
+      "to": "src/components/layout/navigation.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-integration-links.test.ts",
+      "specifier": "../../../scripts/lib/signup-mock-configuration.mjs",
+      "to": "scripts/lib/signup-mock-configuration.mjs"
+    },
+    {
+      "from": "src/tests/unit/auth-integration-links.test.ts",
+      "specifier": "../../../scripts/lib/recovery-mock-configuration.mjs",
+      "to": "scripts/lib/recovery-mock-configuration.mjs"
+    },
+    {
+      "from": "src/tests/unit/auth-login.test.ts",
+      "specifier": "@/features/auth/confirmation-policy",
+      "to": "src/features/auth/confirmation-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-login.test.ts",
+      "specifier": "@/features/auth/login-policy",
+      "to": "src/features/auth/login-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-login.test.ts",
+      "specifier": "@/app/auth/login/route",
+      "to": "src/app/auth/login/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-login.test.ts",
+      "specifier": "@/lib/supabase/password-fetch",
+      "to": "src/lib/supabase/password-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-login.test.ts",
+      "specifier": "@/lib/supabase/password",
+      "to": "src/lib/supabase/password.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-login.test.ts",
+      "specifier": "@/lib/supabase/auth-fetch",
+      "to": "src/lib/supabase/auth-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-login.test.ts",
+      "specifier": "@/proxy",
+      "to": "src/proxy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-proxy.test.ts",
+      "specifier": "../../features/auth/confirmation-policy",
+      "to": "src/features/auth/confirmation-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-proxy.test.ts",
+      "specifier": "../../proxy",
+      "to": "src/proxy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/features/auth/confirmation-policy",
+      "to": "src/features/auth/confirmation-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/features/auth/recovery-policy",
+      "to": "src/features/auth/recovery-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/app/auth/recovery/request/route",
+      "to": "src/app/auth/recovery/request/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/app/auth/recovery/reset/route",
+      "to": "src/app/auth/recovery/reset/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/lib/supabase/recovery-configuration",
+      "to": "src/lib/supabase/recovery-configuration.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/lib/supabase/auth-fetch",
+      "to": "src/lib/supabase/auth-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/lib/supabase/password-fetch",
+      "to": "src/lib/supabase/password-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/lib/supabase/signup-fetch",
+      "to": "src/lib/supabase/signup-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/proxy",
+      "to": "src/proxy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/app/(auth)/forgot-password/page",
+      "to": "src/app/(auth)/forgot-password/page.tsx"
+    },
+    {
+      "from": "src/tests/unit/auth-recovery.test.ts",
+      "specifier": "@/app/(auth)/reset-password/page",
+      "to": "src/app/(auth)/reset-password/page.tsx"
+    },
+    {
+      "from": "src/tests/unit/auth-release-input.test.ts",
+      "specifier": "../../../scripts/lib/auth-release-input.ts",
+      "to": "scripts/lib/auth-release-input.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-release-input.test.ts",
+      "specifier": "../../../scripts/lib/offline-verification-input.mjs",
+      "to": "scripts/lib/offline-verification-input.mjs"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/features/auth/confirmation-policy",
+      "to": "src/features/auth/confirmation-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/features/auth/signup-policy",
+      "to": "src/features/auth/signup-policy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/app/auth/signup/route",
+      "to": "src/app/auth/signup/route.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/lib/supabase/signup-configuration",
+      "to": "src/lib/supabase/signup-configuration.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/lib/supabase/signup-fetch",
+      "to": "src/lib/supabase/signup-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/lib/supabase/auth-fetch",
+      "to": "src/lib/supabase/auth-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/lib/supabase/password-fetch",
+      "to": "src/lib/supabase/password-fetch.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/proxy",
+      "to": "src/proxy.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-signup.test.ts",
+      "specifier": "@/app/(auth)/signup/page",
+      "to": "src/app/(auth)/signup/page.tsx"
+    },
+    {
+      "from": "src/tests/unit/auth-stateful-provider.test.ts",
+      "specifier": "../../../scripts/lib/stateful-auth-provider.ts",
+      "to": "scripts/lib/stateful-auth-provider.ts"
+    },
+    {
+      "from": "src/tests/unit/test-infrastructure.test.ts",
+      "specifier": "../../../scripts/lib/local-test-server.ts",
+      "to": "scripts/lib/local-test-server.ts"
+    },
+    {
+      "from": "src/tests/unit/test-infrastructure.test.ts",
+      "specifier": "../../../scripts/lib/run-local-node.ts",
+      "to": "scripts/lib/run-local-node.ts"
+    },
+    {
+      "from": "src/tests/unit/test-infrastructure.test.ts",
+      "specifier": "../../../scripts/lib/playwright-output.ts",
+      "to": "scripts/lib/playwright-output.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-api-harness.test.ts",
+      "specifier": "../../../scripts/lib/auth-api-contract",
+      "to": "scripts/lib/auth-api-contract.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-api-harness.test.ts",
+      "specifier": "../../../scripts/lib/auth-api-http",
+      "to": "scripts/lib/auth-api-http.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-api-harness.test.ts",
+      "specifier": "../../../scripts/lib/auth-api-sql",
+      "to": "scripts/lib/auth-api-sql.ts"
+    },
+    {
+      "from": "src/tests/unit/auth-api-harness.test.ts",
+      "specifier": "../../../scripts/lib/auth-api-snapshot",
+      "to": "scripts/lib/auth-api-snapshot.ts"
+    },
+    {
+      "from": "src/tests/unit/database-preparation.test.ts",
+      "specifier": "../../../scripts/lib/dev-target.ts",
+      "to": "scripts/lib/dev-target.ts"
+    },
+    {
+      "from": "src/tests/unit/database-preparation.test.ts",
+      "specifier": "../../../scripts/lib/first-migration.ts",
+      "to": "scripts/lib/first-migration.ts"
+    },
+    {
+      "from": "src/tests/unit/detail-navigation.test.ts",
+      "specifier": "@/components/dev/marketplace-fixtures",
+      "to": "src/components/dev/marketplace-fixtures.ts"
+    },
+    {
+      "from": "src/tests/unit/detail-navigation.test.ts",
+      "specifier": "@/components/packages/detail-view",
+      "to": "src/components/packages/detail-view.ts"
+    },
+    {
+      "from": "src/tests/unit/detail-navigation.test.ts",
+      "specifier": "@/components/packages/marketplace-paths",
+      "to": "src/components/packages/marketplace-paths.ts"
+    },
+    {
+      "from": "src/tests/unit/detail-navigation.test.ts",
+      "specifier": "@/components/packages/comparison-draft",
+      "to": "src/components/packages/comparison-draft.ts"
+    },
+    {
+      "from": "src/tests/unit/detail-navigation.test.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/tests/unit/detail-navigation.test.ts",
+      "specifier": "@/features/search/filter-form",
+      "to": "src/features/search/filter-form.ts"
+    },
+    {
+      "from": "src/tests/unit/detail-navigation.test.ts",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/tests/unit/detail-navigation.test.ts",
+      "specifier": "../fixtures/detail-scenarios",
+      "to": "src/tests/fixtures/detail-scenarios.ts"
+    },
+    {
+      "from": "src/tests/unit/env.test.ts",
+      "specifier": "../../lib/env/schema",
+      "to": "src/lib/env/schema.ts"
+    },
+    {
+      "from": "src/tests/unit/env.test.ts",
+      "specifier": "../../lib/env/public",
+      "to": "src/lib/env/public.ts"
+    },
+    {
+      "from": "src/tests/unit/env.test.ts",
+      "specifier": "../../lib/env/public",
+      "to": "src/lib/env/public.ts"
+    },
+    {
+      "from": "src/tests/unit/feedback.test.ts",
+      "specifier": "@/app/(public)/error",
+      "to": "src/app/(public)/error.tsx"
+    },
+    {
+      "from": "src/tests/unit/feedback.test.ts",
+      "specifier": "@/app/(public)/loading",
+      "to": "src/app/(public)/loading.tsx"
+    },
+    {
+      "from": "src/tests/unit/feedback.test.ts",
+      "specifier": "@/app/global-error",
+      "to": "src/app/global-error.tsx"
+    },
+    {
+      "from": "src/tests/unit/feedback.test.ts",
+      "specifier": "@/components/ui/feedback",
+      "to": "src/components/ui/feedback.tsx"
+    },
+    {
+      "from": "src/tests/unit/feedback.test.ts",
+      "specifier": "@/components/ui/loading-state",
+      "to": "src/components/ui/loading-state.tsx"
+    },
+    {
+      "from": "src/tests/unit/home-planning.test.ts",
+      "specifier": "@/features/home/planning",
+      "to": "src/features/home/planning.ts"
+    },
+    {
+      "from": "src/tests/unit/home-planning.test.ts",
+      "specifier": "@/features/home/content",
+      "to": "src/features/home/content.ts"
+    },
+    {
+      "from": "src/tests/unit/home-planning.test.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/tests/unit/homepage-focus.test.ts",
+      "specifier": "@/components/home/home-enhancements",
+      "to": "src/components/home/home-enhancements.tsx"
+    },
+    {
+      "from": "src/tests/unit/marketplace-comparison.test.ts",
+      "specifier": "@/components/dev/marketplace-fixtures",
+      "to": "src/components/dev/marketplace-fixtures.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-comparison.test.ts",
+      "specifier": "@/components/packages/marketplace-view",
+      "to": "src/components/packages/marketplace-view.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-comparison.test.ts",
+      "specifier": "@/features/search/comparison",
+      "to": "src/features/search/comparison.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-comparison.test.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-comparison.test.ts",
+      "specifier": "@/features/search/filter-form",
+      "to": "src/features/search/filter-form.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-comparison.test.ts",
+      "specifier": "@/components/packages/comparison-draft",
+      "to": "src/components/packages/comparison-draft.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-comparison.test.ts",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-filters.test.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-filters.test.ts",
+      "specifier": "@/features/search/filter-form",
+      "to": "src/features/search/filter-form.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-filters.test.ts",
+      "specifier": "@/features/home/planning",
+      "to": "src/features/home/planning.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-presentation.test.ts",
+      "specifier": "@/features/search/applied-filters",
+      "to": "src/features/search/applied-filters.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-presentation.test.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-readiness.test.ts",
+      "specifier": "@/features/packages/repository.server",
+      "to": "src/features/packages/repository.server.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-readiness.test.ts",
+      "specifier": "@/features/search/service",
+      "to": "src/features/search/service.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace-readiness.test.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace.test.ts",
+      "specifier": "@/components/dev/marketplace-fixtures",
+      "to": "src/components/dev/marketplace-fixtures.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace.test.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace.test.ts",
+      "specifier": "@/features/pricing/group-quote",
+      "to": "src/features/pricing/group-quote.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace.test.ts",
+      "specifier": "@/features/search/service",
+      "to": "src/features/search/service.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace.test.ts",
+      "specifier": "@/features/availability/check",
+      "to": "src/features/availability/check.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace.test.ts",
+      "specifier": "@/features/inquiries/contract",
+      "to": "src/features/inquiries/contract.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace.test.ts",
+      "specifier": "@/features/packages/supabase-contracts",
+      "to": "src/features/packages/supabase-contracts.ts"
+    },
+    {
+      "from": "src/tests/unit/marketplace.test.ts",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/tests/unit/package-detail.test.ts",
+      "specifier": "@/components/dev/marketplace-fixtures",
+      "to": "src/components/dev/marketplace-fixtures.ts"
+    },
+    {
+      "from": "src/tests/unit/package-detail.test.ts",
+      "specifier": "@/components/packages/detail-presentation",
+      "to": "src/components/packages/detail-presentation.ts"
+    },
+    {
+      "from": "src/tests/unit/package-detail.test.ts",
+      "specifier": "@/features/search/service",
+      "to": "src/features/search/service.ts"
+    },
+    {
+      "from": "src/tests/unit/package-detail.test.ts",
+      "specifier": "@/features/packages/paths",
+      "to": "src/features/packages/paths.ts"
+    },
+    {
+      "from": "src/tests/unit/package-detail.test.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/tests/unit/supabase-clients.test.ts",
+      "specifier": "../../lib/supabase/client",
+      "to": "src/lib/supabase/client.ts"
+    },
+    {
+      "from": "src/tests/unit/supabase-clients.test.ts",
+      "specifier": "../../lib/supabase/server",
+      "to": "src/lib/supabase/server.ts"
+    },
+    {
+      "from": "src/tests/unit/supabase-proxy.test.ts",
+      "specifier": "../../lib/supabase/proxy",
+      "to": "src/lib/supabase/proxy.ts"
+    },
+    {
+      "from": "vitest.auth-offline.config.mts",
+      "specifier": "./vitest.config.mts",
+      "to": "vitest.config.mts"
+    },
+    {
+      "from": "vitest.auth-offline.config.mts",
+      "specifier": "./scripts/lib/offline-verification-input.mjs",
+      "to": "scripts/lib/offline-verification-input.mjs"
+    },
+    {
+      "from": "playwright.auth-offline.config.ts",
+      "specifier": "./scripts/lib/playwright-output.ts",
+      "to": "scripts/lib/playwright-output.ts"
+    },
+    {
+      "from": "playwright.auth-offline.config.ts",
+      "specifier": "./scripts/lib/offline-verification-input.mjs",
+      "to": "scripts/lib/offline-verification-input.mjs"
+    },
+    {
+      "from": "playwright.auth-offline.config.ts",
+      "specifier": "./scripts/lib/signup-mock-configuration.mjs",
+      "to": "scripts/lib/signup-mock-configuration.mjs"
+    },
+    {
+      "from": "playwright.auth-offline.config.ts",
+      "specifier": "./scripts/lib/recovery-mock-configuration.mjs",
+      "to": "scripts/lib/recovery-mock-configuration.mjs"
+    },
+    {
+      "from": "playwright.auth-offline.config.ts",
+      "specifier": "./scripts/lib/loopback-proxy-policy.ts",
+      "to": "scripts/lib/loopback-proxy-policy.ts"
+    },
+    {
+      "from": "scripts/prepare-auth-offline-simulation.mjs",
+      "specifier": "./lib/offline-verification-input.mjs",
+      "to": "scripts/lib/offline-verification-input.mjs"
+    },
+    {
+      "from": "scripts/run-auth-offline-simulation.mjs",
+      "specifier": "./lib/offline-verification-input.mjs",
+      "to": "scripts/lib/offline-verification-input.mjs"
+    },
+    {
+      "from": "scripts/run-auth-offline-simulation.mjs",
+      "specifier": "./lib/playwright-output.ts",
+      "to": "scripts/lib/playwright-output.ts"
+    },
+    {
+      "from": "scripts/run-auth-offline-simulation.mjs",
+      "specifier": "./lib/signup-mock-configuration.mjs",
+      "to": "scripts/lib/signup-mock-configuration.mjs"
+    },
+    {
+      "from": "scripts/run-auth-offline-simulation.mjs",
+      "specifier": "./lib/recovery-mock-configuration.mjs",
+      "to": "scripts/lib/recovery-mock-configuration.mjs"
+    },
+    {
+      "from": "scripts/diagnose-auth-loopback.mjs",
+      "specifier": "./lib/offline-verification-input.mjs",
+      "to": "scripts/lib/offline-verification-input.mjs"
+    },
+    {
+      "from": "scripts/diagnose-auth-loopback.mjs",
+      "specifier": "./lib/loopback-proxy-policy.ts",
+      "to": "scripts/lib/loopback-proxy-policy.ts"
+    },
+    {
+      "from": "scripts/diagnose-auth-loopback.mjs",
+      "specifier": "./lib/local-test-server.ts",
+      "to": "scripts/lib/local-test-server.ts"
+    },
+    {
+      "from": "scripts/build-auth-immutable-candidate.mjs",
+      "specifier": "./lib/offline-verification-input.mjs",
+      "to": "scripts/lib/offline-verification-input.mjs"
+    },
+    {
+      "from": "scripts/lib/offline-server-network.mjs",
+      "specifier": "./offline-verification-network.mjs",
+      "to": "scripts/lib/offline-verification-network.mjs"
+    },
+    {
+      "from": "scripts/lib/offline-server-network.mjs",
+      "specifier": "./connected-auth-network.mjs",
+      "to": "scripts/lib/connected-auth-network.mjs"
+    },
+    {
+      "from": "scripts/lib/offline-verification-network.mjs",
+      "specifier": "./loopback-proxy-policy.ts",
+      "to": "scripts/lib/loopback-proxy-policy.ts"
+    },
+    {
+      "from": "scripts/check-supabase.mjs",
+      "specifier": "../src/lib/env/schema.ts",
+      "to": "src/lib/env/schema.ts"
+    },
+    {
+      "from": "scripts/ghumne-auth-api.mjs",
+      "specifier": "./lib/auth-api-contract.ts",
+      "to": "scripts/lib/auth-api-contract.ts"
+    },
+    {
+      "from": "scripts/ghumne-auth-api.mjs",
+      "specifier": "./lib/auth-api-http.ts",
+      "to": "scripts/lib/auth-api-http.ts"
+    },
+    {
+      "from": "scripts/ghumne-auth-api.mjs",
+      "specifier": "./lib/auth-api-sql.ts",
+      "to": "scripts/lib/auth-api-sql.ts"
+    },
+    {
+      "from": "scripts/ghumne-auth-api.mjs",
+      "specifier": "./lib/auth-api-snapshot.ts",
+      "to": "scripts/lib/auth-api-snapshot.ts"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "@/features/packages/paths",
+      "to": "src/features/packages/paths.ts"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "@/components/home/icon",
+      "to": "src/components/home/icon.tsx"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "./detail-gallery",
+      "to": "src/components/packages/detail-gallery.tsx"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "./detail-price-panel",
+      "to": "src/components/packages/detail-price-panel.tsx"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "@/features/search/comparison",
+      "to": "src/features/search/comparison.ts"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "./marketplace-navigation",
+      "to": "src/components/packages/marketplace-navigation.tsx"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "./comparison-controls",
+      "to": "src/components/packages/comparison-controls.tsx"
+    },
+    {
+      "from": "src/components/packages/package-detail.tsx",
+      "specifier": "./detail-presentation",
+      "to": "src/components/packages/detail-presentation.ts"
+    },
+    {
+      "from": "src/components/packages/detail-gallery.tsx",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/components/packages/detail-gallery.tsx",
+      "specifier": "./package-photo",
+      "to": "src/components/packages/package-photo.tsx"
+    },
+    {
+      "from": "src/components/packages/detail-price-panel.tsx",
+      "specifier": "./marketplace-navigation",
+      "to": "src/components/packages/marketplace-navigation.tsx"
+    },
+    {
+      "from": "src/components/packages/detail-price-panel.tsx",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/components/packages/detail-price-panel.tsx",
+      "specifier": "@/features/packages/paths",
+      "to": "src/features/packages/paths.ts"
+    },
+    {
+      "from": "src/components/packages/detail-price-panel.tsx",
+      "specifier": "@/features/pricing/group-quote",
+      "to": "src/features/pricing/group-quote.ts"
+    },
+    {
+      "from": "src/components/packages/detail-price-panel.tsx",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/components/packages/detail-view.ts",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/components/packages/detail-view.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/components/packages/detail-view.ts",
+      "specifier": "@/features/search/service",
+      "to": "src/features/search/service.ts"
+    },
+    {
+      "from": "scripts/lib/auth-api-http.ts",
+      "specifier": "./auth-api-contract.ts",
+      "to": "scripts/lib/auth-api-contract.ts"
+    },
+    {
+      "from": "scripts/lib/auth-api-sql.ts",
+      "specifier": "./auth-api-contract.ts",
+      "to": "scripts/lib/auth-api-contract.ts"
+    },
+    {
+      "from": "scripts/lib/auth-api-snapshot.ts",
+      "specifier": "./auth-api-contract.ts",
+      "to": "scripts/lib/auth-api-contract.ts"
+    },
+    {
+      "from": "scripts/lib/auth-api-snapshot.ts",
+      "specifier": "./auth-api-sql.ts",
+      "to": "scripts/lib/auth-api-sql.ts"
+    },
+    {
+      "from": "src/components/dev/marketplace-fixtures.ts",
+      "specifier": "../../../public/images/home/langtang-sunset.webp",
+      "to": "public/images/home/langtang-sunset.webp"
+    },
+    {
+      "from": "src/components/dev/marketplace-fixtures.ts",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/tests/fixtures/detail-scenarios.ts",
+      "specifier": "@/components/dev/marketplace-fixtures",
+      "to": "src/components/dev/marketplace-fixtures.ts"
+    },
+    {
+      "from": "src/tests/fixtures/detail-scenarios.ts",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/features/inquiries/contract.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/components/packages/detail-presentation.ts",
+      "specifier": "@/features/packages/contracts",
+      "to": "src/features/packages/contracts.ts"
+    },
+    {
+      "from": "src/components/packages/detail-presentation.ts",
+      "specifier": "@/features/search/applied-filters",
+      "to": "src/features/search/applied-filters.ts"
+    },
+    {
+      "from": "src/components/packages/detail-presentation.ts",
+      "specifier": "@/features/search/query",
+      "to": "src/features/search/query.ts"
+    },
+    {
+      "from": "src/lib/supabase/client.ts",
+      "specifier": "@/lib/env/public",
+      "to": "src/lib/env/public.ts"
+    },
+    {
+      "from": "src/lib/supabase/client.ts",
+      "specifier": "./database.types",
+      "to": "src/lib/supabase/database.types.ts"
+    },
+    {
+      "from": "src/lib/supabase/server.ts",
+      "specifier": "@/lib/env/public",
+      "to": "src/lib/env/public.ts"
+    },
+    {
+      "from": "src/lib/supabase/server.ts",
+      "specifier": "./database.types",
+      "to": "src/lib/supabase/database.types.ts"
+    }
+  ],
+  "excluded": [
+    "private environment/link metadata",
+    "backups, certificates and credentials",
+    "historical test evidence",
+    "development preview routes",
+    "hosted SQL execution",
+    "non-plan hosted harness commands",
+    "all unenumerated source"
+  ],
+  "generated": [
+    "owned simulation metadata",
+    "local dependency copies",
+    "build/type caches",
+    "loopback-only ephemeral test TLS",
+    "fresh guarded browser/connected outputs"
+  ],
+  "security": {
+    "network": "Finite role-specific loopback ports only; unit-owned allocated listeners registered per process; external sockets/DNS/UDP denied, including inherited Node children; all Chromium traffic uses an exact-target proxy",
+    "childProcesses": "unit workers permit Node only; dual-use harness restricted to plan",
+    "sql": "parsing/text only",
+    "personalData": "synthetic example.invalid accounts; catalog/settings references contain no user records"
+  }
+}

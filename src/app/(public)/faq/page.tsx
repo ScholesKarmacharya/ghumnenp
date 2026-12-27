@@ -1,3 +1,4 @@
+import { T } from "@/components/discovery/locale";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -175,7 +176,7 @@ export default function FaqPage() {
           href="/#trip-finder"
           className="font-medium text-primary underline underline-offset-4"
         >
-          Create a trip brief
+          <T>{"Create a trip brief"}</T>
         </Link>{" "}
         or{" "}
         <Link

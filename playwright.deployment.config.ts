@@ -19,6 +19,11 @@ const output = testOutputDir(
 
 export default defineConfig({
   testDir: "./src/tests/e2e",
+  testIgnore: [
+    "v3-development.spec.ts",
+    "v41-development.spec.ts",
+    "v42-development.spec.ts",
+  ],
   testMatch:
     process.env.GHUMNE_DEPLOYMENT_SUITE === "auth"
       ? "auth-*.spec.ts"
@@ -30,8 +35,12 @@ export default defineConfig({
           "feedback-production.spec.ts",
           "marketplace*production.spec.ts",
           "public-foundation.spec.ts",
+          "v3-*.spec.ts",
+          "v4-*.spec.ts",
+          "v41-*.spec.ts",
+          "v42-*.spec.ts",
         ],
-  outputDir: output,
+  outputDir: testOutputDir(output, root),
   workers: 1,
   retries: 0,
   fullyParallel: false,

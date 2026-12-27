@@ -29,7 +29,7 @@ export type PackageSearch = {
   interests: string[];
   type: string;
   availability: "any" | "confirmed";
-  sort: "relevance" | "price" | "duration";
+  sort: "relevance" | "price" | "price-desc" | "duration";
   page: number;
   compare: string[];
   issues: string[];
@@ -169,7 +169,7 @@ export function validatePackageSearch(
   if (availability === "confirmed" && !startsOn)
     issue("startsOn", "Choose a departure date to check availability.");
   const sort = scalar("sort");
-  if (sort && !["relevance", "price", "duration"].includes(sort))
+  if (sort && !["relevance", "price", "price-desc", "duration"].includes(sort))
     issue("sort", "Choose a supported sort order.");
   const compare = [
     ...new Set(
@@ -194,7 +194,10 @@ export function validatePackageSearch(
     ),
     type,
     availability: availability === "confirmed" ? "confirmed" : "any",
-    sort: sort === "price" || sort === "duration" ? sort : "relevance",
+    sort:
+      sort === "price" || sort === "price-desc" || sort === "duration"
+        ? sort
+        : "relevance",
     page: integer("page", 1, 100000) ?? 1,
     compare,
     issues,
@@ -249,10 +252,20 @@ export function tripBriefSearchHref(data: FormData) {
     departure: String(data.get("hub") ?? ""),
     season: String(data.get("season") ?? ""),
     travelers: String(data.get("travelers") ?? ""),
-    minBudget: budget[0],
-    maxBudget: budget[1],
+    minBudget:
+      data.get("customBudget") ||
+      String(data.get("budget") ?? "").startsWith("Under")
+        ? "0"
+        : budget[0],
+    maxBudget:
+      String(data.get("customBudget") ?? "") ||
+      (String(data.get("budget") ?? "").startsWith("Under")
+        ? budget[0]
+        : budget[1]),
     minDays: duration[0],
     maxDays: duration[1],
+    startsOn: String(data.get("startsOn") ?? ""),
+    endsOn: String(data.get("endsOn") ?? ""),
     interests: data
       .getAll("interests")
       .map((value) => String(value).toLowerCase())

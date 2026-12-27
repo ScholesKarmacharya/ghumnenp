@@ -1,3 +1,4 @@
+import { openDiscoverShortcuts } from "./helpers/discover-navigation";
 import { expect, test, type Page } from "@playwright/test";
 import { expectReducedMotionSettled } from "./helpers/reduced-motion";
 
@@ -164,6 +165,9 @@ for (const width of [320, 375, 768])
   }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
+    await page
+      .getByRole("button", { name: "Show all preferences", exact: true })
+      .click();
     const travelers = page.locator(
       '[data-trip-planner] input[name="travelers"]',
     );
@@ -201,6 +205,7 @@ test("desktop keyboard and repeated activation retain focus and one history entr
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
+  await openDiscoverShortcuts(page);
   const link = page
     .getByRole("navigation", { name: "Primary", exact: true })
     .getByRole("link", { name: "Find My Trip" });
@@ -433,6 +438,7 @@ for (const width of [320, 375, 768, 1440])
     await page.goto("/");
     if (width < 1024) await openPlanner(page);
     else {
+      await openDiscoverShortcuts(page);
       const planner = page
         .getByRole("navigation", { name: "Primary", exact: true })
         .getByRole("link", { name: "Find My Trip" });
@@ -474,6 +480,7 @@ for (const width of [320, 375, 768, 1440])
     await expectHomeRoute(page);
     if (width < 1024) await openPlanner(page);
     else {
+      await openDiscoverShortcuts(page);
       await page
         .getByRole("navigation", { name: "Primary", exact: true })
         .getByRole("link", { name: "Find My Trip" })

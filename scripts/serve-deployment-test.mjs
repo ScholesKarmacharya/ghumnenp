@@ -1,8 +1,10 @@
 // Owned local regression server. Actual Next production handler, mocked gates.
+import "./lib/test-private-env.mjs";
 import { createServer, request } from "node:http";
 import { connect } from "node:net";
 import { realpathSync } from "node:fs";
 import next from "next";
+import { ownDevelopmentWatchers } from "./lib/owned-development-watchers.mjs";
 import { installTestServerShutdown } from "./lib/local-test-server.ts";
 import {
   localHttpTarget,
@@ -38,7 +40,17 @@ process.prependListener("message", (message) => {
 process.once("disconnect", () => {
   acceptingTunnels = false;
 });
-const app = next({ dev: false, dir: site, hostname: "localhost", port: 3126 });
+const development = process.env.GHUMNE_V3_DEVELOPMENT === "1";
+const closeWatchers = development ? ownDevelopmentWatchers() : undefined;
+if (development && process.env.NODE_ENV !== "development")
+  throw new Error("Explicit offline development environment required");
+const app = next({
+  dev: development,
+  ...(development ? { webpack: true } : {}),
+  dir: site,
+  hostname: "localhost",
+  port: 3126,
+});
 await app.prepare();
 const handle = app.getRequestHandler();
 const sockets = new Set();
@@ -141,5 +153,14 @@ installTestServerShutdown({
   beforeStop: () => {
     acceptingTunnels = false;
   },
-  closeApplication: () => app.close(),
+  closeApplication: async () => {
+    await app.close();
+    if (closeWatchers)
+      console.log(
+        JSON.stringify({
+          stage: "v3-owned-watchers-closed",
+          ...(await closeWatchers()),
+        }),
+      );
+  },
 });

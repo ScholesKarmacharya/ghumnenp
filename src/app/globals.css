@@ -1,6 +1,64 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/* V4 local forms: fieldset's native min-content width must not expand the
+   page after hydration. Cap phone gutters, not the user's enlarged text. */
+.v4-experience fieldset {
+  min-inline-size: 0;
+}
+.v4-experience legend {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.v4-experience form {
+  min-inline-size: 0;
+}
+.v4-experience progress {
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  color: var(--color-primary);
+  background: var(--color-border);
+}
+.v4-experience progress::-webkit-progress-bar {
+  background: var(--color-border);
+}
+.v4-experience progress::-webkit-progress-value {
+  background: var(--color-primary);
+}
+.v4-experience progress::-moz-progress-bar {
+  background: var(--color-primary);
+}
+@media (width < 40rem) {
+  .home-container.v4-experience {
+    padding-inline: min(1.25rem, 20px);
+  }
+  .v4-experience .v4-panel {
+    padding: min(1.25rem, 20px);
+  }
+}
+
+@media (width < 64rem) {
+  body:has([data-native-menu-trigger][aria-expanded="true"])
+    [data-mobile-dock] {
+    display: none;
+  }
+  body:has([data-mobile-dock]) {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+html[lang="ne"],
+html[lang="ne"] body {
+  font-family:
+    var(--font-nepali, "Nirmala UI"), "Noto Sans Devanagari", sans-serif;
+}
+html[lang="ne"] .font-display {
+  font-family:
+    var(--font-nepali, "Nirmala UI"), "Noto Sans Devanagari", sans-serif;
+  line-height: 1.4;
+}
+
 @layer components {
   .home-container {
     @apply mx-auto w-full max-w-home px-5 lg:px-12;
@@ -69,7 +127,7 @@
     outline-offset: 3px;
   }
   .home-planning-input {
-    @apply mt-2 block min-h-control w-full rounded-control border border-border-strong bg-surface px-3.5 py-2 font-normal text-foreground shadow-sm;
+    @apply mt-2 block min-h-control w-full min-w-0 max-w-full rounded-control border border-border-strong bg-surface px-3.5 py-2 font-normal text-foreground shadow-sm;
     transition:
       border-color 200ms,
       box-shadow 200ms;

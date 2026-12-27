@@ -1,6 +1,9 @@
+import {
+  installFocusDiagnostic,
+  recordFocusDiagnostic,
+} from "./helpers/focus-diagnostic";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 
 // Inert credentials, explicitly mock policy and intercepted browser responses.
 // The isolated server independently blocks outbound fetch and HTTP operations.
@@ -380,9 +383,9 @@ test("keyboard visibility controls preserve password values and a successful upd
   expect(await page.content()).not.toContain(PASSWORD);
   expect(await page.content()).not.toContain(TOKEN);
   expect(calls).toBe(1);
-  await mkdir("test-results/auth-turn4c/screenshots", { recursive: true });
+
   await page.screenshot({
-    path: "test-results/auth-turn4c/screenshots/reset-success.png",
+    path: test.info().outputPath("auth-turn4c/screenshots/reset-success.png"),
     fullPage: true,
   });
 });
@@ -512,10 +515,15 @@ for (const width of [320, 375, 768, 1440])
         flow === "forgot" ? requestButton(page) : resetButton(page),
       ).toBeEnabled();
       await page.evaluate(() => document.fonts.ready);
-      await mkdir("test-results/auth-turn4c/screenshots", { recursive: true });
+
       await page.screenshot({
-        path: `test-results/auth-turn4c/screenshots/${flow}-${width}.png`,
+        path: test
+          .info()
+          .outputPath(`auth-turn4c/screenshots/${flow}-${width}.png`),
         fullPage: true,
       });
     }
   });
+
+test.beforeEach(async ({ page }) => installFocusDiagnostic(page));
+test.afterEach(async ({ page }, info) => recordFocusDiagnostic(page, info));

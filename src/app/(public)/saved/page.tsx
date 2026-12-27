@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SavedTripsPanel } from "@/components/packages/saved-trips";
+import { PlanningSpace } from "@/components/discovery/planning-space";
 
 export const metadata: Metadata = {
   title: "Saved trips",
@@ -27,6 +28,7 @@ export default function SavedTripsPage() {
           by saving.
         </p>
         <SavedTripsPanel hideHeading />
+        <PlanningSpace />
         <p className="mt-8 text-sm leading-relaxed text-muted">
           Looking for more ideas?{" "}
           <Link

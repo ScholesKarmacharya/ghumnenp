@@ -1,0 +1,20 @@
+{
+  "preparedOn": "2026-10-22",
+  "projectRef": "enyfguwoqhcprqeuhain",
+  "bundleSha256": "bf299df2a45e0c1382b1bc4069d5e837198c5a33113606fd5b218d8d5d7dd00d",
+  "sourceHashes": {
+    "scripts/ghumne-auth-api.mjs": "baf3f6c74c93342bb83ee03b21517ef27ba6d6ed8db3deb283c427a4b8fd73c1",
+    "scripts/Invoke-GhumneAuthApi.ps1": "90b54cf6d5a1359b096d6fb58f8ed4074b67f5be35db4d02e3585853e4d21722",
+    "scripts/lib/auth-api-contract.ts": "a6b218d5fab36b260ff95b9a99212993d6cd6d049ed27337b338040e3a75c389",
+    "scripts/lib/auth-api-http.ts": "00ea993a9aa6aa9e20d1d62fb76c7cdbd80d4eb943df861c9dc964a39fa48f39",
+    "scripts/lib/auth-api-sql.ts": "34d16398494522c88f98cc5344ff44d407cf403d3630bed708057d80d7107988",
+    "scripts/lib/auth-api-snapshot.ts": "f0541603750030e102b23d8f302ce0bf4f7f0bf0598356efc076a08e04512392",
+    "supabase/auth-api/reviewed-identity.json": "b8c356907cebd53dfdf235c53143d053c2c8bdfdcf1057c12592b72d65882863",
+    "supabase/auth-api/settings.example.json": "2c084b67cfb146573b29e218f9359dd83a95a545163a95b234591aa50be20deb"
+  },
+  "hostedExecution": false,
+  "actualRunPacketCreated": false,
+  "generatedExecutionSqlRequiresSeparateHashApproval": true,
+  "supersedesBundleSha256": "103023cd64759813cb0cf4e69e3576711af19baa35d4758e342e9cbf054076d5",
+  "dashboardFindingsSha256": "a0be71ea0b0edcda01536e03ee7e469f771c4129e779e9b62a80dac0c94d0205"
+}

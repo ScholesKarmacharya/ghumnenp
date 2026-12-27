@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 
 // Inert synthetic values only. Valid UI responses are intercepted IN THE BROWSER.
 // The production server never receives a valid verification token in this suite.
@@ -74,9 +73,11 @@ test("explicit confirmation sends one POST and renders success without secrets",
   expect(messages.join("\n")).not.toContain(TOKEN);
   expect(await page.content()).not.toContain(TOKEN);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await mkdir("test-results/auth-browser/screenshots", { recursive: true });
+
   await page.screenshot({
-    path: "test-results/auth-browser/screenshots/confirmation-desktop.png",
+    path: test
+      .info()
+      .outputPath("auth-browser/screenshots/confirmation-desktop.png"),
     fullPage: true,
   });
   await page.getByRole("link", { name: "Continue exploring" }).click();
@@ -107,9 +108,11 @@ test("expired state is safe and fits mobile without horizontal overflow", async 
     ),
   ).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await mkdir("test-results/auth-browser/screenshots", { recursive: true });
+
   await page.screenshot({
-    path: "test-results/auth-browser/screenshots/confirmation-mobile.png",
+    path: test
+      .info()
+      .outputPath("auth-browser/screenshots/confirmation-mobile.png"),
     fullPage: true,
   });
 });

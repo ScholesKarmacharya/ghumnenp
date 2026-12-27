@@ -1,0 +1,1367 @@
+{
+  "auditOnly": true,
+  "date": "2026-11-03",
+  "phase": 1,
+  "phase1Gate": "FAIL",
+  "stopReason": "Existing /packages requires substantial non-Auth runtime inclusion; owner explicitly requires stopping in this case",
+  "compatibilityImplementationStarted": false,
+  "simulationCreated": false,
+  "officialCandidateCreated": false,
+  "phase2Started": false,
+  "phase3Started": false,
+  "base": "668304208b077589d931d9109b26d511db26b85e",
+  "sourceManifestSha256": "a68fc9161fe1447aee050d1348dc34ffbecda010e050597a8bd7730b1fbce7d2",
+  "analysisMethod": "Static import/export closure including type dependencies and import assets; no code execution/build; href destinations and stylesheet/layout prerequisites require separate review",
+  "analyses": [
+    {
+      "root": "src/app/(public)/packages/page.tsx",
+      "staticClosure": [
+        "src/app/(public)/packages/page.tsx",
+        "src/components/packages/search-page.tsx",
+        "src/features/packages/contracts.ts",
+        "src/features/packages/paths.ts",
+        "src/features/search/query.ts",
+        "src/features/home/planning.ts",
+        "src/features/search/filter-form.ts",
+        "src/components/ui/feedback.tsx",
+        "src/components/packages/search-controls.tsx",
+        "src/components/ui/input.tsx",
+        "src/lib/utils/cn.ts",
+        "src/components/ui/field.tsx",
+        "src/components/ui/select.tsx",
+        "src/components/packages/marketplace-navigation.tsx",
+        "src/features/search/comparison.ts",
+        "src/components/packages/comparison-draft.ts",
+        "src/components/packages/marketplace-paths.ts",
+        "src/components/packages/package-card.tsx",
+        "src/features/pricing/group-quote.ts",
+        "src/components/packages/comparison-controls.tsx",
+        "src/components/home/icon.tsx",
+        "src/components/packages/package-photo.tsx",
+        "src/features/search/applied-filters.ts",
+        "src/components/packages/applied-filter-chips.tsx",
+        "src/components/packages/marketplace-view.ts",
+        "src/features/search/service.ts",
+        "src/features/availability/check.ts",
+        "src/features/packages/repository.server.ts"
+      ],
+      "additionalChangedOrNewBeyondAuth": [
+        "src/app/(public)/packages/page.tsx",
+        "src/components/packages/search-page.tsx",
+        "src/features/packages/contracts.ts",
+        "src/features/packages/paths.ts",
+        "src/features/search/query.ts",
+        "src/features/home/planning.ts",
+        "src/features/search/filter-form.ts",
+        "src/components/packages/search-controls.tsx",
+        "src/components/packages/marketplace-navigation.tsx",
+        "src/features/search/comparison.ts",
+        "src/components/packages/comparison-draft.ts",
+        "src/components/packages/marketplace-paths.ts",
+        "src/components/packages/package-card.tsx",
+        "src/features/pricing/group-quote.ts",
+        "src/components/packages/comparison-controls.tsx",
+        "src/components/packages/package-photo.tsx",
+        "src/features/search/applied-filters.ts",
+        "src/components/packages/applied-filter-chips.tsx",
+        "src/components/packages/marketplace-view.ts",
+        "src/features/search/service.ts",
+        "src/features/availability/check.ts",
+        "src/features/packages/repository.server.ts"
+      ],
+      "additionalSourceLines": 3050
+    },
+    {
+      "root": "src/components/layout/site-navigation.tsx",
+      "staticClosure": [
+        "src/components/layout/site-navigation.tsx",
+        "src/components/home/home-enhancements.tsx",
+        "src/features/home/planning.ts",
+        "src/components/ui/button.tsx",
+        "src/components/ui/button-styles.ts",
+        "src/lib/utils/cn.ts",
+        "src/components/layout/navigation.ts"
+      ],
+      "additionalChangedOrNewBeyondAuth": [
+        "src/components/layout/site-navigation.tsx",
+        "src/components/home/home-enhancements.tsx",
+        "src/features/home/planning.ts",
+        "src/components/layout/navigation.ts"
+      ],
+      "additionalSourceLines": 700
+    },
+    {
+      "root": "src/app/(public)/page.tsx",
+      "staticClosure": [
+        "src/app/(public)/page.tsx",
+        "src/components/home/home-hero.tsx",
+        "src/features/home/content.ts",
+        "public/images/home/langtang-sunset.webp",
+        "public/images/home/mustang.webp",
+        "public/images/home/pokhara.webp",
+        "public/images/home/chitwan.webp",
+        "public/images/home/rara.webp",
+        "public/images/home/bandipur.webp",
+        "public/images/home/overland.webp",
+        "public/images/home/annapurna.webp",
+        "public/images/home/canoe.webp",
+        "public/images/home/camping.webp",
+        "public/images/home/heritage.webp",
+        "public/images/home/helicopter.webp",
+        "public/images/home/dolpo-guide.webp",
+        "public/images/home/monsoon-guide.webp",
+        "public/images/home/teahouse-guide.webp",
+        "public/images/home/permits-guide.webp",
+        "src/features/home/planning.ts",
+        "src/components/home/icon.tsx",
+        "src/components/home/destination-grid.tsx",
+        "src/features/search/query.ts",
+        "src/components/ui/feedback.tsx",
+        "src/components/home/section-heading.tsx",
+        "src/components/home/package-showcase.tsx",
+        "src/components/home/trip-finder.tsx",
+        "src/components/home/value-pillars.tsx",
+        "src/components/home/travel-stories.tsx",
+        "src/components/home/agency-section.tsx",
+        "src/components/home/home-enhancements.tsx"
+      ],
+      "additionalChangedOrNewBeyondAuth": [
+        "src/app/(public)/page.tsx",
+        "src/components/home/home-hero.tsx",
+        "src/features/home/content.ts",
+        "public/images/home/langtang-sunset.webp",
+        "src/features/home/planning.ts",
+        "src/components/home/destination-grid.tsx",
+        "src/features/search/query.ts",
+        "src/components/home/section-heading.tsx",
+        "src/components/home/package-showcase.tsx",
+        "src/components/home/trip-finder.tsx",
+        "src/components/home/travel-stories.tsx",
+        "src/components/home/agency-section.tsx",
+        "src/components/home/home-enhancements.tsx"
+      ],
+      "additionalSourceLines": 2019
+    }
+  ],
+  "missingImports": [],
+  "files": [
+    {
+      "path": "src/app/(public)/packages/page.tsx",
+      "currentSha256": "cb8bc1ca4cb4f1a6334b86ddef7591c29a48d8021c015ab7005c51a599562b09",
+      "bytes": 1100,
+      "sourceLines": 33,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/components/packages/search-page.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/marketplace-view.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/packages/repository.server.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "src/components/packages/search-page.tsx",
+      "currentSha256": "6fd7ff8059120908ee328f6cee32bb738b977829bc94f8c67164097528b7f9bf",
+      "bytes": 12432,
+      "sourceLines": 307,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/packages/paths.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/filter-form.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/components/ui/feedback.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/search-controls.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/package-card.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/comparison-controls.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/comparison.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/applied-filter-chips.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/applied-filters.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/marketplace-navigation.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/packages/contracts.ts",
+      "currentSha256": "0ed87411c520f8d93735af2bb52bee51f40376845735f057d758bf1f0601e452",
+      "bytes": 4606,
+      "sourceLines": 181,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": []
+    },
+    {
+      "path": "src/features/packages/paths.ts",
+      "currentSha256": "5b5c52189dddbcd1ccfb327d18617a75c539109d2610a280019823d06f1cbde9",
+      "bytes": 703,
+      "sourceLines": 19,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/search/query.ts",
+      "currentSha256": "5bd2e7035dd89992818508a8c410b8ce15e507ceb4640ab58b15fc90e5ab59db",
+      "bytes": 8643,
+      "sourceLines": 263,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "src/features/home/planning.ts",
+      "currentSha256": "c554c6d57a75624b50e5404fcf7ac42599571c501ec31b52026774c8357153c6",
+      "bytes": 6048,
+      "sourceLines": 201,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "fadf9af2cb595f6bb34a3b072f1f9333d953e8a7046b289bd20dcaf8c96fa90e",
+      "imports": []
+    },
+    {
+      "path": "src/features/search/filter-form.ts",
+      "currentSha256": "7111325eb36c2619e97f5f3d107bcc83a5ade2f6306df588af1bc0de722556d3",
+      "bytes": 3796,
+      "sourceLines": 124,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/ui/feedback.tsx",
+      "currentSha256": "f37331f50b5b27f2ae4ac30d0b1cb523324d41363f5b82d74a68f4353e865be6",
+      "bytes": 1254,
+      "sourceLines": 54,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "f37331f50b5b27f2ae4ac30d0b1cb523324d41363f5b82d74a68f4353e865be6",
+      "imports": []
+    },
+    {
+      "path": "src/components/packages/search-controls.tsx",
+      "currentSha256": "597a1a472632ea478ea24f4cec7a6e17af38608d312de4fd055d068a2f2e906b",
+      "bytes": 11215,
+      "sourceLines": 327,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/ui/select.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/filter-form.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/packages/paths.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/marketplace-navigation.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "currentSha256": "426181b3d00bbc7809c1cb5791047c817b666348a144d27627f3d0c6e72c6e01",
+      "bytes": 1047,
+      "sourceLines": 54,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "426181b3d00bbc7809c1cb5791047c817b666348a144d27627f3d0c6e72c6e01",
+      "imports": [
+        {
+          "path": "src/lib/utils/cn.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/ui/field.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/lib/utils/cn.ts",
+      "currentSha256": "5424ae91da0283645b2deec8945963cc470b5b877a98b5feed205cf59e413c26",
+      "bytes": 116,
+      "sourceLines": 4,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "5424ae91da0283645b2deec8945963cc470b5b877a98b5feed205cf59e413c26",
+      "imports": []
+    },
+    {
+      "path": "src/components/ui/field.tsx",
+      "currentSha256": "cd042ac69ea2098c101f7f6cbfcded251b374c5f095ce81b22bddbadbaeb7819",
+      "bytes": 1499,
+      "sourceLines": 60,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "cd042ac69ea2098c101f7f6cbfcded251b374c5f095ce81b22bddbadbaeb7819",
+      "imports": [
+        {
+          "path": "src/lib/utils/cn.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "currentSha256": "f1859828717b32802c00b423fe17463c44f9b425c9bdcff6986949d1114d85b7",
+      "bytes": 855,
+      "sourceLines": 41,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "f1859828717b32802c00b423fe17463c44f9b425c9bdcff6986949d1114d85b7",
+      "imports": [
+        {
+          "path": "src/lib/utils/cn.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/ui/field.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/packages/marketplace-navigation.tsx",
+      "currentSha256": "3f687f9b933cf902a5fb56344e031f459caf0964e3ab8168deeeffb57713eeb4",
+      "bytes": 13349,
+      "sourceLines": 456,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/filter-form.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/packages/paths.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/comparison.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/comparison-draft.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/marketplace-paths.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/search/comparison.ts",
+      "currentSha256": "d7de76c7a1ae9393ea4112a5316dbd33decccfd9bf4d367f06f2250db7cc59bc",
+      "bytes": 1276,
+      "sourceLines": 46,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "src/components/packages/comparison-draft.ts",
+      "currentSha256": "7e945989e9fbf14528b916df6baaa52111cf7f60f400a8f64284080a78574407",
+      "bytes": 1219,
+      "sourceLines": 37,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/search/filter-form.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "src/components/packages/marketplace-paths.ts",
+      "currentSha256": "ed5c6fa252f7bb6ed3e624ba1ab1f221ab0237dffda6a8cd872ace8c27c67980",
+      "bytes": 532,
+      "sourceLines": 17,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/paths.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/packages/package-card.tsx",
+      "currentSha256": "79d975be75c9e19246ac76ee9ab46f665a2437598c5418899c47ac800a798340",
+      "bytes": 4549,
+      "sourceLines": 113,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/components/packages/marketplace-navigation.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/packages/paths.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/pricing/group-quote.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/components/packages/comparison-controls.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/package-photo.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/applied-filters.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/pricing/group-quote.ts",
+      "currentSha256": "1b880fb127e9264ce4ab6e4e10bfe71c485f7f84adb4df65c9996d9abc957e8f",
+      "bytes": 4326,
+      "sourceLines": 124,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/packages/comparison-controls.tsx",
+      "currentSha256": "fe21f793714137db567f730ca0f3786f29888b46da959a943c85130c0a5fa3f7",
+      "bytes": 6243,
+      "sourceLines": 208,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/packages/paths.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/comparison.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/marketplace-navigation.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/home/icon.tsx",
+      "currentSha256": "405df35da472f9578c7cc0c63083797ed6693fe2590db91b787b188d238e65a1",
+      "bytes": 1448,
+      "sourceLines": 44,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "405df35da472f9578c7cc0c63083797ed6693fe2590db91b787b188d238e65a1",
+      "imports": []
+    },
+    {
+      "path": "src/components/packages/package-photo.tsx",
+      "currentSha256": "ea903174479a56df8261d0f9ec7845a4588ac92758a951eaf3950ffd9202949c",
+      "bytes": 2680,
+      "sourceLines": 81,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/search/applied-filters.ts",
+      "currentSha256": "d92b6b90ade4f6862ea50ad3daaf3a26ae4dfa3fef89d477108d49c13bd6f32c",
+      "bytes": 3482,
+      "sourceLines": 115,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/pricing/group-quote.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/packages/applied-filter-chips.tsx",
+      "currentSha256": "328a66c66a9e769590ee565185fab168cc58ae5d734b4c8fe8317857c1b5861a",
+      "bytes": 1545,
+      "sourceLines": 45,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/search/applied-filters.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/packages/paths.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/packages/marketplace-navigation.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/packages/marketplace-view.ts",
+      "currentSha256": "d366fe37d287451be5b7960ab70ba7d7c10e8e786f0f4dfc18ce3fb27b6190a8",
+      "bytes": 942,
+      "sourceLines": 23,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/search/service.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/search/service.ts",
+      "currentSha256": "be23f6fd489a4bd6facfd83b4efaf29b08ba89e36f13921aa45c75d47596bf10",
+      "bytes": 7875,
+      "sourceLines": 256,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/availability/check.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/pricing/group-quote.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/availability/check.ts",
+      "currentSha256": "3cbb047e86b3c2d69621c7fa73809cb87cbcf5819e047914779c497fd977694b",
+      "bytes": 1455,
+      "sourceLines": 50,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/pricing/group-quote.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/packages/repository.server.ts",
+      "currentSha256": "b801eb958e109872cbcd6a26cd9123ae78f15054207fa5ae25a6c003d27bcc08",
+      "bytes": 898,
+      "sourceLines": 24,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/packages/contracts.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "src/components/layout/site-navigation.tsx",
+      "currentSha256": "3a8ee41f803564bb0565ecc2a0598aa6bb32318b974651b73b0a2701f044cab4",
+      "bytes": 7318,
+      "sourceLines": 235,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "15a87cc0f0be090c20df2d823b047d0ffdb069e905fcc5854e688e19c6e00b79",
+      "imports": [
+        {
+          "path": "src/components/home/home-enhancements.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/lib/utils/cn.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/layout/navigation.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "src/components/home/home-enhancements.tsx",
+      "currentSha256": "3bfb30b855608fe69bdcda3f33b8a53aa1d09a6430ed797f5e20c6f70decfe9f",
+      "bytes": 9417,
+      "sourceLines": 251,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": [
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "currentSha256": "c9927c18d77dc710f571593b58e54f45110a97420e4be99496b763d295093e13",
+      "bytes": 893,
+      "sourceLines": 39,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "c9927c18d77dc710f571593b58e54f45110a97420e4be99496b763d295093e13",
+      "imports": [
+        {
+          "path": "src/components/ui/button-styles.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/ui/button-styles.ts",
+      "currentSha256": "c3e4e9aebaf0462180f2eaafd518534dc2cf6bd79154b9e20218964a4a72e47c",
+      "bytes": 806,
+      "sourceLines": 24,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "c3e4e9aebaf0462180f2eaafd518534dc2cf6bd79154b9e20218964a4a72e47c",
+      "imports": [
+        {
+          "path": "src/lib/utils/cn.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/layout/navigation.ts",
+      "currentSha256": "a9f5c1bbdeb27d2d8e5ec733a50cecffdf6b92a2df98b2ea6136b301dc13fac4",
+      "bytes": 534,
+      "sourceLines": 13,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "ca04ab2dcbd48dccee0461d030bf133a0411f3949d0353b85a36e4d9167b1cf5",
+      "imports": []
+    },
+    {
+      "path": "src/app/(public)/page.tsx",
+      "currentSha256": "f949091a3d2f9e840a9325c6a8cbf11ccc523a666744b2b4fe23e99beb2be19e",
+      "bytes": 1771,
+      "sourceLines": 47,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "de4fdc5225c0629ee25bd8bf75798389cec652f7e9418f2292eb09b9487eee40",
+      "imports": [
+        {
+          "path": "src/components/home/home-hero.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/destination-grid.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/package-showcase.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/trip-finder.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/value-pillars.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/travel-stories.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/agency-section.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/home-enhancements.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/home/content.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/home/home-hero.tsx",
+      "currentSha256": "43ecdd011d0bbae8e21fc496ce68fd38a22ce82d920917ddcd65737210afb71c",
+      "bytes": 5879,
+      "sourceLines": 147,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "11251dc0c334875b4671144b05716c5d183fc2977ff3c3d5c648593d888bd2c0",
+      "imports": [
+        {
+          "path": "src/features/home/content.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/features/home/content.ts",
+      "currentSha256": "6c8e2fb17d61bea1231373a36ac66e12be1035f4838a77b780b91d008caeb175",
+      "bytes": 7702,
+      "sourceLines": 216,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "a27adaac0a5e73a550c7d17c4ecd4f2fb2e2ffb9dcf6869374b04b8725558517",
+      "imports": [
+        {
+          "path": "public/images/home/langtang-sunset.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/mustang.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/pokhara.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/chitwan.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/rara.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/bandipur.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/overland.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/annapurna.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/canoe.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/camping.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/heritage.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/helicopter.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/dolpo-guide.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/monsoon-guide.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/teahouse-guide.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "public/images/home/permits-guide.webp",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "path": "public/images/home/langtang-sunset.webp",
+      "currentSha256": "e7a168eba3dca199f765fc6111448f890cc743486f295464b89926a8c800c937",
+      "bytes": 514618,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "absent",
+      "baseSha256": null,
+      "imports": []
+    },
+    {
+      "path": "public/images/home/mustang.webp",
+      "currentSha256": "980a59409a1b7381e92691060a9b166049f5d1b629a94941d1aca675ad48a970",
+      "bytes": 47816,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "980a59409a1b7381e92691060a9b166049f5d1b629a94941d1aca675ad48a970",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/pokhara.webp",
+      "currentSha256": "59eafe26644d6bf2d7837c2c3eedc1c568bda3aefe9413348f90edac8f5b6e0d",
+      "bytes": 22248,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "59eafe26644d6bf2d7837c2c3eedc1c568bda3aefe9413348f90edac8f5b6e0d",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/chitwan.webp",
+      "currentSha256": "ccaec9fefe94157468fa075b28bb137364cc0d160657015228fc06a79f84b7cf",
+      "bytes": 28684,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "ccaec9fefe94157468fa075b28bb137364cc0d160657015228fc06a79f84b7cf",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/rara.webp",
+      "currentSha256": "c8b844c43bd370711727c145b0ce3f2523877aedba9f1892a353368395b089d1",
+      "bytes": 36628,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "c8b844c43bd370711727c145b0ce3f2523877aedba9f1892a353368395b089d1",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/bandipur.webp",
+      "currentSha256": "3392b4797c2c834581857230a3d0b76760098d3bac99fbcd64860ac81c99a5dc",
+      "bytes": 52686,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "3392b4797c2c834581857230a3d0b76760098d3bac99fbcd64860ac81c99a5dc",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/overland.webp",
+      "currentSha256": "b34217f0ced803b3d7b881396479ccd3f75d27e1a71353de793856301ed4641a",
+      "bytes": 47650,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "b34217f0ced803b3d7b881396479ccd3f75d27e1a71353de793856301ed4641a",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/annapurna.webp",
+      "currentSha256": "4ac2f8bf2c219993bb75d7913a5e5e8a9019416065f617e37214be443c61d604",
+      "bytes": 33600,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "4ac2f8bf2c219993bb75d7913a5e5e8a9019416065f617e37214be443c61d604",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/canoe.webp",
+      "currentSha256": "1d29306b2169057b0b5b2f43e622d6888bd423ba884b72e4d77c2ec074fc1463",
+      "bytes": 26456,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "1d29306b2169057b0b5b2f43e622d6888bd423ba884b72e4d77c2ec074fc1463",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/camping.webp",
+      "currentSha256": "515ccf3d6593ecc9ffd01a8d05b31b4f4379662c05cde4ff44271365b77b6ee5",
+      "bytes": 29322,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "515ccf3d6593ecc9ffd01a8d05b31b4f4379662c05cde4ff44271365b77b6ee5",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/heritage.webp",
+      "currentSha256": "387dac8e5526c1768303f314ec2054104c8041146a6e993693a88a4ad8b59c78",
+      "bytes": 49386,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "387dac8e5526c1768303f314ec2054104c8041146a6e993693a88a4ad8b59c78",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/helicopter.webp",
+      "currentSha256": "90e6a42ae5ddf94cefe2c925fb782f3b93e5c6accd9cef5f8e2bc5207248409e",
+      "bytes": 41370,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "90e6a42ae5ddf94cefe2c925fb782f3b93e5c6accd9cef5f8e2bc5207248409e",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/dolpo-guide.webp",
+      "currentSha256": "f260ebab082c50de27088d530f1ad473f478c6ca9906e362a4ab3a9dbc6225fd",
+      "bytes": 49082,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "f260ebab082c50de27088d530f1ad473f478c6ca9906e362a4ab3a9dbc6225fd",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/monsoon-guide.webp",
+      "currentSha256": "09b52093392aa52bf0cef344b8ced362933c5b465fe0913ea5aea6bd3e1310ce",
+      "bytes": 25052,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "09b52093392aa52bf0cef344b8ced362933c5b465fe0913ea5aea6bd3e1310ce",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/teahouse-guide.webp",
+      "currentSha256": "f7544608e49b641c99afc7d09b107768f785a6d0849fcd7743ac43bdc622ebb6",
+      "bytes": 30288,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "f7544608e49b641c99afc7d09b107768f785a6d0849fcd7743ac43bdc622ebb6",
+      "imports": []
+    },
+    {
+      "path": "public/images/home/permits-guide.webp",
+      "currentSha256": "8f2ad4b0c43156fc4fc3b331ba27d66d76fd7d122d741f5118a7ad99ed816a9f",
+      "bytes": 26982,
+      "sourceLines": null,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "8f2ad4b0c43156fc4fc3b331ba27d66d76fd7d122d741f5118a7ad99ed816a9f",
+      "imports": []
+    },
+    {
+      "path": "src/components/home/destination-grid.tsx",
+      "currentSha256": "042245aafe8e7d2ffec064309cd2d9be4585c08e426dbeb1de0d2148ca8d8066",
+      "bytes": 4940,
+      "sourceLines": 115,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "12f3f0497c84c86890e9c663547a8dbccf29e5a8f9aa48d379e0213a63e1bad3",
+      "imports": [
+        {
+          "path": "src/features/home/content.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/ui/feedback.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/section-heading.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/home/section-heading.tsx",
+      "currentSha256": "e6a542d2d11ca9d345cc3681d4e3f8c372f7af04304888117c6ff5ef150dcf78",
+      "bytes": 700,
+      "sourceLines": 30,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "ed0a1173d5c5192aac49eba95b4fd21496c21f7744d094cc8b70b9dff5d27501",
+      "imports": []
+    },
+    {
+      "path": "src/components/home/package-showcase.tsx",
+      "currentSha256": "3bb2cfe515f9c594cbf80834bb2ff82f98bccbd07e9f1565435a5c148ce529e4",
+      "bytes": 7816,
+      "sourceLines": 207,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "75654f65fb08860e1dc40be3419844c8ec202557cc8e514dd3f593dda4468029",
+      "imports": [
+        {
+          "path": "src/features/home/content.ts",
+          "typeOnly": true
+        },
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/ui/feedback.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/section-heading.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/home/trip-finder.tsx",
+      "currentSha256": "31fcbb1cf71c5dea386a06545d762d50645462df6c71fe68d811b1537764d07f",
+      "bytes": 10798,
+      "sourceLines": 311,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "f4fbcf6dd38ced7010a738ca960b63dca10d78c32d5c4795a6b8a3f06561c606",
+      "imports": [
+        {
+          "path": "src/features/home/planning.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/section-heading.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/features/search/query.ts",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/home/value-pillars.tsx",
+      "currentSha256": "c46c2c2a7ea5ac34c38289c611b3ecfaca3e7460c773f728c4f317e09e57e10e",
+      "bytes": 2491,
+      "sourceLines": 76,
+      "inAuthCore": false,
+      "baseStatus": "same-text",
+      "baseSha256": "c46c2c2a7ea5ac34c38289c611b3ecfaca3e7460c773f728c4f317e09e57e10e",
+      "imports": [
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/section-heading.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/home/travel-stories.tsx",
+      "currentSha256": "97005a66ab114bccc65ee830bf52a935743669ea8d52a7b2ff12ebdc66c26b37",
+      "bytes": 4489,
+      "sourceLines": 110,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "8a174bd91a825643f8856961956dcccb8d9bb4a79437fa9191f0deaf6e39268e",
+      "imports": [
+        {
+          "path": "src/features/home/content.ts",
+          "typeOnly": false
+        },
+        {
+          "path": "src/components/home/section-heading.tsx",
+          "typeOnly": false
+        }
+      ]
+    },
+    {
+      "path": "src/components/home/agency-section.tsx",
+      "currentSha256": "f186938bb0fca100bf31191fd82a6fa062c024b30c5da5d99b6672f922054530",
+      "bytes": 4777,
+      "sourceLines": 121,
+      "inAuthCore": false,
+      "baseStatus": "changed",
+      "baseSha256": "21459ef02cd2b216111d7c9eef88f57ecceee934be86c49add214f4a818478a9",
+      "imports": [
+        {
+          "path": "src/components/home/icon.tsx",
+          "typeOnly": false
+        }
+      ]
+    }
+  ],
+  "sevenPathDecisions": [
+    {
+      "path": "src/components/layout/navigation.ts",
+      "requirement": "required for neutral Account entry",
+      "status": "BLOCKED",
+      "decision": "Do not copy current list or base-only patch without resolving the public foundation and planner focus contract"
+    },
+    {
+      "path": "src/components/layout/site-navigation.tsx",
+      "requirement": "required for existing accessible navigation and touch-focus behavior",
+      "status": "BLOCKED",
+      "decision": "Current layout handoff depends on HomeEnhancements, planning and current mounted/focusable planner DOM; preserve existing working source"
+    },
+    {
+      "path": "src/app/(public)/packages/page.tsx",
+      "requirement": "required by unchanged Auth return allowlist/default confirmation",
+      "status": "BLOCKED-SUBSTANTIAL-MARKETPLACE",
+      "decision": "Current unmodified route brings 22 changed/new non-Auth files and approximately 3050 source lines; no standalone existing unavailable route exists. Stop per owner instruction"
+    },
+    {
+      "path": "playwright.config.ts",
+      "requirement": "required for safe inherited test configuration",
+      "status": "DEFERRED-AFTER-STOP",
+      "decision": "A base-only output guard is technically narrow; no test configuration modified after runtime scope gate failed"
+    },
+    {
+      "path": "playwright.auth-release.config.ts",
+      "requirement": "required for candidate-specific validation",
+      "status": "DEFERRED-AFTER-STOP",
+      "decision": "Not created; future explicit isolated source root, per-run output guard and owned lifecycle required"
+    },
+    {
+      "path": "scripts/test-auth-release.mjs",
+      "requirement": "required for manifest-only source testing",
+      "status": "DEFERRED-AFTER-STOP",
+      "decision": "Not created; must reject root/frozen/linked/unknown paths and no broad-tree fallback"
+    },
+    {
+      "path": ".vercelignore",
+      "requirement": "required before any upload; not itself permission to upload",
+      "status": "POLICY-DOCUMENTED-FILE-DEFERRED",
+      "decision": "Exclusion requirements documented in compatibility report; file unchanged and no upload/package was created"
+    }
+  ]
+}

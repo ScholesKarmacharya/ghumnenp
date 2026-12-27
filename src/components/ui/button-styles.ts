@@ -17,7 +17,7 @@ export function buttonStyles(
   className?: string,
 ) {
   return cn(
-    "inline-flex min-h-control min-w-control items-center justify-center gap-2 rounded-control border px-5 py-2.5 text-body font-semibold text-center transition-[color,background-color,border-color,box-shadow] duration-150 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none",
+    "inline-flex min-h-control min-w-control max-w-full flex-wrap items-center justify-center gap-2 rounded-control border px-5 py-2.5 text-body font-semibold text-center [overflow-wrap:anywhere] transition-[color,background-color,border-color,box-shadow] duration-150 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none",
     variants[variant],
     className,
   );

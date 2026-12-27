@@ -188,10 +188,14 @@ export async function searchPackages(
     });
     // Stable organic order never reads plan price, tier or placement information.
     visible.sort((a, b) => {
-      if (search.sort === "price") {
+      if (search.sort === "price" || search.sort === "price-desc") {
+        // Unknown totals always follow complete quotes in either direction.
+        if (a.quote.complete !== b.quote.complete)
+          return a.quote.complete ? -1 : 1;
         const ap = a.quote.complete ? a.quote.totalMinor : Infinity,
           bp = b.quote.complete ? b.quote.totalMinor : Infinity;
-        if (ap !== bp) return ap < bp ? -1 : 1;
+        if (ap !== bp)
+          return (ap < bp ? -1 : 1) * (search.sort === "price-desc" ? -1 : 1);
       }
       if (search.sort === "duration" && a.days !== b.days)
         return a.days - b.days;

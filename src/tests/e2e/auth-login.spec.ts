@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 
 // Inert credentials only. Successful/credential Auth outcomes never reach the
 // server: browser interception supplies them. The isolated Next server also
@@ -379,12 +378,16 @@ for (const width of [320, 375, 768, 1440])
     await page.keyboard.press("Tab");
     await expect(password(page)).toBeFocused();
     await page.evaluate(() => window.scrollTo(0, 0));
-    await mkdir("test-results/auth-turn4a/screenshots", { recursive: true });
+
     await page.screenshot({
-      path: `test-results/auth-turn4a/screenshots/login-${width}.png`,
+      path: test
+        .info()
+        .outputPath(`auth-turn4a/screenshots/login-${width}.png`),
       fullPage: true,
     });
     await page.screenshot({
-      path: `test-results/auth-turn4a/screenshots/login-${width}-viewport.png`,
+      path: test
+        .info()
+        .outputPath(`auth-turn4a/screenshots/login-${width}-viewport.png`),
     });
   });

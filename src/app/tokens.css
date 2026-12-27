@@ -26,19 +26,17 @@
   --color-terracotta: #c26a43;
   --color-ivory: #f6f2e9;
   --color-charcoal: #26342f;
+  /* One consistent page background (ivory). Inset and muted surfaces are
+     slightly deeper tints of the same ivory, never a different hue. */
   --color-home-inset: color-mix(
     in srgb,
-    var(--color-sand) 14%,
+    var(--color-sand) 8%,
     var(--color-ivory)
   );
 
   --color-background: var(--color-ivory);
   --color-surface: #ffffff;
-  --color-surface-muted: color-mix(
-    in srgb,
-    var(--color-sand) 38%,
-    var(--color-ivory)
-  );
+  --color-surface-muted: var(--color-home-inset);
   --color-foreground: var(--color-charcoal);
   --color-muted: #4c5b54;
   --color-border: #c9b995;
@@ -47,6 +45,9 @@
   --color-primary-hover: #102d29;
   --color-on-primary: #ffffff;
   --color-accent: var(--color-terracotta);
+  --color-scarlet: #d81f26;
+  --color-scarlet-dark: #8a1f1f;
+  --color-burgundy: #38090f;
   --color-focus: var(--color-forest);
   --color-success: #1a674b;
   --color-success-surface: #e9f5ed;

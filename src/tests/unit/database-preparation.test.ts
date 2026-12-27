@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse } from "@libpg-query/parser";
 import {
   checkDevTarget,
   guardedTestCopy,
@@ -78,6 +79,7 @@ describe("offline Supabase development target guard", () => {
   it.each([
     "SUPABASE_WORKDIR",
     "SUPABASE_PROJECT_REF",
+    "SUPABASE_PROJECT_ID",
     "DATABASE_URL",
     "PGHOST",
     "PGOPTIONS",
@@ -98,6 +100,42 @@ describe("offline Supabase development target guard", () => {
 });
 
 describe("database preparation preservation", () => {
+  it("uses plan fixture codes accepted by the actual schema constraint", async () => {
+    const constraint = read(
+      "supabase/migrations/202610200002_agencies_subscriptions.sql",
+    ).match(/code text not null unique check \(code ~ '([^']+)'\)/)?.[1];
+    expect(constraint).toBeDefined();
+    const pattern = new RegExp(constraint!);
+    let inspected = 0;
+    function inspect(value: unknown) {
+      if (!value || typeof value !== "object") return;
+      if (Array.isArray(value)) return value.forEach(inspect);
+      const node = value as Record<string, unknown>;
+      if (node.FuncCall) {
+        const call = node.FuncCall as {
+          funcname: { String: { sval: string } }[];
+          args?: { A_Const?: { sval?: { sval: string } } }[];
+        };
+        if (call.funcname.at(-1)?.String.sval === "admin_create_plan_version") {
+          const code = call.args?.[0]?.A_Const?.sval?.sval;
+          expect(
+            code,
+            "Successful fixture setup needs a literal plan code",
+          ).toBeTypeOf("string");
+          expect(code).toMatch(pattern);
+          inspected++;
+        }
+      }
+      Object.values(node).forEach(inspect);
+    }
+    for (const file of readdirSync("supabase/tests").filter((file) =>
+      file.endsWith(".sql"),
+    )) {
+      inspect(await parse(read(`supabase/tests/${file}`)));
+    }
+    expect(inspected).toBeGreaterThan(0);
+  });
+
   it("retains the nine migration files and original 81-assertion suite", () => {
     expect(
       readdirSync("supabase/migrations").filter((file) =>

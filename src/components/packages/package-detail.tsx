@@ -1,4 +1,7 @@
+import { T } from "@/components/discovery/locale";
 import type { PublicPackage } from "@/features/packages/contracts";
+import Link from "next/link";
+import { ShareTools } from "@/components/discovery/share-tools";
 import { detailHref, searchBase } from "@/features/packages/paths";
 import {
   packageSearchHref,
@@ -82,6 +85,23 @@ export function PackageDetail({
         >
           ← Back to your search
         </MarketplaceLink>
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap gap-2 text-sm text-muted"
+        >
+          <Link href="/" className="underline">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <MarketplaceLink
+            href={packageSearchHref(linkSearch, {}, searchBase(demo))}
+            className="underline"
+          >
+            Packages
+          </MarketplaceLink>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{content.title}</span>
+        </nav>
         <header className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
           <div className="min-w-0 space-y-4 [overflow-wrap:anywhere]">
             <p className="text-sm font-semibold tracking-wider text-muted uppercase">
@@ -96,9 +116,12 @@ export function PackageDetail({
             </h1>
             <p className="text-sm text-muted">
               Agency:{" "}
-              <span className="font-semibold text-primary">
+              <Link
+                href={`${demo ? "/ui-preview/agencies" : "/agencies"}/${item.agency.slug}`}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
                 {content.agency}
-              </span>
+              </Link>
             </p>
             <SaveTripAction
               variant="labeled"
@@ -125,7 +148,7 @@ export function PackageDetail({
             className="min-w-0 space-y-3 rounded-card border border-border bg-surface p-4 text-sm leading-relaxed text-muted shadow-card [overflow-wrap:anywhere] sm:p-5"
           >
             <p className="text-sm font-semibold text-primary">
-              Your trip preferences
+              <T>{"Your trip preferences"}</T>
             </p>
             <p className="flex items-start gap-2">
               <Icon name="people" className="mt-0.5 size-4 shrink-0" />
@@ -161,6 +184,13 @@ export function PackageDetail({
           <DetailComparisonControls id={item.id} title={content.title} />
         )}
         <DetailGallery key={item.id} media={item.media} />
+        {demo ? (
+          <p className="text-sm text-muted">
+            Public sharing is unavailable for these synthetic design fixtures.
+          </p>
+        ) : (
+          <ShareTools path={detailHref(item, linkSearch, false)} />
+        )}
         <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-10 lg:gap-y-8">
           <section
             aria-labelledby="package-overview-title"
@@ -187,7 +217,7 @@ export function PackageDetail({
                   id="package-itinerary-title"
                   className="font-display text-3xl text-primary"
                 >
-                  Day by day
+                  <T>{"Day by day"}</T>
                 </h2>
                 <p className="text-sm text-muted">
                   {item.days} days / {item.nights} nights
@@ -242,6 +272,30 @@ export function PackageDetail({
               ))}
             </div>
             <section
+              aria-labelledby="package-practical-title"
+              className="rounded-card border border-border bg-surface p-5"
+            >
+              <h2
+                id="package-practical-title"
+                className="font-display text-2xl text-primary"
+              >
+                <T>{"Practical details"}</T>
+              </h2>
+              <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+                {["Accommodation", "Transportation", "Meals", "Tour guide"].map(
+                  (label) => (
+                    <div key={label}>
+                      <dt className="font-semibold text-primary">{label}</dt>
+                      <dd className="mt-1 leading-relaxed text-muted">
+                        Not separately specified. Review the supplied inclusions
+                        and exclusions; ask the agency before arranging travel.
+                      </dd>
+                    </div>
+                  ),
+                )}
+              </dl>
+            </section>
+            <section
               aria-labelledby="package-conditions-title"
               className="space-y-3 border-t border-border pt-6 [overflow-wrap:anywhere]"
             >
@@ -249,7 +303,7 @@ export function PackageDetail({
                 id="package-conditions-title"
                 className="font-display text-2xl text-primary"
               >
-                Important conditions
+                <T>{"Important conditions"}</T>
               </h2>
               <p className="whitespace-pre-line text-sm leading-relaxed text-muted">
                 {content.cancellationTerms}

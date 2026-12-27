@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { LocaleDocument } from "@/components/discovery/locale";
+import { MobileDock } from "@/components/layout/mobile-dock";
+import { CANONICAL_ORIGIN } from "@/features/discovery/sharing";
 import localFont from "next/font/local";
 
 import "./globals.css";
@@ -9,6 +12,13 @@ const jakarta = localFont({
   variable: "--font-jakarta",
   display: "swap",
   weight: "300 800",
+});
+const nepali = localFont({
+  src: "./fonts/noto-sans-devanagari.ttf",
+  variable: "--font-nepali",
+  display: "swap",
+  weight: "100 900",
+  preload: false,
 });
 const editorial = localFont({
   src: [
@@ -27,15 +37,7 @@ const editorial = localFont({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-let metadataBase: URL | undefined;
-if (siteUrl) {
-  try {
-    metadataBase = new URL(siteUrl);
-  } catch {
-    metadataBase = undefined;
-  }
-}
+const metadataBase = new URL(CANONICAL_ORIGIN);
 
 const title = "Ghumne — Discover Nepal. Plan your trip.";
 const description =
@@ -72,8 +74,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${editorial.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${editorial.variable} ${nepali.variable}`}
+    >
+      <body>
+        <LocaleDocument />
+        {children}
+        <Suspense fallback={null}>
+          <MobileDock />
+        </Suspense>
+      </body>
     </html>
   );
 }

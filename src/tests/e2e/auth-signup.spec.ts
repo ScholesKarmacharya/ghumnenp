@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 
 const EMAIL = "traveler@example.invalid",
   PASSWORD = "  INERT_signup_123  ";
@@ -115,9 +114,11 @@ test("valid registration sends one private POST, clears credentials and focuses 
     await page.evaluate(() => [localStorage.length, sessionStorage.length]),
   ).toEqual([0, 0]);
   await expect(page).toHaveURL("http://localhost:3126/signup");
-  await mkdir("test-results/auth-turn4b/screenshots", { recursive: true });
+
   await page.screenshot({
-    path: "test-results/auth-turn4b/screenshots/signup-check-email.png",
+    path: test
+      .info()
+      .outputPath("auth-turn4b/screenshots/signup-check-email.png"),
     fullPage: true,
   });
 });
@@ -352,9 +353,11 @@ for (const width of [320, 375, 768, 1440])
     await page.goto("/signup");
     await expect(submit(page)).toBeEnabled();
     await page.evaluate(() => document.fonts.ready);
-    await mkdir("test-results/auth-turn4b/screenshots", { recursive: true });
+
     await page.screenshot({
-      path: `test-results/auth-turn4b/screenshots/signup-${width}.png`,
+      path: test
+        .info()
+        .outputPath(`auth-turn4b/screenshots/signup-${width}.png`),
       fullPage: true,
     });
   });

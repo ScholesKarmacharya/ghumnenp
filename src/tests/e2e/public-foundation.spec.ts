@@ -1,3 +1,8 @@
+import {
+  installFocusDiagnostic,
+  recordFocusDiagnostic,
+} from "./helpers/focus-diagnostic";
+import { openDiscoverShortcuts } from "./helpers/discover-navigation";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -96,7 +101,7 @@ for (const width of widths) {
       }
       if (width < 1024) {
         await page
-          .getByRole("button", { name: "Open navigation", exact: true })
+          .getByRole("button", { name: "Open navigation menu", exact: true })
           .tap();
         const menu = page.getByRole("navigation", {
           name: "Mobile",
@@ -109,7 +114,10 @@ for (const width of widths) {
         await page.keyboard.press("Escape");
         await expect(menu).toBeHidden();
         await expect(
-          page.getByRole("button", { name: "Open navigation", exact: true }),
+          page.getByRole("button", {
+            name: "Open navigation menu",
+            exact: true,
+          }),
         ).toBeFocused();
       }
     }
@@ -135,7 +143,8 @@ for (const width of [375, 1024, 1440])
     ]) {
       await page.goto(route!);
       if (width < 1024)
-        await page.getByRole("button", { name: "Open navigation" }).tap();
+        await page.getByRole("button", { name: "Open navigation menu" }).tap();
+      if (width >= 1024) await openDiscoverShortcuts(page);
       const nav = page.getByRole("navigation", {
         name: width < 1024 ? "Mobile" : "Primary",
         exact: true,
@@ -158,7 +167,7 @@ test("short mobile menu scrolls to every link and preserves Escape focus", async
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";
   });
-  await page.getByRole("button", { name: "Open navigation" }).tap();
+  await page.getByRole("button", { name: "Open navigation menu" }).tap();
   const menu = page.getByRole("navigation", { name: "Mobile", exact: true });
   const account = menu.getByRole("link", { name: "Account", exact: true });
   await account.focus();
@@ -167,7 +176,7 @@ test("short mobile menu scrolls to every link and preserves Escape focus", async
   expect(position!.y + position!.height).toBeLessThanOrEqual(390);
   await page.keyboard.press("Escape");
   await expect(
-    page.getByRole("button", { name: "Open navigation" }),
+    page.getByRole("button", { name: "Open navigation menu" }),
   ).toBeFocused();
 });
 
@@ -190,6 +199,15 @@ test("footer destinations and anchors resolve without inventing support channels
       "/login",
       "/forgot-password",
       "/faq",
+      "/destinations",
+      "/destinations/mustang",
+      "/agencies",
+      "/inquiry",
+      "/saved",
+      "/discover",
+      "/passport",
+      "/challenge",
+      "/together",
     ]).toContain(target.pathname);
     if (target.hash) expect(await page.locator(target.hash).count()).toBe(1);
   }
@@ -199,3 +217,6 @@ test("footer destinations and anchors resolve without inventing support channels
     ),
   ).toBe(false);
 });
+
+test.beforeEach(async ({ page }) => installFocusDiagnostic(page));
+test.afterEach(async ({ page }, info) => recordFocusDiagnostic(page, info));

@@ -1,14 +1,14 @@
 # Ghumne hosted development workflow
 
-Updated 2026-10-20. **Supabase Cloud only. No Docker, WSL, Linux, local stack, deployment or billing. No migrations or pgTAP assertions have executed.** Current authorization covers local preparation and read-only verification. Stop before the first hosted migration.
+Updated 2026-10-21. **Supabase Cloud only. No Docker, WSL, Linux, local stack, deployment or billing. No migrations or pgTAP assertions have executed.** Current authorization covers local preparation and read-only verification. Stop before the first hosted migration. Start with the [SQL Editor walkthrough and data/disposability gates](supabase/CLOUD_TEST_PLAN.md#read-only-sql-editor-walkthrough--next-action); this project is not yet classified disposable.
 
 ## Target and evidence
 
-The owner confirms the existing dedicated Ghumne project is the development target. Its reference is `enyfguwoqhcprqeuhain`; the configured URL is `https://enyfguwoqhcprqeuhain.supabase.co`. The keyed, redirect-disabled Auth settings check succeeded again on 2026-10-20, without printing credentials or response contents. No other project was contacted.
+The owner reconfirms the existing dedicated Ghumne project is intended for development. Its reference is `enyfguwoqhcprqeuhain`; the configured URL is `https://enyfguwoqhcprqeuhain.supabase.co`. The keyed, redirect-disabled Auth settings check succeeded again on 2026-10-21, without printing credentials or response contents. Its existing records remain unknown. No other project was contacted.
 
 The ignored `supabase/dev-target.local.json` pins this reference with the local label `ghumne-development`. That label is a convention, not proof of the dashboard name. No browser session or Management API credential was available to independently inspect the organization, database version, schema emptiness or migration history. Verify these in the [exact Ghumne dashboard](https://supabase.com/dashboard/project/enyfguwoqhcprqeuhain) before approval. Do not open other projects.
 
-The app connection is **not a CLI link**. No CLI link exists here. Supabase CLI was not found on PATH, in project dependencies/bin, or in inspected Chocolatey/Scoop locations. Native psql/pg_prove were not found. No tools were installed. Docker is not a prerequisite for this workflow.
+The app connection is **not a CLI link**. No CLI link exists here. Supabase CLI was absent from PATH/project dependencies and inspected Chocolatey/Scoop locations. During the current review, official **CLI 2.121.0** was installed only in ignored `test-results/ghumne-cloud-cli`; `--version`, global help and push help were verified. Application dependencies/lockfile are unchanged. No login/link/database command ran. Native psql/pg_prove remain unavailable. Docker is not a prerequisite.
 
 ## Reviewed bundle
 
@@ -16,9 +16,9 @@ All nine originals remain in their original 001–009 order; see [migration list
 
 Draft 001 already permits 2,000-character audit reasons. Drafts 002/004 now limit the **complete stored** approval/review reason to 2,000 characters including spaces, matching audit/verification notes, while rejecting blank reasons. There is no truncation. The existing classification repair in 006 and verification audit-reference repair in 007 are preserved.
 
-There are **206 prepared pgTAP assertions**: 81 original, unchanged, plus 125 boundary/security assertions. Discounts remain reviewed V1 group tiers; no coupon, percentage, stacking or payment model was added. Original suite LF-normalized SHA-256: `90d178d90e90a2404239864f6f555adaa08027eaecee7304eb4c975ba516c09a`.
+There are **210 prepared pgTAP assertions**: 81 original, unchanged, plus 129 boundary/security assertions. The current review adds four subscription stored-reason/atomicity probes and bounds the complete subscription reason to its intended narrower 1,000 characters. Discounts remain reviewed V1 group tiers; no coupon, percentage, stacking or payment model was added. Original suite LF-normalized SHA-256: `90d178d90e90a2404239864f6f555adaa08027eaecee7304eb4c975ba516c09a`.
 
-The CLI configuration file does not start a stack or push hosted configuration. Seeding is disabled; linking does not configure hosted Auth or exposed schemas. CLI configuration acceptance remains pending installation.
+The CLI configuration file does not start a stack or push hosted configuration. Seeding is disabled; linking does not configure hosted Auth or exposed schemas. CLI configuration acceptance remains pending actual approved connection commands; the isolated 2.121.0 installation/version is verified.
 
 ## 1. Offline preparation — completed
 
@@ -36,26 +36,27 @@ The preparer copies **only 202610200001_identity.sql**, CLI configuration and th
 
 Ordinary `db push --linked` applies **all pending migrations** in its workdir. This isolated one-file workdir makes approval of 001 precise while preserving all nine originals.
 
-## 2. Native Windows CLI and link — pending
+## 2. Native Windows CLI validated; login/link still pending
 
 Prepared commands only. The [official CLI installation](https://supabase.com/docs/guides/local-development/cli/getting-started) supports a project dependency; no database server or container runtime is required for login/link/push.
 
 ```powershell
-npm.cmd install --save-dev --save-exact supabase
+npm.cmd install --prefix test-results/ghumne-cloud-cli --no-save --package-lock=false --ignore-scripts supabase@2.121.0
 if ($LASTEXITCODE -ne 0) { throw 'CLI installation failed.' }
-npx.cmd --no-install supabase --version
+$ghumneCli = 'C:\Users\Acer\Desktop\CODE\GhumneAd\test-results\ghumne-cloud-cli\node_modules\supabase\dist\supabase.js'
+& node $ghumneCli --version
 if ($LASTEXITCODE -ne 0) { throw 'CLI unavailable.' }
 ```
 
-Record the resolved version, inspect package/lockfile changes and command help. Do not start a local stack or use reset, local diff/dump or the CLI test runner.
+The isolated installation/version/help commands above have run successfully; repeat only if the ignored tooling directory is cleared. Do not start a local stack or use reset, local diff/dump or the CLI test runner. Version 2.121.0 supports explicit `--project-ref` on push/history and `--skip-vault`; both are included below. The target guard now rejects the newer `SUPABASE_PROJECT_ID` override as well as other implicit targets.
 
 ```powershell
 $ghumneFirstWorkdir = 'C:\Users\Acer\Desktop\CODE\GhumneAd\test-results\ghumne-first-migration'
 npm.cmd run db:first:check -- --check-planned
 if ($LASTEXITCODE -ne 0) { throw 'Unreviewed target/snapshot.' }
-npx.cmd --no-install supabase --profile ghumne-development --workdir $ghumneFirstWorkdir login
+& node $ghumneCli --profile ghumne-development --workdir $ghumneFirstWorkdir login
 if ($LASTEXITCODE -ne 0) { throw 'Login failed.' }
-npx.cmd --no-install supabase --profile ghumne-development --workdir $ghumneFirstWorkdir link --project-ref enyfguwoqhcprqeuhain
+& node $ghumneCli --profile ghumne-development --workdir $ghumneFirstWorkdir link --project-ref enyfguwoqhcprqeuhain
 if ($LASTEXITCODE -ne 0) { throw 'Ghumne link failed.' }
 npm.cmd run db:first:check -- --check-linked
 if ($LASTEXITCODE -ne 0) { throw 'CLI link differs from reviewed target.' }
@@ -67,14 +68,16 @@ If a link exists, inspect it with the linked check; do not unlink/replace it aut
 
 ## 3. Hosted preflight and one-file plan — pending
 
-In that exact dashboard, verify name, organization, reference and development purpose. Review hosted API exposed schemas: **private must remain unexposed**. Run [hosted-read-only.sql](supabase/preflight/hosted-read-only.sql) in its SQL Editor. These catalog queries use a read-only transaction and rollback. Expect PostgreSQL 17+, Supabase Auth/API roles, a trusted migration owner, no private schema and no pre-existing application relations in public/private. Review extension availability; an existing btree_gist must be in extensions. Do not relocate extensions or modify conflicts automatically. A database named postgres does not prove project identity.
+In that exact dashboard, verify name, organization, reference and development purpose. Review hosted API exposed schemas: **private must remain unexposed**. Run [hosted-read-only.sql](supabase/preflight/hosted-read-only.sql) in its SQL Editor. These bounded catalog queries inspect relations/RLS, policies, table/column grants, function owners/ACL/search paths, defaults and extensions inside a read-only transaction and rollback. Expect PostgreSQL 17+, Supabase Auth/API roles, a trusted migration owner, no private schema and no pre-existing application relations in public/private. If history exists, separately run [hosted-history-read-only.sql](supabase/preflight/hosted-history-read-only.sql) for version/name rows; if absent, record that result without creating history. Review extension availability; an existing btree_gist must be in extensions. Do not relocate extensions or modify conflicts automatically. A database named postgres does not prove project identity. A null API-schema session setting is not evidence of hosted schema exposure.
+
+**Approval boundary for CLI planning connections:** `--dry-run` does not apply migrations, but this release's linked connection resolver can mint a temporary database login role. No CLI history/dry-run command will run before explicit permission for that potential hosted write (or a privately configured password-based connection verified to avoid it). The [pinned push side-effect specification](https://github.com/supabase/cli/blob/v2.121.0/apps/cli/src/commands/db/push/SIDE_EFFECTS.md) documents this behavior. The catalog SQL above is the approved read-only route now. First obtain narrowly scoped permission for CLI planning if a temporary role is needed, inspect the actual one-file plan, then obtain migration-001 approval; planning permission never applies SQL migrations.
 
 ```powershell
 npm.cmd run db:first:check -- --check-linked
 if ($LASTEXITCODE -ne 0) { throw 'Wrong/changed Ghumne target.' }
-npx.cmd --no-install supabase --profile ghumne-development --workdir $ghumneFirstWorkdir migration list --linked
+& node $ghumneCli --profile ghumne-development --workdir $ghumneFirstWorkdir migration list --linked --project-ref enyfguwoqhcprqeuhain
 if ($LASTEXITCODE -ne 0) { throw 'History inspection failed.' }
-npx.cmd --no-install supabase --profile ghumne-development --workdir $ghumneFirstWorkdir db push --linked --dry-run
+& node $ghumneCli --profile ghumne-development --workdir $ghumneFirstWorkdir db push --linked --project-ref enyfguwoqhcprqeuhain --dry-run --skip-vault
 if ($LASTEXITCODE -ne 0) { throw 'First-file plan failed.' }
 ```
 
@@ -88,26 +91,28 @@ Prepared migration 001 SHA-256: `d144d34a2dc6187384bfbd52cb280e10480a6b92de2b27e
 
 Suggested approval **after the preflight passes**:
 
-> I approve applying only 202610200001_identity.sql, matching the reviewed SHA-256 manifest, to Ghumne development project enyfguwoqhcprqeuhain. Do not apply 002–009, run fixture tests, deploy, activate billing or access any other project. Stop after 001 and report its result.
+> I approve applying only 202610200001_identity.sql, matching the reviewed SHA-256 manifest, and its standard migration-history initialization/entry to Ghumne development project enyfguwoqhcprqeuhain. Do not apply 002–009, run fixture tests, deploy, activate billing or access any other project. Stop after 001 and report its result.
 
 **Not executed. Only after that approval**, recheck the snapshot/link and the same one-file dry run, then:
 
 ```powershell
 npm.cmd run db:first:check -- --check-linked
 if ($LASTEXITCODE -ne 0) { throw 'Approval snapshot/target changed.' }
-npx.cmd --no-install supabase --profile ghumne-development --workdir $ghumneFirstWorkdir db push --linked
+& node $ghumneCli --profile ghumne-development --workdir $ghumneFirstWorkdir db push --linked --project-ref enyfguwoqhcprqeuhain --skip-vault
 if ($LASTEXITCODE -ne 0) { throw 'Stop and inspect the transaction/history.' }
-npx.cmd --no-install supabase --profile ghumne-development --workdir $ghumneFirstWorkdir migration list --linked
+& node $ghumneCli --profile ghumne-development --workdir $ghumneFirstWorkdir migration list --linked --project-ref enyfguwoqhcprqeuhain
 if ($LASTEXITCODE -ne 0) { throw 'Could not verify history.' }
 ```
 
 Confirm history records only 001, inspect its objects/policies/owners, record the actual result and stop. **The full pgTAP suites require all nine migrations and cannot run against 001 alone.** No further migration or fixture test is implicitly authorized.
 
-A later separately reviewed approval may link the original full checkout to the **same reference**, inspect history (001 already applied), dry-run and apply the remaining eight. Never use reset, automatic history repair, role/seed inclusion or --include-all. Failure in a later file leaves an earlier committed prefix; inspect it and prepare a forward repair. Do not replay the whole bundle or drop schemas.
+A later separately reviewed approval may link the original full checkout to the **same reference**, inspect history (001 already applied), dry-run and apply the remaining eight. Exact commands are in [the complete cloud test plan](supabase/CLOUD_TEST_PLAN.md). Never use reset, automatic history repair, role/seed inclusion or --include-all. Failure in a later file leaves an earlier committed prefix; inspect it and prepare a forward repair. Do not replay the whole bundle or drop schemas.
 
 ## 5. Hosted pgTAP without Docker — execution requires future approval
 
-After all nine migrations are explicitly approved/applied and synthetic test writes are separately approved, prepare fresh copies:
+After all nine migrations are explicitly approved/applied, the exact target is independently inspected and owner-approved as disposable with no important records, and synthetic test writes are separately approved, prepare fresh copies. Do not run these suites on an important-data database, even with rollback; see the [fixture impact and isolation gate](supabase/CLOUD_TEST_PLAN.md#hosted-pgtap-plan). If the existing target is unsuitable, a separately approved empty hosted validation environment is required; no new project/branch or cost is automatically authorized.
+
+The 0002 fixture's invalid hyphenated plan code was corrected locally to `synthetic_boundary_pilot` on 2026-10-21. No migration changed. All 210 assertions remain unexecuted. Prepare fresh copies:
 
 ```powershell
 # Main checkout unlinked: use --planned. If linked to this project: use --linked.
@@ -115,9 +120,9 @@ npm.cmd run db:tests:prepare -- --planned
 if ($LASTEXITCODE -ne 0) { throw 'Test preparation failed.' }
 ```
 
-Preparation is local and can run now. Copies in `supabase/.temp/ghumne-tests` make fixture opt-in transaction-local, bound statement/lock waits, replace no_plan() with fixed 81/125-assertion plans, and use **finish(true)** to turn failed assertions/incomplete plans into SQL errors. A completion marker follows rollback. Source suites remain untouched. See [pgTAP finish semantics](https://pgtap.org/documentation.html).
+Preparation is local and has run again. Copies in `supabase/.temp/ghumne-tests` make fixture opt-in transaction-local, bound statement/lock waits, replace no_plan() with fixed 81/129-assertion plans, and use **finish(true)** to turn failed assertions/incomplete plans into SQL errors. A completion marker follows rollback. Source suites remain guarded. See [pgTAP finish semantics](https://pgtap.org/documentation.html).
 
-**No-install route: hosted SQL Editor.** Open only the exact Ghumne project, inspect pgTAP schema/version and finish(boolean) availability, and execute one **entire generated file** at a time as the trusted test operator. Do not select individual statements. Tests enable pgTAP in extensions if needed inside their rolled-back transaction, together with synthetic Auth/agency/package fixtures; no persistent extension enablement is required by these scripts. Require the final 81/125 completion marker and no prior error. An unavailable finish(boolean) is a blocker; do not weaken failure checking. Record actual output. Close/roll back an interrupted session. Never promote fixture identities to real administrators.
+**No-install route: hosted SQL Editor.** Open only the exact Ghumne project, inspect pgTAP schema/version and finish(boolean) availability, and execute one **entire generated file** at a time as the trusted test operator. Do not select individual statements. Tests enable pgTAP in extensions if needed inside their rolled-back transaction, together with synthetic Auth/agency/package fixtures; no persistent extension enablement is required by these scripts. Require the final 81/129 completion marker and no prior error. An unavailable finish(boolean) is a blocker; do not weaken failure checking. Record actual output. Close/roll back an interrupted session. Never promote fixture identities to real administrators.
 
 **Repeatable route: native Windows psql client.** Optional Windows PostgreSQL client tools require no Linux, server or Perl runner. Obtain host, root certificate and user only from this project's Connect panel. Use a direct connection where available or the **session pooler**, with user postgres.enyfguwoqhcprqeuhain. Avoid the transaction pooler because tests switch roles and use transaction/session state. Validate TLS; prompt for the password. See [Supabase psql/SSL instructions](https://supabase.com/docs/guides/database/psql).
 
@@ -130,7 +135,7 @@ psql -X -W --set=ON_ERROR_STOP=1 --no-align --tuples-only --quiet --dbname $ghum
 if ($LASTEXITCODE -ne 0) { throw 'Boundary SQL/pgTAP failed.' }
 ```
 
-Revalidate allowlist/link and actual host/user before execution. Require complete plans, 206 passing assertion lines, no not-ok/bailout/SQL errors, both rollback markers and zero exit status. ON_ERROR_STOP combined with generated finish(true) makes failed assertions fatal; plain psql success against the original finish() suites is insufficient. See [psql error handling](https://www.postgresql.org/docs/current/app-psql.html).
+Revalidate allowlist/link and actual host/user before execution. Require complete plans, 210 passing assertion lines, no not-ok/bailout/SQL errors, both rollback markers and zero exit status. ON_ERROR_STOP combined with generated finish(true) makes failed assertions fatal; plain psql success against the original finish() suites is insufficient. See [psql error handling](https://www.postgresql.org/docs/current/app-psql.html).
 
 **Do not use supabase test db --linked**: it still invokes containerized pg_prove, as the [CLI test reference](https://supabase.com/docs/reference/cli/supabase-test-db) explains. Both alternatives execute inside the hosted database without Docker/WSL/Linux.
 
@@ -140,4 +145,4 @@ Revalidate allowlist/link and actual host/user before execution. Require complet
 
 The migration files contain no second-project connection, remote database URL, FDW/dblink/network call, schema reset or billing action. Their effects stay in the PostgreSQL database selected by the connection; SQL cannot recognize a wrong project by itself. Pinned reference, isolated workdir, linked guards and reviewed history/plan keep that selection explicit. No other project, including Mount Kailash, was accessed.
 
-**Stop: local preparation complete; 0/9 migrations executed; 206 pgTAP assertions not run.** CLI installation/link, independent dashboard/catalog/history checks and the one-file dry run remain pending before approval.
+**Stop: local preparation complete; 0/9 migrations executed; 210 pgTAP assertions not run.** Isolated CLI 2.121.0/version/help are verified; login/link, independent dashboard/catalog/history checks and the explicitly authorized one-file dry run remain pending. The owner is connecting the dashboard browser; no browser session was available at the latest check.

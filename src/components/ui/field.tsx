@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { T } from "@/components/discovery/locale";
 
 import { cn } from "@/lib/utils/cn";
 
@@ -26,12 +27,12 @@ export function FieldFeedback({ id, hint, error }: Omit<FieldProps, "label">) {
     <>
       {hint && (
         <p id={`${id}-hint`} className="text-caption text-muted">
-          {hint}
+          <T>{hint}</T>
         </p>
       )}
       {error && (
         <p id={`${id}-error`} role="alert" className="text-caption text-danger">
-          {error}
+          <T>{error}</T>
         </p>
       )}
     </>
@@ -49,7 +50,7 @@ export function Field({
   return (
     <div className="min-w-0 space-y-2">
       <label htmlFor={id} className="block font-medium">
-        {label}
+        <T>{label}</T>
         {required && <span aria-hidden="true"> *</span>}
       </label>
       {children}

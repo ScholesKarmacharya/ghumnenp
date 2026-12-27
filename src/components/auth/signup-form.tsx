@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/discovery/locale";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -311,7 +312,7 @@ export function SignupForm({
       <div className="space-y-3 border-t border-border pt-5 text-sm leading-relaxed text-muted">
         <p>Already have an account?</p>
         <ButtonLink href="/login" variant="secondary" prefetch={false}>
-          Sign in
+          <T>{"Sign in"}</T>
         </ButtonLink>
       </div>
     </div>

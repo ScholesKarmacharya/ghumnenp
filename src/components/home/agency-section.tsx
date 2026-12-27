@@ -1,3 +1,6 @@
+import Image from "next/image";
+
+import dolpoGuide from "../../../public/images/home/dolpo-guide.webp";
 import { Icon } from "./icon";
 
 export function AgencySection() {
@@ -5,8 +8,18 @@ export function AgencySection() {
     <section
       id="for-agencies"
       aria-labelledby="agencies-title"
-      className="relative overflow-hidden bg-[linear-gradient(120deg,var(--color-primary-hover),var(--color-primary)_55%,var(--color-primary-hover))] py-16 text-white sm:py-24"
+      className="relative overflow-hidden bg-burgundy py-16 text-white sm:py-24"
     >
+      <div className="absolute inset-0" aria-hidden="true">
+        <Image
+          src={dolpoGuide}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(43,8,12,0.92)_0%,rgba(43,8,12,0.78)_52%,rgba(20,12,10,0.55)_100%)]" />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-5"
@@ -34,7 +47,7 @@ export function AgencySection() {
           </p>
           <h2
             id="agencies-title"
-            className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-semibold tracking-tight"
+            className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-medium tracking-wide uppercase"
           >
             Take your travel business further.
           </h2>
@@ -61,7 +74,7 @@ export function AgencySection() {
             <a
               href="#agency-process"
               aria-describedby="partner-status"
-              className="home-action bg-white text-primary hover:bg-sand"
+              className="home-action bg-scarlet text-white hover:bg-scarlet-dark"
             >
               How agency publishing will work
               <Icon name="arrow" />

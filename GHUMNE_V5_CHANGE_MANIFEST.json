@@ -1,0 +1,191 @@
+{
+  "scope": "Ghumne V5 local-first features (Surprise Me, Travel Journal, Trip Split, Travel Alerts, Ghumne Wrapped)",
+  "generatedAt": "2026-12-22",
+  "gitHeadAtGeneration": "c7fba74bd44f713c1feea56fadba329aca63d18f",
+  "commitPushDeploy": "none performed",
+  "files": [
+    {
+      "path": "GHUMNE_V5_IMPLEMENTATION_PLAN.md",
+      "sha256": "4d62361dd5441587ff0baff6a8077602d799772bba17e08f3d8081a97c904ee2"
+    },
+    {
+      "path": "GHUMNE_V5_UI_UX_REVIEW.md",
+      "sha256": "a9684c1a2d12561c048001e59d9d93c986393100f2413fc12fdfb97048d00918"
+    },
+    {
+      "path": "GHUMNE_V5_QA_REPORT.md",
+      "sha256": "c9a8e41596975416d7dabb19c38c26233c6bf5464391ad878dd733bee9520d72"
+    },
+    {
+      "path": "GHUMNE_V5_BACKEND_INTEGRATION_REQUIREMENTS.md",
+      "sha256": "2f2311da51d97fd366242caf6faa66d954ada5541eb0a406fefab579618e02da"
+    },
+    {
+      "path": "src/features/v5/split.ts",
+      "sha256": "3d5fef14e310946f79ed656efb3b9c5414f0454d9847685595d3c1f82bfb41ec"
+    },
+    {
+      "path": "src/features/v5/surprise.ts",
+      "sha256": "582c48071349ca2cd12b61a2c0a41288c867f948262ae8c75ca4027c6a7de492"
+    },
+    {
+      "path": "src/features/v5/notifications.ts",
+      "sha256": "7ec8b0e4e895112810f01cfaa835d9ea362e2973949a5f519e10c0fe651a380b"
+    },
+    {
+      "path": "src/features/v5/journal.ts",
+      "sha256": "7db3b82f44af466811c46122aedfbbcbb25e448ca7d2b332ab9844016d84158e"
+    },
+    {
+      "path": "src/features/v5/recap.ts",
+      "sha256": "d2614b2abf50c739c7b07fc262a992c06daefa90a51039e5f86e2a1b708cbeb4"
+    },
+    {
+      "path": "src/components/v5/surprise-me.tsx",
+      "sha256": "6afa2717c0a7f4ce324201b9d8d395ee20b4edf9a67e2fa858ca6236dcb3c954"
+    },
+    {
+      "path": "src/components/v5/travel-journal.tsx",
+      "sha256": "6588604b3f2ce44c7a698ec0386486956c571d2a90ac41692a2d5ceaaea6cc44"
+    },
+    {
+      "path": "src/components/v5/trip-split.tsx",
+      "sha256": "717526614d62845c836bd9fd23a99c84f7e338fbd75c8db18d634a078df39e00"
+    },
+    {
+      "path": "src/components/v5/notifications-center.tsx",
+      "sha256": "e6ca5be044d22efe32d75c180512107c74da722ecd773abde767e94a9856171d"
+    },
+    {
+      "path": "src/components/v5/use-notifications.ts",
+      "sha256": "53cff66b3414f0b6d643e81c79f16c71637f58e43bb5320e0b0f934abd310eaf"
+    },
+    {
+      "path": "src/components/v5/notification-bell.tsx",
+      "sha256": "c9293035d3ef96718bf54ffb97d93684159662b331f0571c59052fa2427f0ccf"
+    },
+    {
+      "path": "src/components/v5/wrapped-viewer.tsx",
+      "sha256": "c3a4b315dea7f32b62cdb2766c7574ff685a6ba19d6e8a79b2f6e2893148176a"
+    },
+    {
+      "path": "src/app/(public)/discover/surprise-me/page.tsx",
+      "sha256": "c155fcb6549600b13d0b9b1616c92a08679ec380c1c302ef6c95b0381a39ded1"
+    },
+    {
+      "path": "src/app/(public)/passport/journal/page.tsx",
+      "sha256": "bf382ffc194110d15a17a3e8678e4a30590722c67ca74407ef66e786387bfb52"
+    },
+    {
+      "path": "src/app/(public)/passport/wrapped/page.tsx",
+      "sha256": "ea5eade8a826b144b1f3f9e273b8f18b9cd883ae4b7a1d56bb14ab9ac2825742"
+    },
+    {
+      "path": "src/app/(auth)/account/notifications/page.tsx",
+      "sha256": "ea2249a4e13bc67d6129a05b3525327da5ad210a011b04bc12a612f326f6b157"
+    },
+    {
+      "path": "src/components/layout/site-header.tsx",
+      "sha256": "2d854c5c6f678ab139884c9d94a57458bad9e9bf3cdfa367dd0cb4efca3ab978"
+    },
+    {
+      "path": "src/components/home/icon.tsx",
+      "sha256": "9b427a7717dfedbd67dfa99a559d6286f7a0d777bfad88672b89897121f0ffbd"
+    },
+    {
+      "path": "src/components/experiences/together-workspace.tsx",
+      "sha256": "5e61a7235759689530ec85df47896478006e9ecf5aad26561c7a1a30a2417d4c"
+    },
+    {
+      "path": "src/components/experiences/passport-personal-ui.tsx",
+      "sha256": "eb7ef67bfdfd94d88110f60421fe4e9d768952e43cd8894b59e49ed4b86df8cf"
+    },
+    {
+      "path": "src/components/experiences/entry-cards.tsx",
+      "sha256": "8aa2cdb521b2a792298e590d18538e2d7a7a6e8ccb346a9dd67eb88b7a424595"
+    },
+    {
+      "path": "src/tests/unit/v5-logic.test.ts",
+      "sha256": "96463485514644489bd4f0d7cf4fa760da7c4f3d9aa483fb48db6e858a4049a3"
+    },
+    {
+      "path": "src/tests/e2e/v5-features.spec.ts",
+      "sha256": "ffc75452441b9abe727920de228bbcf69510d736e1e6e81f7bbccb5e5df12225"
+    },
+    {
+      "path": "PROGRESS.md",
+      "sha256": "ddbe9da775a30f303164a6fe752cf5662e0efed965708595606dec8932e90bf6"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "sha256": "184dc1bbba3ecf5953eb3fc401ccb60f0a94533719c5d3280dea3f1fdb95bb64"
+    },
+    {
+      "path": "DESIGN_SYSTEM.md",
+      "sha256": "af83d414e6faf1f6a439b2c6b3c8845f26fb5ba8041af17d933f3fcf05b025fc"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "test-results/ghune-v5/surprise-desktop.png",
+      "sha256": "162c19a283f8ef97088a26a8c11e73470e0b99e14787b64c98d663f5f0b2a7f6"
+    },
+    {
+      "path": "test-results/ghune-v5/surprise-reveal-desktop.png",
+      "sha256": "5ec7d76a0071b04191b3526e729f9bc5c5ee6b69e7efff119e2df4b817f8828b"
+    },
+    {
+      "path": "test-results/ghune-v5/surprise-mobile.png",
+      "sha256": "a3be8e06dc2dd4b5a8e5d85fa266395d9d25671d7b19b4723d777fbe02a12f82"
+    },
+    {
+      "path": "test-results/ghune-v5/journal-desktop.png",
+      "sha256": "6ab6092972c4d3f44778853ae65e6e863d0de1ea49008fde584aa886f7cbf5ad"
+    },
+    {
+      "path": "test-results/ghune-v5/journal-editor-desktop.png",
+      "sha256": "4cd53464a904a7e1336bb28f44e2fb8ddc2e039668a025dabdf18ffab7803d62"
+    },
+    {
+      "path": "test-results/ghune-v5/journal-mobile.png",
+      "sha256": "1e0665241f3bf8c5d3c1adee921e510f57841cf0d36eafc9e00f6cf75f86ffb2"
+    },
+    {
+      "path": "test-results/ghune-v5/split-desktop.png",
+      "sha256": "e12a700c28bd72930c3254865f85fbb2e82cd3efb0624b9beac3d2919c66ab56"
+    },
+    {
+      "path": "test-results/ghune-v5/split-mobile.png",
+      "sha256": "49f6ddceee8187e10b52706671954d7f17206e29ecb62907d44747bb100af705"
+    },
+    {
+      "path": "test-results/ghune-v5/alerts-desktop.png",
+      "sha256": "f28a528d879c97e9904e4cf03040ab38b3c5bb5dbe86de3491822b9ea9b3f227"
+    },
+    {
+      "path": "test-results/ghune-v5/alerts-mobile.png",
+      "sha256": "43eb22f89e5081055176c36f6e4a7a71c3e44f843f6cd15ca96fa19b8463a2c5"
+    },
+    {
+      "path": "test-results/ghune-v5/wrapped-desktop.png",
+      "sha256": "78e716726d1d2aa307050bef7f0ecb0d9f347acc0ce5e9c61ba4518b4a892c1c"
+    },
+    {
+      "path": "test-results/ghune-v5/wrapped-mobile.png",
+      "sha256": "95b1c807b59c35725f8717ce14e94d7c1977710125e8764fcb79974ce262dd61"
+    }
+  ],
+  "tests": {
+    "unit": "1276+ passed (see GHUMNE_V5_QA_REPORT.md for parallel-load flakiness note)",
+    "browserSmoke": "src/tests/e2e/v5-features.spec.ts — 4 passed",
+    "gates": [
+      "lint",
+      "typecheck",
+      "production build"
+    ]
+  },
+  "limitations": [
+    "All V5 data is device-local; no hosted sync, payments, push/email.",
+    "Development fixture notifications are labelled; no fake live prices."
+  ]
+}

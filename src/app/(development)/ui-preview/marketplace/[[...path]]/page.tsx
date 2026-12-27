@@ -84,14 +84,16 @@ export default async function MarketplacePreview({
   return (
     <>
       <SiteHeader />
-      <div
+      <aside
+        aria-label="Development demonstration"
         className="border-y border-warning bg-warning-surface px-5 py-4 text-center text-sm font-semibold text-warning"
-        role="note"
       >
-        Development demonstration only · synthetic agencies, prices and
-        availability · fixed test date 20 October 2026 · no live offers,
-        bookings or inquiries
-      </div>
+        <p role="note">
+          Development demonstration only · synthetic agencies, prices and
+          availability · fixed test date 20 October 2026 · no live offers,
+          bookings or inquiries
+        </p>
+      </aside>
       {content}
       <SiteFooter />
     </>

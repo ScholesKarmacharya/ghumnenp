@@ -9,6 +9,7 @@ export default async function setup(config) {
     throw new Error("Offline deployment test runner required");
   const workspace = resolve(fileURLToPath(new URL("..", import.meta.url)));
   const output = config.projects[0]?.outputDir;
+  const development = process.env.GHUMNE_V3_DEVELOPMENT === "1";
   if (!output) throw new Error("Scoped browser output required");
   const env = Object.fromEntries(
     Object.entries(process.env).filter(([name]) =>
@@ -27,7 +28,8 @@ export default async function setup(config) {
     ).href,
     env: {
       ...env,
-      NODE_ENV: "production",
+      NODE_ENV: development ? "development" : "production",
+      GHUMNE_V3_DEVELOPMENT: development ? "1" : "0",
       NEXT_TELEMETRY_DISABLED: "1",
       GHUMNE_DEPLOYMENT_VERIFICATION: "1",
       GHUMNE_OFFLINE_AUTH_TEST: "1",

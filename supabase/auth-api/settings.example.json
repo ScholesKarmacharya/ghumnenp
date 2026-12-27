@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "authHooks": "none",
+    "authHooksConfirmedOn": "2026-10-22",
+    "emailDelivery": null,
+    "recipientRestrictionsReviewed": null,
+    "captcha": "disabled",
+    "controlledInbox": null,
+    "confirmationRedirect": null,
+    "confirmationRedirectApproved": null,
+    "emailConfirmationRequired": true,
+    "cleanupScopeApproved": false,
+    "retainedEffectsAccepted": false
+  },
+  "addresses": { "T1": null, "T2": null, "G1": null, "G2": null, "A": null }
+}

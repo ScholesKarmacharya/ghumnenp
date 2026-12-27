@@ -1,6 +1,6 @@
 # Vercel build dependency repair
 
-19 December 2026. **Local source/build verification PASS.** This is the pre-publication source report; final commit/push/deployment metadata is recorded in the separate local publication receipt and delivery report. Real hosted Auth/RLS/email behavior remains unverified.
+19 December 2026. **Build repair committed, pushed and successfully deployed according to Vercel GitHub status.** Real hosted Auth/RLS/email behavior remains unverified. This local delivery report adds publication outcomes to the committed pre-publication report; it is not a further code commit.
 
 ## Cause and scope
 
@@ -70,7 +70,7 @@ Validation ran in an isolated Git checkout based on c7fba74, not the dirty origi
 
 The browser suite uses mocks/intercepted local application responses for Auth success cases; it is not real Supabase integration. Unit assertions exercise actual handlers with provider mocks. Production tests confirm unavailable package/search/comparison states and 404 development fixtures; no mock inventory is represented as a real offer. No existing assertion was weakened to pass.
 
-## Exact proposed changed paths
+## Exact committed changed paths
 
 - `.vercelignore`
 - `package.json`
@@ -172,7 +172,7 @@ The browser suite uses mocks/intercepted local application responses for Auth su
 - Offline npm ci stopped on an uncached tarball. Public-registry npm ci then installed 417 packages successfully from the unchanged committed lockfile. npm reported the existing ESLint deprecation and two unapproved optional install scripts; no package upgrade or install-script approval was made.
 - The first default Turbopack build failed because the generic offline verifier denied PostCSS worker loopback IPC. A task-only preload now permits only the generated `.next/build/` worker and its exact parent-supplied 127.0.0.1 port; external network remains denied. Failed output was moved into the unique task evidence directory without overwriting historical files. The successful build uses the unchanged default `next build`, not a bundler fallback.
 - The first browser startup failed before assertions because Playwright FullConfig stores outputDir on its project. The new setup now uses that explicit project output, validates its presence and normalizes the exact source root. No application code or assertion was changed for this correction.
-- The existing CLI identity cannot access the specified Vercel team. GitHub public commit-status metadata independently confirms the original failed Vercel deployment `dpl_FU7LvbKjbEH4VBAcvR3dJAWU1ZTv`. New deployment status will be checked using GitHub after the authorized push.
+- The existing CLI identity cannot access the specified Vercel team. GitHub public commit-status metadata independently confirms the original failed Vercel deployment `dpl_FU7LvbKjbEH4VBAcvR3dJAWU1ZTv` and the successful new deployment recorded below.
 - A successful local build does not verify hosted Supabase/Auth/RLS/email, image rights or Production environment-value provenance. Optional metadataBase remains unset in the test build and produces the existing social-image-origin warning.
 
 ## Safety and reproduction
@@ -181,8 +181,19 @@ Run from an independent checkout with Node 24 and npm 11.16.0: `npm ci`, `npm ru
 
 The local validation used the explicitly inert publishable key convention, no private .env files and no hosted HTTP. Mock browser success responses are UI evidence, not real Supabase integration. Production retains hard-disabled inventory, inquiry submission and unreviewed signup/recovery/account operation gates.
 
-## Publication gate
+## Actual publication and preservation
 
-The approved commit message is `fix: resolve Vercel build errors and missing runtime dependencies`. Verify the final staged tree and protected release hashes, commit in the isolated checkout, confirm it is clean, then repeat clean-install/build verification from the committed source before the normal non-force `HEAD:refs/heads/main` push. Recheck the remote base first; never overwrite an advanced main branch. No remote preview-branch update, settings change, CLI deployment, promotion or rollback is part of this procedure.
+- Commit: [`fc646c20bb8c64cad17ecde28f97b340c280e091`](https://github.com/ScholesKarmacharya/ghumnenp/commit/fc646c20bb8c64cad17ecde28f97b340c280e091).
+- Message: `fix: resolve Vercel build errors and missing runtime dependencies`.
+- Normal non-force `HEAD:refs/heads/main` push succeeded; a separate ls-remote confirmed the exact SHA on GitHub main.
+- Both the precommit and postcommit clean installs/builds passed. The second npm ci installed 417 packages from the committed lockfile using the populated offline cache, followed by a fresh default Turbopack production build with no old .next output.
+- Vercel automatically triggered deployment `AUPPXycXySiM579aQfyZ68A1XgFP`. GitHub Vercel context reports **success /Deployment has completed**, checked at `2026-12-19T07:13:13.3038478Z`.
+- [Vercel deployment](https://vercel.com/beastkarma2060-4797s-projects/ghumnenp/AUPPXycXySiM579aQfyZ68A1XgFP). Direct CLI/team access and private build logs were unavailable; success is independently verified through GitHub commit-status metadata. Canonical-domain alias assignment was not independently inspected.
+- The exact 94 committed paths and bytes match the tested allowlist; the retained isolated checkout is Git-clean.
+- Original dirty checkout source, status and index were unchanged before adding this local delivery report. The original frozen release remains clean at `ad0eaced8b15e5edeb2ab175b98b283f93252da5`; both sealed packets, original manifests and archive hashes match their protected baseline.
+- Worktree: `test-results/auth-turn4hb2-vercel-build-fix-73043e0f-6ee6-4291-9898-13c8e1ab72dd/site`. Local-only verification artifacts and receipts remain under the unique task roots; prior evidence was not deleted. Previously lost ignored artifacts from earlier tasks remain unrecovered.
+- Only GitHub main was pushed. `frontend/design-preview` remains at `c7fba74`; its older failed deployment was not replaced. Original local branches were left untouched rather than switching the dirty checkout.
 
-Final Git SHA and GitHub/Vercel status cannot be embedded prospectively in their own immutable commit. They belong in the separately retained publication receipt and final delivery report. No successful deployment is inferred merely from a successful push. The existing frozen commit and both sealed packets/archive must remain unchanged. Nothing in this build repair authorizes Supabase, database, SMTP or real Auth operations.
+## Remaining limitations
+
+No remaining module-resolution/build blocker was found for the repaired main source. The optional metadataBase warning, existing dependency-maintenance notices, image-rights work and real hosted Auth/API/RLS/email verification remain separate. The unchanged preview branch would need this fix before a new Preview build can use it. No Supabase request, real account/email/password operation, SQL migration, SMTP setting, Vercel setting, manual deployment, promotion, rollback or force push was performed. Mock-only evidence is not hosted security validation.

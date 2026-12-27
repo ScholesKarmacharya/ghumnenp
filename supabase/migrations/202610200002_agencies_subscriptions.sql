@@ -105,7 +105,8 @@ create table public.agency_subscriptions (
   ends_at timestamptz not null,
   active_period tstzrange generated always as (tstzrange(starts_at,ends_at,'[)')) stored,
   assigned_by uuid not null references public.profiles(id) on delete restrict,
-  reason text not null check (char_length(btrim(reason)) between 1 and 1000),
+  -- Keep the narrower subscription limit on the entire stored text, not just its trimmed content.
+  reason text not null check (char_length(btrim(reason))>=1 and char_length(reason)<=1000),
   request_id uuid not null unique,
   created_at timestamptz not null default now(),
   check (isfinite(starts_at) and isfinite(ends_at) and starts_at<ends_at),

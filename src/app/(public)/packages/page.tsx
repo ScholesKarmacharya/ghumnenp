@@ -5,6 +5,7 @@ import { readMarketplaceView } from "@/components/packages/marketplace-view";
 import { publicPackageRepository } from "@/features/packages/repository.server";
 import type { SearchInput } from "@/features/home/planning";
 export const metadata: Metadata = {
+  alternates: { canonical: "/packages" },
   title: "Explore Nepal travel packages",
   description:
     "Explore Nepal travel packages by destination, dates, group size and total budget. Agency offers will appear when the marketplace is ready.",

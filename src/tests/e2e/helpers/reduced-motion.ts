@@ -19,6 +19,14 @@ export async function expectReducedMotionSettled(
     const check = async () => {
       let idleFrames = 0;
       while (idleFrames < 2) {
+        // Sample AFTER the frame. Returning a new, unchecked sample after the
+        // final frame races transitions created by that frame's rendering work.
+        await Promise.race([
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => resolve()),
+          ),
+          expired,
+        ]);
         const active = document
           .getAnimations()
           .filter(
@@ -42,27 +50,15 @@ export async function expectReducedMotionSettled(
             );
         }
         idleFrames = active.length ? 0 : idleFrames + 1;
+        if (idleFrames === 2) return { running: active.length };
         await Promise.race([
           Promise.all(
             active.map((animation) => animation.finished.catch(() => {})),
           ),
           expired,
         ]);
-        await Promise.race([
-          new Promise<void>((resolve) =>
-            requestAnimationFrame(() => resolve()),
-          ),
-          expired,
-        ]);
       }
-      return {
-        running: document
-          .getAnimations()
-          .filter(
-            (animation) =>
-              animation.pending || animation.playState === "running",
-          ).length,
-      };
+      throw new Error("Reduced motion did not settle");
     };
     try {
       return await Promise.race([check(), expired]);

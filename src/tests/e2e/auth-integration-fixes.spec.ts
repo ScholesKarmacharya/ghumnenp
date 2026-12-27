@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 
 test.beforeEach(async ({ context }) => {
   await context.route("**/*", (route) =>
@@ -73,7 +72,7 @@ for (const width of [320, 375, 768, 1440])
     });
     if (width < 1024) {
       await page
-        .getByRole("button", { name: "Open navigation", exact: true })
+        .getByRole("button", { name: "Open navigation menu", exact: true })
         .focus();
       await page.keyboard.press("Enter");
     }
@@ -103,9 +102,11 @@ for (const width of [320, 375, 768, 1440])
     await page.evaluate(() => {
       document.documentElement.style.fontSize = "100%";
     });
-    await mkdir("test-results/auth-turn4ha/screenshots", { recursive: true });
+
     await page.screenshot({
-      path: `test-results/auth-turn4ha/screenshots/account-entry-${width}.png`,
+      path: test
+        .info()
+        .outputPath(`auth-turn4ha/screenshots/account-entry-${width}.png`),
       fullPage: true,
     });
     await entry.focus();
@@ -150,7 +151,9 @@ for (const width of [320, 375, 768, 1440])
     await page.goto("/login");
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
-      path: `test-results/auth-turn4ha/screenshots/login-${width}.png`,
+      path: test
+        .info()
+        .outputPath(`auth-turn4ha/screenshots/login-${width}.png`),
       fullPage: true,
     });
     expect(mutations).toEqual([]);

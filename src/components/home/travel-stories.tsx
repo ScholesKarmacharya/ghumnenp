@@ -1,107 +1,76 @@
-import Image from "next/image";
 import Link from "next/link";
-import { storyPreviews } from "@/features/home/content";
-import { SectionHeading } from "./section-heading";
+import { destinations } from "@/features/discovery/destinations";
+import { EditorialPhoto } from "@/components/discovery/editorial-photo";
 
 export function TravelStories() {
-  const [lead, ...stories] = storyPreviews;
+  const selected = ["mustang", "kathmandu", "rara", "langtang"].map((slug) =>
+    destinations.find((d) => d.slug === slug)!,
+  );
   return (
     <section
       id="travel-guides"
       aria-labelledby="stories-title"
-      className="border-y border-border bg-home-inset py-14 sm:py-20"
+      className="bg-black py-14 text-white sm:py-20"
     >
       <div className="home-container">
-        <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <SectionHeading
-            id="stories-title"
-            eyebrow="The Himalayan dispatch"
-            title="Travel stories & field guides."
-            description="A first look at the stories and practical guides planned for Ghumne. Editorial previews; full guides are in preparation."
-          />
-          <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span className="text-sm font-medium text-muted">
-              The journey behind the journey
-            </span>
-            <Link href="/faq" className="home-text-link">
-              Read the planning FAQ
-            </Link>
-          </span>
-        </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <article className="home-journey overflow-hidden rounded-card border border-border bg-surface shadow-card lg:col-span-7">
-            <div className="home-guide-image relative h-80 overflow-hidden lg:h-96">
-              <Image
-                src={lead.image}
-                alt={lead.alt}
-                fill
-                sizes="(max-width: 1023px) 100vw, 60vw"
-                placeholder="blur"
-                className="home-card-image object-cover"
-              />
-              <span className="absolute top-4 left-4 rounded-pill bg-white/95 px-3 py-1 text-xs font-semibold text-primary shadow-sm">
-                {lead.category}
-              </span>
-            </div>
-            <div className="space-y-3 p-6">
-              <p className="text-xs text-muted">
-                Editorial preview · In preparation
-              </p>
-              <h3 className="font-display text-[1.75rem] leading-[1.3] font-semibold">
-                {lead.title}: Landscapes, Communities & Old Trading Trails
-              </h3>
-              <p className="leading-relaxed text-muted">{lead.description}</p>
-              <details className="home-story-preview">
-                <summary>
-                  Read story preview <span aria-hidden="true">→</span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  This planned feature explores how historic journeys connect
-                  people and places in western Nepal. The complete article and
-                  its source review are still to come.
-                </p>
-              </details>
-            </div>
-          </article>
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            {stories.map((story) => (
-              <article
-                key={story.title}
-                className="home-journey flex flex-wrap items-start gap-4 rounded-card border border-border bg-surface p-4 shadow-card sm:p-5"
-              >
-                <div className="home-guide-image relative size-20 shrink-0 overflow-hidden rounded sm:size-28">
-                  <Image
-                    src={story.image}
-                    alt={story.alt}
-                    fill
-                    sizes="112px"
-                    placeholder="blur"
-                    className="home-card-image object-cover"
-                  />
-                </div>
-                <div className="min-w-0 flex-1 basis-40 space-y-2">
-                  <p className="text-xs text-muted">
-                    {story.category} · Preview
-                  </p>
-                  <h3 className="font-display text-[1.05rem] leading-snug font-semibold">
-                    {story.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted">
-                    {story.description}
-                  </p>
-                  <details className="home-story-preview">
-                    <summary>
-                      Read preview <span aria-hidden="true">→</span>
-                    </summary>
-                    <p className="mt-2 text-sm text-muted">
-                      This guide is being prepared. A complete, sourced article
-                      will be available when the editorial collection launches.
-                    </p>
-                  </details>
-                </div>
-              </article>
-            ))}
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="mb-3 text-sm font-medium text-white/70">
+              A little local context
+            </p>
+            <h2
+              id="stories-title"
+              className="font-display text-[clamp(1.9rem,4vw,3rem)] leading-[1.05] font-medium tracking-wide text-transparent uppercase [-webkit-text-stroke:1.5px_#fff]"
+            >
+              Know a place before you go.
+            </h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-white/70">
+              Destination guides for your next Nepal journey. Explore the
+              landscape, choose a pace and make a plan of your own.
+            </p>
           </div>
+          <Link
+            href="/destinations"
+            className="home-action shrink-0 bg-scarlet text-white hover:bg-scarlet-dark"
+          >
+            All destination guides →
+          </Link>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {selected.map((d) => (
+            <article
+              key={d.slug}
+              className="overflow-hidden rounded-none border border-white/20 bg-transparent"
+            >
+              <Link
+                href={`/destinations/${d.slug}`}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <EditorialPhoto slug={d.query} />
+              </Link>
+              <div className="space-y-3 p-5">
+                <p className="text-sm text-sand">{d.region}</p>
+                <h3 className="font-display text-2xl leading-snug text-white">
+                  <Link
+                    href={`/destinations/${d.slug}`}
+                    className="hover:underline"
+                  >
+                    A little closer to {d.name}
+                  </Link>
+                </h3>
+                <p className="text-sm leading-relaxed text-white/70">
+                  {d.summary}
+                </p>
+                <Link
+                  href={`/destinations/${d.slug}`}
+                  className="home-text-link text-sand"
+                >
+                  Read destination guide →
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

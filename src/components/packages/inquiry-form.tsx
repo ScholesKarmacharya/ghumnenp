@@ -1,25 +1,13 @@
 "use client";
-
-import { useState, type FormEvent } from "react";
-
+import { T } from "@/components/discovery/locale";
+import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { nepalToday, validDate } from "@/features/search/query";
+import { useHydrated } from "@/components/ui/use-hydrated";
+import { prepareInquiryDraft } from "@/features/discovery/inquiry-draft";
 
-type InquiryErrors = {
-  name?: string;
-  contact?: string;
-  email?: string;
-  phone?: string;
-  travelers?: string;
-  startsOn?: string;
-  message?: string;
-};
-
-// Honest pre-launch inquiry: validates with the same limits as the prepared
-// inquiry contract (features/inquiries/contract.ts) and produces a
-// downloadable draft. Nothing is sent — there is no public handler yet.
 export function InquiryForm({
   packageTitle,
   agencyName,
@@ -31,162 +19,192 @@ export function InquiryForm({
   initialTravelers: number;
   initialStartsOn: string;
 }) {
+  const id = useId();
+  const ready = useHydrated();
   const [draft, setDraft] = useState("");
-  const [errors, setErrors] = useState<InquiryErrors>({});
-  const today = nepalToday();
-
+  const [errors, setErrors] = useState<Record<string, string>>({});
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const phone = String(data.get("phone") ?? "").trim();
-    const travelers = Number(String(data.get("travelers") ?? ""));
-    const startsOn = String(data.get("startsOn") ?? "");
-    const message = String(data.get("message") ?? "").trim();
-    const next: InquiryErrors = {};
-    if (!name) next.name = "Provide your name.";
-    else if (name.length > 100)
-      next.name = "Keep your name under 100 characters.";
-    if (!email && !phone) next.contact = "Provide an email or phone number.";
-    if (
-      email &&
-      (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    )
-      next.email = "Enter a valid email address.";
-    if (
-      phone &&
-      (phone.length < 6 ||
-        phone.length > 40 ||
-        !/^[+]?[0-9][0-9 ()-]+$/.test(phone))
-    )
-      next.phone =
-        "Enter a valid phone number, or leave it blank and give an email.";
-    if (!Number.isInteger(travelers) || travelers < 1 || travelers > 10000)
-      next.travelers = "Enter a whole number of travelers from 1 to 10,000.";
-    if (!validDate(startsOn)) next.startsOn = "Choose a valid travel date.";
-    if (message.length > 4000)
-      next.message = "Keep your message under 4,000 characters.";
-    setErrors(next);
-    if (Object.keys(next).length) {
-      setDraft("");
-      return;
-    }
-    setDraft(
-      [
-        `Inquiry for ${agencyName}`,
-        `Package: ${packageTitle}`,
-        `Travelers: ${travelers}`,
-        `Preferred start date: ${startsOn}`,
-        `Name: ${name}`,
-        email ? `Email: ${email}` : `Phone: ${phone}`,
-        ...(phone && email ? [`Phone: ${phone}`] : []),
-        ...(message ? ["", "Message:", message] : []),
-        "",
-        "Prepared with Ghumne. Not sent yet — inquiry submission opens soon.",
-      ].join("\n"),
-    );
+    const result = prepareInquiryDraft(new FormData(event.currentTarget), {
+      packageTitle,
+      agencyName,
+    });
+    setErrors(result.errors);
+    setDraft(result.draft);
+    if (Object.keys(result.errors).length)
+      event.currentTarget
+        .querySelector<HTMLElement>(`[name="${Object.keys(result.errors)[0]}"]`)
+        ?.focus();
   }
-
   return (
     <form
       onSubmit={submit}
       onChange={() => setDraft("")}
+      onReset={() => {
+        setDraft("");
+        setErrors({});
+      }}
       noValidate
       aria-label={`Ask ${agencyName}`}
       className="space-y-4"
     >
-      <Input
-        id="inquiry-name"
-        name="name"
-        label="Your name"
-        autoComplete="name"
-        required
-        error={errors.name}
-      />
-      <Input
-        id="inquiry-email"
-        name="email"
-        type="email"
-        label="Email"
-        autoComplete="email"
-        inputMode="email"
-        autoCapitalize="none"
-        spellCheck={false}
-        hint="Email or phone — at least one, so the agency can reply."
-        error={errors.email ?? errors.contact}
-      />
-      <Input
-        id="inquiry-phone"
-        name="phone"
-        type="tel"
-        label="Phone (optional if email given)"
-        autoComplete="tel"
-        inputMode="tel"
-        error={errors.phone}
-      />
-      <div className="grid grid-cols-2 gap-3">
+      <p className="rounded-control bg-home-inset p-3 text-sm leading-relaxed text-muted">
+        Local draft only. No submission, emails or agency contact. Contact
+        details are optional; they remain in this tab unless you download the
+        draft. Do not enter sensitive documents or payment information.
+      </p>
+      <dl className="space-y-2 text-sm">
+        <div>
+          <dt className="font-semibold text-primary">Selected agency</dt>
+          <dd>{agencyName}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-primary">Package / request</dt>
+          <dd>{packageTitle}</dd>
+        </div>
+      </dl>
+      <fieldset
+        disabled={!ready}
+        className="min-w-0 space-y-4 disabled:opacity-70"
+      >
+        <legend className="sr-only">Inquiry draft preferences</legend>
         <Input
-          id="inquiry-travelers"
-          name="travelers"
-          type="number"
-          label="Travelers"
-          min={1}
-          max={10000}
+          id={`${id}-name`}
+          name="name"
+          label="Your name"
+          autoComplete="off"
           required
-          defaultValue={initialTravelers}
-          error={errors.travelers}
+          maxLength={100}
+          error={errors.name}
+        />
+        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+          <Input
+            id={`${id}-travelers`}
+            name="travelers"
+            type="number"
+            label="Travelers"
+            min={1}
+            max={10000}
+            required
+            defaultValue={initialTravelers}
+            error={errors.travelers}
+          />
+          <Input
+            id={`${id}-budget`}
+            name="budget"
+            label="Total group budget (NPR, optional)"
+            inputMode="decimal"
+            maxLength={17}
+            error={errors.budget}
+          />
+          <Input
+            id={`${id}-startsOn`}
+            name="startsOn"
+            type="date"
+            label="Preferred start (optional)"
+            defaultValue={initialStartsOn}
+            error={errors.startsOn}
+          />
+          <Input
+            id={`${id}-endsOn`}
+            name="endsOn"
+            type="date"
+            label="Preferred return (optional)"
+            error={errors.endsOn}
+          />
+        </div>
+        <Select
+          id={`${id}-contactPreference`}
+          name="contactPreference"
+          label="Contact preferences"
+          defaultValue="Not selected"
+          error={errors.contactPreference}
+        >
+          {["Not selected", "Email", "Phone", "WhatsApp"].map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </Select>
+        <Input
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          label="Email (optional for this draft)"
+          autoComplete="off"
+          inputMode="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          maxLength={254}
+          error={errors.email}
         />
         <Input
-          id="inquiry-starts-on"
-          name="startsOn"
-          type="date"
-          label="Preferred start"
-          required
-          min={today}
-          defaultValue={initialStartsOn}
-          error={errors.startsOn}
+          id={`${id}-phone`}
+          name="phone"
+          type="tel"
+          label="Phone (optional for this draft)"
+          autoComplete="off"
+          inputMode="tel"
+          maxLength={40}
+          error={errors.phone}
         />
-      </div>
-      <Textarea
-        id="inquiry-message"
-        name="message"
-        label="Message (optional)"
-        hint="Ask about dates, inclusions, pickup points or anything else."
-        rows={4}
-        error={errors.message}
-      />
-      {errors.contact && (
-        <p role="alert" className="text-sm text-danger">
-          {errors.contact}
+        <Textarea
+          id={`${id}-requirements`}
+          name="requirements"
+          label="Custom requirements (optional)"
+          rows={3}
+          maxLength={4000}
+          error={errors.requirements}
+        />
+        <Textarea
+          id={`${id}-message`}
+          name="message"
+          label="Additional message"
+          hint="Ask about dates, inclusions or pickup points. Nothing is sent."
+          rows={4}
+          maxLength={4000}
+          error={errors.message}
+        />
+        <div className="flex flex-wrap gap-3">
+          <Button type="submit">
+            <T>{"Review inquiry draft"}</T>
+          </Button>
+          <Button type="reset" variant="secondary">
+            Clear private draft
+          </Button>
+        </div>
+      </fieldset>
+      <noscript>
+        <p className="text-sm text-muted">
+          JavaScript is required to prepare this private local draft. The
+          controls stay disabled so no contact information is submitted through
+          the URL.
         </p>
-      )}
-      <Button type="submit" className="w-full">
-        Prepare my inquiry
-      </Button>
+      </noscript>
       {draft && (
-        <div
-          role="status"
+        <section
+          aria-labelledby={`${id}-review-title`}
           className="home-brief-result space-y-3 rounded-control border border-border bg-home-inset p-4"
         >
-          <h4 className="font-display text-lg font-semibold text-primary">
-            Your inquiry draft
+          <h4
+            id={`${id}-review-title`}
+            className="font-display text-xl text-primary"
+          >
+            <T>{"Your inquiry draft"}</T>
           </h4>
-          <p className="text-sm leading-relaxed text-muted">
-            Not sent yet — inquiry submission opens soon, and agencies will
-            reply from there. Download this draft to keep your questions ready.
+          <p role="status" className="text-sm leading-relaxed text-muted">
+            Review only. Nothing has been sent. You may edit the fields or
+            download a private copy; there is no Send operation.
           </p>
           <pre className="font-sans text-sm leading-relaxed whitespace-pre-wrap break-words">
             {draft}
           </pre>
           <a
             href={`data:text/plain;charset=utf-8,${encodeURIComponent(draft)}`}
-            download="ghumne-inquiry-draft.txt"
+            download="ghumne-private-inquiry-draft.txt"
             className="home-text-link"
           >
-            Download inquiry draft
+            <T>{"Download inquiry draft"}</T>
           </a>
-        </div>
+        </section>
       )}
     </form>
   );

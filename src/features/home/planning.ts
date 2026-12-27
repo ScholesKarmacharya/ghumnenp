@@ -17,12 +17,17 @@ export const durations = [
   "6–9 days",
   "10–14 days",
   "15+ days",
+  "1–2 days",
 ] as const;
 export const budgets = [
   "NPR 30,000–50,000",
   "NPR 50,000–100,000",
   "NPR 100,000–200,000",
   "NPR 200,000+",
+  "Under NPR 10,000",
+  "NPR 10,000–15,000",
+  "NPR 15,000–30,000",
+  "NPR 100,000+",
 ] as const;
 export const interests = [
   "Trekking",

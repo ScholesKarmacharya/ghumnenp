@@ -1,3 +1,7 @@
+"use client";
+import { T } from "@/components/discovery/locale";
+import { useState } from "react";
+import { useHydrated } from "@/components/ui/use-hydrated";
 import { MarketplaceLink } from "./marketplace-navigation";
 import type { ReactNode } from "react";
 import type { PublicPackage } from "@/features/packages/contracts";
@@ -33,6 +37,34 @@ export function ComparisonMatrix({
   search: PackageSearch;
   demo: boolean;
 }) {
+  const [highlight, setHighlight] = useState(false);
+  const ready = useHydrated();
+  function fingerprint(id: string, item: PublicPackage) {
+    const facts: Record<string, unknown> = {
+      agency: item.agency.name,
+      route: item.destinations.map((d) => d.slug),
+      duration: [item.days, item.nights],
+      price: item.quote.complete
+        ? [
+            item.quote.totalMinor,
+            item.quote.basis,
+            item.quote.wholeTripBudgetKnown,
+          ]
+        : "unknown",
+      included: item.inclusions
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .sort(),
+      excluded: item.exclusions
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .sort(),
+      departure: [...item.origins].sort(),
+      availability: item.availabilityLabel,
+      cancellation: item.cancellationTerms,
+    };
+    return JSON.stringify(facts[id] ?? "not-specified");
+  }
   const rows: {
     id: string;
     label: string;
@@ -119,6 +151,14 @@ export function ComparisonMatrix({
       label: "Inquiry",
       value: () => "Coming soon · no submission available",
     },
+    ...["Transportation", "Accommodation", "Meals", "Tour guide"].map(
+      (label) => ({
+        id: label.toLowerCase().replaceAll(" ", "-"),
+        label,
+        value: () =>
+          "Not separately specified. Review supplied inclusions and ask the agency.",
+      }),
+    ),
   ];
   return (
     <section
@@ -140,6 +180,16 @@ export function ComparisonMatrix({
           right arrow keys. Field labels stay in view.
         </p>
       </div>
+      <label className="flex min-h-control items-center gap-3 text-sm font-medium text-primary">
+        <input
+          type="checkbox"
+          disabled={!ready}
+          checked={highlight}
+          onChange={(e) => setHighlight(e.currentTarget.checked)}
+          className="size-4 accent-primary"
+        />
+        <T>{"Highlight differences"}</T>
+      </label>
       <div
         role="region"
         aria-label="Scrollable package comparison"
@@ -216,7 +266,15 @@ export function ComparisonMatrix({
             {rows.map((row) => (
               <tr
                 key={row.id}
-                className={row.id === "price" ? "bg-ivory/60" : ""}
+                className={
+                  highlight &&
+                  new Set(items.map((item) => fingerprint(row.id, item))).size >
+                    1
+                    ? "bg-sand/30"
+                    : row.id === "price"
+                      ? "bg-ivory/60"
+                      : ""
+                }
               >
                 <th
                   id={`comparison-field-${row.id}`}

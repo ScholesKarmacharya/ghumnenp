@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdir } from "node:fs/promises";
 test.beforeEach(async ({ page }) => {
   await page.route("**/*", (route) =>
     ["localhost", "127.0.0.1"].includes(new URL(route.request().url()).hostname)
@@ -89,7 +88,7 @@ test("public search reflows, respects reduced motion and passes accessibility", 
 }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await mkdir("test-results/marketplace", { recursive: true });
+
   for (const width of [320, 375, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/packages?destination=mustang&travelers=4", {
@@ -122,7 +121,7 @@ test("public search reflows, respects reduced motion and passes accessibility", 
         ).violations,
       ).toEqual([]);
       await page.screenshot({
-        path: `test-results/marketplace/public-search-${width}.png`,
+        path: test.info().outputPath(`marketplace/public-search-${width}.png`),
         fullPage: true,
       });
     }
@@ -158,6 +157,9 @@ test("unavailable discovery carries supported preferences into the existing trip
   });
   await fallback.click();
   await expect(page).toHaveURL(/#trip-finder$/);
+  await page
+    .getByRole("button", { name: "Show all preferences", exact: true })
+    .click();
   await expect(
     page
       .getByLabel("Destination idea", { exact: false })
@@ -229,7 +231,7 @@ test("capture honest public marketplace states at requested responsive widths", 
   page,
 }) => {
   test.setTimeout(90000);
-  await mkdir("test-results/marketplace-turn2a", { recursive: true });
+
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -239,7 +241,9 @@ test("capture honest public marketplace states at requested responsive widths", 
     );
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
-      path: `test-results/marketplace-turn2a/public-${width}-viewport.png`,
+      path: test
+        .info()
+        .outputPath(`marketplace-turn2a/public-${width}-viewport.png`),
     });
     if (width < 1024)
       await page
@@ -254,7 +258,9 @@ test("capture honest public marketplace states at requested responsive widths", 
       ),
     ).toBe(true);
     await page.screenshot({
-      path: `test-results/marketplace-turn2a/public-${width}-full.png`,
+      path: test
+        .info()
+        .outputPath(`marketplace-turn2a/public-${width}-full.png`),
       fullPage: true,
     });
   }
