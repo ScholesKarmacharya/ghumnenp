@@ -1,0 +1,1222 @@
+{
+  "projectRef": "enyfguwoqhcprqeuhain",
+  "reviewedAt": "2026-10-22T08:25:45Z",
+  "migrationSha256": "d144d34a2dc6187384bfbd52cb280e10480a6b92de2b27eda0544addb8f044c1",
+  "tables": [
+    {
+      "kind": "r",
+      "name": "audit_logs",
+      "owner": "postgres",
+      "grants": ["postgres=arwdDxtm/postgres", "authenticated=r/postgres"],
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "kind": "r",
+      "name": "marketplace_settings",
+      "owner": "postgres",
+      "grants": ["postgres=arwdDxtm/postgres", "authenticated=rw/postgres"],
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "kind": "r",
+      "name": "profiles",
+      "owner": "postgres",
+      "grants": ["postgres=arwdDxtm/postgres", "authenticated=r/postgres"],
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "kind": "r",
+      "name": "retention_policies",
+      "owner": "postgres",
+      "grants": ["postgres=arwdDxtm/postgres", "authenticated=rw/postgres"],
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "kind": "r",
+      "name": "user_roles",
+      "owner": "postgres",
+      "grants": ["postgres=arwdDxtm/postgres", "authenticated=r/postgres"],
+      "rls_forced": false,
+      "rls_enabled": true
+    }
+  ],
+  "functions": [
+    {
+      "name": "bootstrap_profile",
+      "owner": "postgres",
+      "grants": ["postgres=X/postgres"],
+      "language": "plpgsql",
+      "arguments": "",
+      "search_path": "\"\"",
+      "security_definer": true,
+      "body_sha256": "4b118aa37649a49a9cb071192762124b66f95c4952e858aeb1d9ce013aad487c"
+    },
+    {
+      "name": "is_admin",
+      "owner": "postgres",
+      "grants": ["postgres=X/postgres", "authenticated=X/postgres"],
+      "language": "sql",
+      "arguments": "",
+      "search_path": "\"\"",
+      "security_definer": true,
+      "body_sha256": "fb516e3a1acc9f1fd1c075b9d4e550e7cfa9a9e05a9c3ab44783fdc0f0cecd25"
+    },
+    {
+      "name": "require_admin",
+      "owner": "postgres",
+      "grants": ["postgres=X/postgres"],
+      "language": "plpgsql",
+      "arguments": "",
+      "search_path": "\"\"",
+      "security_definer": true,
+      "body_sha256": "7d5bc44480928dde7894c7cca8ee533991f7872ec02dfaeb473e1f5ef3f27518"
+    },
+    {
+      "name": "touch_updated_at",
+      "owner": "postgres",
+      "grants": ["postgres=X/postgres"],
+      "language": "plpgsql",
+      "arguments": "",
+      "search_path": "\"\"",
+      "security_definer": false,
+      "body_sha256": "c207a12c2db57a79b16533cdd96f7e3d670680cfa34eaa793798648f928a1ef3"
+    },
+    {
+      "name": "write_audit",
+      "owner": "postgres",
+      "grants": ["postgres=X/postgres"],
+      "language": "sql",
+      "arguments": "p_action text, p_table text, p_target uuid, p_agency uuid, p_reason text",
+      "search_path": "\"\"",
+      "security_definer": true,
+      "body_sha256": "c1cf7334a0ea15f210e24e84129136663100bea50023349cd5ffd2df670105cd"
+    }
+  ],
+  "policies": [
+    "public|audit_logs|audit_admin_read|{authenticated}|SELECT|private.is_admin()|",
+    "public|marketplace_settings|settings_admin|{authenticated}|ALL|private.is_admin()|private.is_admin()",
+    "public|profiles|profile_read|{authenticated}|SELECT|((id = ( SELECT auth.uid() AS uid)) OR private.is_admin())|",
+    "public|profiles|profile_update|{authenticated}|UPDATE|(id = ( SELECT auth.uid() AS uid))|(id = ( SELECT auth.uid() AS uid))",
+    "public|retention_policies|retention_admin|{authenticated}|ALL|private.is_admin()|private.is_admin()",
+    "public|user_roles|role_read|{authenticated}|SELECT|((user_id = ( SELECT auth.uid() AS uid)) OR private.is_admin())|"
+  ],
+  "constraints": [
+    "public|audit_logs|audit_logs_actor_id_fkey|FOREIGN KEY (actor_id) REFERENCES public.profiles(id) ON DELETE RESTRICT",
+    "public|audit_logs|audit_logs_metadata_check|CHECK ((jsonb_typeof(metadata) = 'object'::text))",
+    "public|audit_logs|audit_logs_pkey|PRIMARY KEY (id)",
+    "public|audit_logs|audit_logs_reason_check|CHECK ((char_length(reason) <= 2000))",
+    "public|marketplace_settings|marketplace_settings_package_reconfirmation_days_check|CHECK (((package_reconfirmation_days >= 1) AND (package_reconfirmation_days <= 365)))",
+    "public|marketplace_settings|marketplace_settings_pkey|PRIMARY KEY (singleton)",
+    "public|marketplace_settings|marketplace_settings_singleton_check|CHECK (singleton)",
+    "public|profiles|profiles_avatar_url_check|CHECK (((avatar_url IS NULL) OR (avatar_url ~ '^https://[^[:space:]]+$'::text)))",
+    "public|profiles|profiles_display_name_check|CHECK ((char_length(display_name) <= 100))",
+    "public|profiles|profiles_id_fkey|FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+    "public|profiles|profiles_pkey|PRIMARY KEY (id)",
+    "public|retention_policies|retention_policies_check|CHECK (((NOT purge_enabled) OR (retain_days IS NOT NULL)))",
+    "public|retention_policies|retention_policies_data_category_check|CHECK ((data_category = ANY (ARRAY['inquiries'::text, 'verification'::text, 'events'::text, 'audit'::text, 'abuse_keys'::text, 'operations'::text, 'profiles'::text, 'trips'::text])))",
+    "public|retention_policies|retention_policies_pkey|PRIMARY KEY (data_category)",
+    "public|retention_policies|retention_policies_retain_days_check|CHECK ((retain_days > 0))",
+    "public|user_roles|user_roles_granted_by_fkey|FOREIGN KEY (granted_by) REFERENCES public.profiles(id) ON DELETE RESTRICT",
+    "public|user_roles|user_roles_pkey|PRIMARY KEY (user_id, role)",
+    "public|user_roles|user_roles_role_check|CHECK ((role = ANY (ARRAY['traveler'::text, 'agency'::text, 'admin'::text])))",
+    "public|user_roles|user_roles_user_id_fkey|FOREIGN KEY (user_id) REFERENCES public.profiles(id) ON DELETE RESTRICT"
+  ],
+  "foreignKeys": [
+    {
+      "name": "identities_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "identities",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "mfa_amr_claims_session_id_fkey",
+      "source_schema": "auth",
+      "source_table": "mfa_amr_claims",
+      "target_schema": "auth",
+      "target_table": "sessions",
+      "definition": "FOREIGN KEY (session_id) REFERENCES auth.sessions(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "mfa_challenges_auth_factor_id_fkey",
+      "source_schema": "auth",
+      "source_table": "mfa_challenges",
+      "target_schema": "auth",
+      "target_table": "mfa_factors",
+      "definition": "FOREIGN KEY (factor_id) REFERENCES auth.mfa_factors(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "mfa_factors_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "mfa_factors",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "mfa_recovery_code_sets_mfa_factor_id_fkey",
+      "source_schema": "auth",
+      "source_table": "mfa_recovery_code_sets",
+      "target_schema": "auth",
+      "target_table": "mfa_factors",
+      "definition": "FOREIGN KEY (mfa_factor_id) REFERENCES auth.mfa_factors(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "mfa_recovery_code_sets_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "mfa_recovery_code_sets",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "mfa_recovery_codes_mfa_recovery_code_set_id_fkey",
+      "source_schema": "auth",
+      "source_table": "mfa_recovery_codes",
+      "target_schema": "auth",
+      "target_table": "mfa_recovery_code_sets",
+      "definition": "FOREIGN KEY (mfa_recovery_code_set_id) REFERENCES auth.mfa_recovery_code_sets(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "oauth_authorizations_client_id_fkey",
+      "source_schema": "auth",
+      "source_table": "oauth_authorizations",
+      "target_schema": "auth",
+      "target_table": "oauth_clients",
+      "definition": "FOREIGN KEY (client_id) REFERENCES auth.oauth_clients(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "oauth_authorizations_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "oauth_authorizations",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "oauth_consents_client_id_fkey",
+      "source_schema": "auth",
+      "source_table": "oauth_consents",
+      "target_schema": "auth",
+      "target_table": "oauth_clients",
+      "definition": "FOREIGN KEY (client_id) REFERENCES auth.oauth_clients(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "oauth_consents_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "oauth_consents",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "one_time_tokens_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "one_time_tokens",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "refresh_tokens_session_id_fkey",
+      "source_schema": "auth",
+      "source_table": "refresh_tokens",
+      "target_schema": "auth",
+      "target_table": "sessions",
+      "definition": "FOREIGN KEY (session_id) REFERENCES auth.sessions(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "saml_providers_sso_provider_id_fkey",
+      "source_schema": "auth",
+      "source_table": "saml_providers",
+      "target_schema": "auth",
+      "target_table": "sso_providers",
+      "definition": "FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "saml_relay_states_flow_state_id_fkey",
+      "source_schema": "auth",
+      "source_table": "saml_relay_states",
+      "target_schema": "auth",
+      "target_table": "flow_state",
+      "definition": "FOREIGN KEY (flow_state_id) REFERENCES auth.flow_state(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "saml_relay_states_sso_provider_id_fkey",
+      "source_schema": "auth",
+      "source_table": "saml_relay_states",
+      "target_schema": "auth",
+      "target_table": "sso_providers",
+      "definition": "FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "scim_tokens_sso_provider_id_fkey",
+      "source_schema": "auth",
+      "source_table": "scim_tokens",
+      "target_schema": "auth",
+      "target_table": "sso_providers",
+      "definition": "FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "scim_users_sso_provider_id_fkey",
+      "source_schema": "auth",
+      "source_table": "scim_users",
+      "target_schema": "auth",
+      "target_table": "sso_providers",
+      "definition": "FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "scim_users_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "scim_users",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "validated": true
+    },
+    {
+      "name": "sessions_oauth_client_id_fkey",
+      "source_schema": "auth",
+      "source_table": "sessions",
+      "target_schema": "auth",
+      "target_table": "oauth_clients",
+      "definition": "FOREIGN KEY (oauth_client_id) REFERENCES auth.oauth_clients(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "sessions_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "sessions",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "sso_domains_sso_provider_id_fkey",
+      "source_schema": "auth",
+      "source_table": "sso_domains",
+      "target_schema": "auth",
+      "target_table": "sso_providers",
+      "definition": "FOREIGN KEY (sso_provider_id) REFERENCES auth.sso_providers(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "webauthn_challenges_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "webauthn_challenges",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "webauthn_credentials_user_id_fkey",
+      "source_schema": "auth",
+      "source_table": "webauthn_credentials",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "audit_logs_actor_id_fkey",
+      "source_schema": "public",
+      "source_table": "audit_logs",
+      "target_schema": "public",
+      "target_table": "profiles",
+      "definition": "FOREIGN KEY (actor_id) REFERENCES public.profiles(id) ON DELETE RESTRICT",
+      "validated": true
+    },
+    {
+      "name": "profiles_id_fkey",
+      "source_schema": "public",
+      "source_table": "profiles",
+      "target_schema": "auth",
+      "target_table": "users",
+      "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+      "validated": true
+    },
+    {
+      "name": "user_roles_granted_by_fkey",
+      "source_schema": "public",
+      "source_table": "user_roles",
+      "target_schema": "public",
+      "target_table": "profiles",
+      "definition": "FOREIGN KEY (granted_by) REFERENCES public.profiles(id) ON DELETE RESTRICT",
+      "validated": true
+    },
+    {
+      "name": "user_roles_user_id_fkey",
+      "source_schema": "public",
+      "source_table": "user_roles",
+      "target_schema": "public",
+      "target_table": "profiles",
+      "definition": "FOREIGN KEY (user_id) REFERENCES public.profiles(id) ON DELETE RESTRICT",
+      "validated": true
+    },
+    {
+      "name": "objects_bucketId_fkey",
+      "source_schema": "storage",
+      "source_table": "objects",
+      "target_schema": "storage",
+      "target_table": "buckets",
+      "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets(id)",
+      "validated": true
+    },
+    {
+      "name": "s3_multipart_uploads_bucket_id_fkey",
+      "source_schema": "storage",
+      "source_table": "s3_multipart_uploads",
+      "target_schema": "storage",
+      "target_table": "buckets",
+      "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets(id)",
+      "validated": true
+    },
+    {
+      "name": "s3_multipart_uploads_parts_bucket_id_fkey",
+      "source_schema": "storage",
+      "source_table": "s3_multipart_uploads_parts",
+      "target_schema": "storage",
+      "target_table": "buckets",
+      "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets(id)",
+      "validated": true
+    },
+    {
+      "name": "s3_multipart_uploads_parts_upload_id_fkey",
+      "source_schema": "storage",
+      "source_table": "s3_multipart_uploads_parts",
+      "target_schema": "storage",
+      "target_table": "s3_multipart_uploads",
+      "definition": "FOREIGN KEY (upload_id) REFERENCES storage.s3_multipart_uploads(id) ON DELETE CASCADE",
+      "validated": true
+    },
+    {
+      "name": "vector_indexes_bucket_id_fkey",
+      "source_schema": "storage",
+      "source_table": "vector_indexes",
+      "target_schema": "storage",
+      "target_table": "buckets_vectors",
+      "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets_vectors(id)",
+      "validated": true
+    }
+  ],
+  "triggers": [
+    {
+      "name": "ghumne_profile_created",
+      "type": 5,
+      "table": "users",
+      "schema": "auth",
+      "enabled": "O",
+      "body_sha256": "4b118aa37649a49a9cb071192762124b66f95c4952e858aeb1d9ce013aad487c",
+      "function_name": "bootstrap_profile",
+      "function_owner": "postgres",
+      "function_schema": "private",
+      "security_definer": true
+    },
+    {
+      "name": "profiles_touch",
+      "type": 19,
+      "table": "profiles",
+      "schema": "public",
+      "enabled": "O",
+      "body_sha256": "c207a12c2db57a79b16533cdd96f7e3d670680cfa34eaa793798648f928a1ef3",
+      "function_name": "touch_updated_at",
+      "function_owner": "postgres",
+      "function_schema": "private",
+      "security_definer": false
+    }
+  ],
+  "configuration": {
+    "settings_sha256": "ae69471223c64ec6569c37387e080354cd233a803dc04d3ffa86b2652f145b1c",
+    "retention_sha256": "03b872cdc3843d770edea222dec675734c27bb4bb0d9923415663dbba879d531"
+  },
+  "privateSchema": {
+    "owner": "postgres",
+    "grants": ["postgres=UC/postgres", "authenticated=U/postgres"]
+  },
+  "columnAccess": [
+    {
+      "attname": "action",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "actor_id",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "agency_id",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "created_at",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "id",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "metadata",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "reason",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "target_id",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "target_table",
+      "relname": "audit_logs",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "inquiries_enabled",
+      "relname": "marketplace_settings",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "package_reconfirmation_days",
+      "relname": "marketplace_settings",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "singleton",
+      "relname": "marketplace_settings",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "updated_at",
+      "relname": "marketplace_settings",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "avatar_url",
+      "relname": "profiles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "created_at",
+      "relname": "profiles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "display_name",
+      "relname": "profiles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "id",
+      "relname": "profiles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "updated_at",
+      "relname": "profiles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "data_category",
+      "relname": "retention_policies",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "policy_note",
+      "relname": "retention_policies",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "purge_enabled",
+      "relname": "retention_policies",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "retain_days",
+      "relname": "retention_policies",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "updated_at",
+      "relname": "retention_policies",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "granted_at",
+      "relname": "user_roles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "granted_by",
+      "relname": "user_roles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "role",
+      "relname": "user_roles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "user_id",
+      "relname": "user_roles",
+      "rolname": "anon",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "action",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "actor_id",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "agency_id",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "created_at",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "id",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "metadata",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "reason",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "target_id",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "target_table",
+      "relname": "audit_logs",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "inquiries_enabled",
+      "relname": "marketplace_settings",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "package_reconfirmation_days",
+      "relname": "marketplace_settings",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "singleton",
+      "relname": "marketplace_settings",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "updated_at",
+      "relname": "marketplace_settings",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "avatar_url",
+      "relname": "profiles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "created_at",
+      "relname": "profiles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "display_name",
+      "relname": "profiles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "id",
+      "relname": "profiles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "updated_at",
+      "relname": "profiles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "data_category",
+      "relname": "retention_policies",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "policy_note",
+      "relname": "retention_policies",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "purge_enabled",
+      "relname": "retention_policies",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "retain_days",
+      "relname": "retention_policies",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "updated_at",
+      "relname": "retention_policies",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": true
+    },
+    {
+      "attname": "granted_at",
+      "relname": "user_roles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "granted_by",
+      "relname": "user_roles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "role",
+      "relname": "user_roles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "user_id",
+      "relname": "user_roles",
+      "rolname": "authenticated",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "action",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "actor_id",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "agency_id",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "created_at",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "id",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "metadata",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "reason",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "target_id",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "target_table",
+      "relname": "audit_logs",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "inquiries_enabled",
+      "relname": "marketplace_settings",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "package_reconfirmation_days",
+      "relname": "marketplace_settings",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "singleton",
+      "relname": "marketplace_settings",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "updated_at",
+      "relname": "marketplace_settings",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "avatar_url",
+      "relname": "profiles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "created_at",
+      "relname": "profiles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "display_name",
+      "relname": "profiles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "id",
+      "relname": "profiles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "updated_at",
+      "relname": "profiles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "data_category",
+      "relname": "retention_policies",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "policy_note",
+      "relname": "retention_policies",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "purge_enabled",
+      "relname": "retention_policies",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "retain_days",
+      "relname": "retention_policies",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "updated_at",
+      "relname": "retention_policies",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "granted_at",
+      "relname": "user_roles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "granted_by",
+      "relname": "user_roles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "role",
+      "relname": "user_roles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    },
+    {
+      "attname": "user_id",
+      "relname": "user_roles",
+      "rolname": "service_role",
+      "can_insert": false,
+      "can_update": false
+    }
+  ],
+  "authUid": {
+    "owner": "supabase_auth_admin",
+    "language": "sql",
+    "body_sha256": "9ab5ea099e74ec09e83b1505c51a3647791195aed7c742dcc3f257dfc7d2f300",
+    "security_definer": false
+  },
+  "defaults": [
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "phone",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "30863abcec5a8bb7a3d145ace474f221a46a59c0cd79229c375c4e1a2e94c032"
+    },
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "phone_change",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "94d73403005d733bd9ac0e57787627123854798c0a01ce7f8e3b8801aa8c7d42"
+    },
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "phone_change_token",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "94d73403005d733bd9ac0e57787627123854798c0a01ce7f8e3b8801aa8c7d42"
+    },
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "confirmed_at",
+      "identity": "",
+      "generated": "s",
+      "expression_sha256": "3cb61d5c1f3a9de4267b2a995959832005fe95e99b288a1b0280568fb0072d90"
+    },
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "email_change_token_current",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "94d73403005d733bd9ac0e57787627123854798c0a01ce7f8e3b8801aa8c7d42"
+    },
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "email_change_confirm_status",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "reauthentication_token",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "94d73403005d733bd9ac0e57787627123854798c0a01ce7f8e3b8801aa8c7d42"
+    },
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "is_sso_user",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    },
+    {
+      "schema": "auth",
+      "table": "users",
+      "column": "is_anonymous",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    },
+    {
+      "schema": "public",
+      "table": "audit_logs",
+      "column": "id",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "eea9a3e7c2abe43835e2a6fdf92a7d1e6f145ad6dfbfd243fc5d395e5b390a33"
+    },
+    {
+      "schema": "public",
+      "table": "audit_logs",
+      "column": "metadata",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "8001f2ba79d7ee0ed7c18f82705408c75c1e6f9ac6859477febdad7f5599c099"
+    },
+    {
+      "schema": "public",
+      "table": "audit_logs",
+      "column": "created_at",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "28a4dae0461e17af56e979c2095abfbe0bfc45fe9ca8abf3144338a518a1bb8f"
+    },
+    {
+      "schema": "public",
+      "table": "marketplace_settings",
+      "column": "singleton",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    },
+    {
+      "schema": "public",
+      "table": "marketplace_settings",
+      "column": "package_reconfirmation_days",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+    },
+    {
+      "schema": "public",
+      "table": "marketplace_settings",
+      "column": "inquiries_enabled",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    },
+    {
+      "schema": "public",
+      "table": "marketplace_settings",
+      "column": "updated_at",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "28a4dae0461e17af56e979c2095abfbe0bfc45fe9ca8abf3144338a518a1bb8f"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "column": "display_name",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "676219f025870b893c0df8670464cfdae5f5cc073c6c44841e35f1805c6b81ce"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "column": "created_at",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "28a4dae0461e17af56e979c2095abfbe0bfc45fe9ca8abf3144338a518a1bb8f"
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "column": "updated_at",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "28a4dae0461e17af56e979c2095abfbe0bfc45fe9ca8abf3144338a518a1bb8f"
+    },
+    {
+      "schema": "public",
+      "table": "retention_policies",
+      "column": "purge_enabled",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+    },
+    {
+      "schema": "public",
+      "table": "retention_policies",
+      "column": "policy_note",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "676219f025870b893c0df8670464cfdae5f5cc073c6c44841e35f1805c6b81ce"
+    },
+    {
+      "schema": "public",
+      "table": "retention_policies",
+      "column": "updated_at",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "28a4dae0461e17af56e979c2095abfbe0bfc45fe9ca8abf3144338a518a1bb8f"
+    },
+    {
+      "schema": "public",
+      "table": "user_roles",
+      "column": "granted_at",
+      "identity": "",
+      "generated": "",
+      "expression_sha256": "28a4dae0461e17af56e979c2095abfbe0bfc45fe9ca8abf3144338a518a1bb8f"
+    }
+  ]
+}
